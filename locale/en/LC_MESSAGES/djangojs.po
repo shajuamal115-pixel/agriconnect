@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:06+0530\n"
+"PO-Revision-Date: 2026-11-29 22:50+0530\n"
+"Last-Translator: AgriConnect translators\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "No matching products found. Try another name, category, or location."
+msgstr "No matching products found. Try another name, category, or location."
+
+msgid "Showing"
+msgstr "Showing"
+
+msgid "of"
+msgstr "of"
+
+msgid "products."
+msgstr "products."
+
+msgid "Enter a whole quantity from 1 to %(maximum)s."
+msgstr "Enter a whole quantity from 1 to %(maximum)s."
+
+msgid "Estimated total: --"
+msgstr "Estimated total: --"
+
+msgid "Estimated total: Rs. "
+msgstr "Estimated total: Rs. "
+
+msgid "Please choose a discussion topic."
+msgstr "Please choose a discussion topic."
+
+msgid "Please enter a discussion title."
+msgstr "Please enter a discussion title."
+
+msgid "Please write your question or tip."
+msgstr "Please write your question or tip."
+
+msgid "Please complete the highlighted fields before posting."
+msgstr "Please complete the highlighted fields before posting."
+
+msgid "Submitting your discussion."
+msgstr "Submitting your discussion."
+
+msgid "Hide farming tips"
+msgstr "Hide farming tips"
+
+msgid "Show farming tips"
+msgstr "Show farming tips"
+
+msgid "Photo removed. You can choose another or continue without a photo."
+msgstr "Photo removed. You can choose another or continue without a photo."
+
+msgid "That photo is too large. Choose one smaller than 5 MB."
+msgstr "That photo is too large. Choose one smaller than 5 MB."
+
+msgid "Choose a JPG, PNG, or WebP photo."
+msgstr "Choose a JPG, PNG, or WebP photo."
+
+msgid "Photo ready. It will be saved when you save this product."
+msgstr "Photo ready. It will be saved when you save this product."
+
+msgid ""
+"We could not preview that photo. Choose another photo or continue without "
+"one."
+msgstr "We could not preview that photo. Choose another photo or continue without one."
+
+msgid "The current photo will be removed when you save."
+msgstr "The current photo will be removed when you save."
+
+msgid "The current photo will stay unless you choose a new one."
+msgstr "The current photo will stay unless you choose a new one."
+
+msgid "The current PDF will be removed when you save."
+msgstr "The current PDF will be removed when you save."
+
+msgid ""
+"Your current PDF will stay. Choose a PDF to replace it, or mark it for "
+"removal."
+msgstr "Your current PDF will stay. Choose a PDF to replace it, or mark it for removal."
+
+msgid ""
+"No PDF is needed to save this product. You can leave this optional field "
+"empty."
+msgstr "No PDF is needed to save this product. You can leave this optional field empty."
+
+msgid ""
+"That does not look like a PDF. Choose a PDF file, or leave this optional "
+"field empty."
+msgstr "That does not look like a PDF. Choose a PDF file, or leave this optional field empty."
+
+msgid "That document is too large. Choose a PDF smaller than 10 MB."
+msgstr "That document is too large. Choose a PDF smaller than 10 MB."
+
+msgid "PDF ready: %(name)s. It will replace the current PDF when you save."
+msgstr "PDF ready: %(name)s. It will replace the current PDF when you save."
+
+msgid "PDF ready: %(name)s. It will be added when you save."
+msgstr "PDF ready: %(name)s. It will be added when you save."
+
+
+
+
+
+
+
+
+
+
+

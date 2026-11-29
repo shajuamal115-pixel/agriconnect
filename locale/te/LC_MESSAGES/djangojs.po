@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:06+0530\n"
+"PO-Revision-Date: 2026-11-29 22:50+0530\n"
+"Last-Translator: AgriConnect translators\n"
+"Language-Team: Telugu\n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "No matching products found. Try another name, category, or location."
+msgstr "సరిపోలే ఉత్పత్తులు లేవు. మరో పేరు, వర్గం లేదా ప్రాంతాన్ని ప్రయత్నించండి."
+
+msgid "Showing"
+msgstr "చూపిస్తోంది"
+
+msgid "of"
+msgstr "లో"
+
+msgid "products."
+msgstr "ఉత్పత్తులు."
+
+msgid "Enter a whole quantity from 1 to %(maximum)s."
+msgstr "1 నుండి %(maximum)s వరకు పూర్ణ సంఖ్యను నమోదు చేయండి."
+
+msgid "Estimated total: --"
+msgstr "అంచనా మొత్తం: --"
+
+msgid "Estimated total: Rs. "
+msgstr "అంచనా మొత్తం: రూ. "
+
+msgid "Please choose a discussion topic."
+msgstr "చర్చ అంశాన్ని ఎంచుకోండి."
+
+msgid "Please enter a discussion title."
+msgstr "చర్చ శీర్షికను నమోదు చేయండి."
+
+msgid "Please write your question or tip."
+msgstr "మీ ప్రశ్న లేదా చిట్కాను రాయండి."
+
+msgid "Please complete the highlighted fields before posting."
+msgstr "పోస్ట్ చేయడానికి ముందు గుర్తించిన ఖాళీలను పూరించండి."
+
+msgid "Submitting your discussion."
+msgstr "మీ చర్చను సమర్పిస్తోంది."
+
+msgid "Hide farming tips"
+msgstr "వ్యవసాయ సూచనలను దాచండి"
+
+msgid "Show farming tips"
+msgstr "వ్యవసాయ సూచనలను చూపండి"
+
+msgid "Photo removed. You can choose another or continue without a photo."
+msgstr "ఫోటో తొలగించబడింది. మరొకటి ఎంచుకోండి లేదా ఫోటో లేకుండా కొనసాగండి."
+
+msgid "That photo is too large. Choose one smaller than 5 MB."
+msgstr "ఆ ఫోటో చాలా పెద్దది. 5 MB కంటే చిన్నదాన్ని ఎంచుకోండి."
+
+msgid "Choose a JPG, PNG, or WebP photo."
+msgstr "JPG, PNG లేదా WebP ఫోటోను ఎంచుకోండి."
+
+msgid "Photo ready. It will be saved when you save this product."
+msgstr "ఫోటో సిద్ధంగా ఉంది. ఉత్పత్తిని సేవ్ చేసినప్పుడు ఇది కూడా సేవ్ అవుతుంది."
+
+msgid ""
+"We could not preview that photo. Choose another photo or continue without "
+"one."
+msgstr "ఆ ఫోటోను ప్రివ్యూ చేయలేకపోయాం. మరో ఫోటో ఎంచుకోండి లేదా ఫోటో లేకుండా కొనసాగండి."
+
+msgid "The current photo will be removed when you save."
+msgstr "సేవ్ చేసినప్పుడు ప్రస్తుత ఫోటో తొలగించబడుతుంది."
+
+msgid "The current photo will stay unless you choose a new one."
+msgstr "కొత్తది ఎంచుకోకపోతే ప్రస్తుత ఫోటో అలాగే ఉంటుంది."
+
+msgid "The current PDF will be removed when you save."
+msgstr "సేవ్ చేసినప్పుడు ప్రస్తుత PDF తొలగించబడుతుంది."
+
+msgid ""
+"Your current PDF will stay. Choose a PDF to replace it, or mark it for "
+"removal."
+msgstr "ప్రస్తుత PDF అలాగే ఉంటుంది. మార్చడానికి PDF ఎంచుకోండి లేదా తొలగించడానికి గుర్తించండి."
+
+msgid ""
+"No PDF is needed to save this product. You can leave this optional field "
+"empty."
+msgstr "ఈ ఉత్పత్తిని సేవ్ చేయడానికి PDF అవసరం లేదు. ఈ ఐచ్ఛిక ఖాళీని ఖాళీగా వదలవచ్చు."
+
+msgid ""
+"That does not look like a PDF. Choose a PDF file, or leave this optional "
+"field empty."
+msgstr "ఇది PDFలా లేదు. PDF ఫైల్ ఎంచుకోండి లేదా ఈ ఐచ్ఛిక ఖాళీని వదలండి."
+
+msgid "That document is too large. Choose a PDF smaller than 10 MB."
+msgstr "ఆ పత్రం చాలా పెద్దది. 10 MB కంటే చిన్న PDF ఎంచుకోండి."
+
+msgid "PDF ready: %(name)s. It will replace the current PDF when you save."
+msgstr "PDF సిద్ధంగా ఉంది: %(name)s. సేవ్ చేసినప్పుడు ప్రస్తుత PDF స్థానంలో ఉంటుంది."
+
+msgid "PDF ready: %(name)s. It will be added when you save."
+msgstr "PDF సిద్ధంగా ఉంది: %(name)s. సేవ్ చేసినప్పుడు జోడించబడుతుంది."
+
+
+
+
+
+
+
+
+
+
+

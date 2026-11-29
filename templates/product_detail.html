@@ -1,0 +1,20 @@
+{% load i18n %}
+{% load static i18n %}
+{% translate "Local farmer" as local_farmer_label %}{% translate "Not provided" as not_provided_label %}
+<!DOCTYPE html><html lang="{{ LANGUAGE_CODE }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% blocktranslate with name=product.name %}{{ name }} | AgriConnect{% endblocktranslate %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+{% include 'partials/site_header.html' %}
+<main class="section"><div class="container product-form-container">
+<p class="eyebrow">{% trans "Product details" %}</p><h1>{{ product.name }}</h1>
+{% if product.image %}<img class="detail-product-image" src="{{ product.image.url }}" alt="{% blocktranslate with name=product.name %}Photo of {{ name }}{% endblocktranslate %}">{% else %}<img class="detail-product-image" src="{% static 'images/product-placeholder.svg' %}" alt="{% translate 'No product photo' %}">{% endif %}
+<p><strong>{% trans "Category" %}:</strong> {{ product.category }}</p><p>{{ product.description }}</p><p><strong>{% trans "Price" %}:</strong> {% blocktranslate with price=product.price|floatformat:2 %}Rs. {{ price }}{% endblocktranslate %}</p><p><strong>{% trans "Available quantity" %}:</strong> {{ product.quantity }}</p>
+<p><strong>{% trans "Farmer" %}:</strong> {{ product.owner.username|default:local_farmer_label }}</p><p><strong>{% trans "Location" %}:</strong> {{ product.location }}</p><p><strong>{% trans "Pickup landmark" %}:</strong> {{ product.pickup_landmark|default:not_provided_label }}</p>
+<h2>{% trans "Contact Farmer" %}</h2>
+{% if not product.owner %}<p>{% trans "Contact details are unavailable for this listing." %}</p>
+{% elif not request.user.is_authenticated %}<p><a class="button" href="{{ contact_login_url }}">{% trans "Log in to contact the farmer" %}</a></p>
+{% elif not is_buyer %}<p>{% trans "Farmer phone numbers are available to authenticated buyers only." %}</p>
+{% elif not farmer_profile or not farmer_profile.phone_number %}<p>{% trans "The farmer has not provided a phone number." %}</p>
+{% elif not farmer_profile.share_phone %}<p>{% trans "The farmer has not enabled phone sharing." %}</p>
+{% else %}<p><a class="text-link" href="tel:{{ farmer_profile.phone_number }}">{% trans "Call farmer" %}: {{ farmer_profile.phone_number }}</a></p>{% endif %}
+{% if farmer_profile %}<p><strong>{% trans "Preferred communication language" %}:</strong> {{ farmer_language_label }}</p>{% endif %}
+<a href="{% url 'marketplace' %}" class="text-link">{% trans "Back to marketplace" %}</a>
+</div></main></body></html>

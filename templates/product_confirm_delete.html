@@ -1,0 +1,34 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% translate "Delete product | AgriConnect" %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include 'partials/site_header.html' %}
+
+    <main class="section product-form-section">
+        <section class="container delete-confirmation" aria-labelledby="delete-heading">
+            <p class="eyebrow">{% translate "Confirm your choice" %}</p>
+            <h1 id="delete-heading">{% blocktranslate with name=product.name %}Delete {{ name }}?{% endblocktranslate %}</h1>
+            <p>{% translate "This will remove the product listing from the marketplace. This action cannot be undone." %}</p>
+            <form method="post" action="{% url 'product_delete' product.pk %}">
+                {% csrf_token %}
+                <div class="product-form-actions">
+                    <button class="button delete-button" type="submit">{% translate "Yes, delete product" %}</button>
+                    <a class="button button-outline" href="{% url 'product_list' %}">{% translate "Cancel" %}</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Shared footer -->
+    <footer class="site-footer">
+        <div class="container footer-bottom"><p>{% translate "© 2026 AgriConnect. Growing together." %}</p><a href="{% url 'product_list' %}">{% translate "Back to marketplace" %}</a></div>
+    </footer>
+</body>
+</html>

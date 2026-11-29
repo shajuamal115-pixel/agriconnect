@@ -1,0 +1,1004 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:49+0530\n"
+"PO-Revision-Date: 2026-11-29 22:50+0530\n"
+"Last-Translator: AgriConnect translators\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Product photo (optional)"
+msgstr "Product photo (optional)"
+
+msgid "We could not read that photo. Choose a JPG, PNG, or WebP image."
+msgstr "We could not read that photo. Choose a JPG, PNG, or WebP image."
+
+msgid "PDF document (optional)"
+msgstr "PDF document (optional)"
+
+msgid "Choose a PDF document smaller than 10 MB."
+msgstr "Choose a PDF document smaller than 10 MB."
+
+msgid "Product name"
+msgstr "Product name"
+
+msgid "Category"
+msgstr "Category"
+
+msgid "Price"
+msgstr "Price"
+
+msgid "Available quantity"
+msgstr "Available quantity"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "Pickup landmark"
+msgstr "Pickup landmark"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Choose a photo smaller than 5 MB."
+msgstr "Choose a photo smaller than 5 MB."
+
+msgid "Choose a PDF smaller than 10 MB."
+msgstr "Choose a PDF smaller than 10 MB."
+
+msgid "That file could not be opened as a PDF. Choose a valid PDF document."
+msgstr "That file could not be opened as a PDF. Choose a valid PDF document."
+
+msgid "Remove saved photo"
+msgstr "Remove saved photo"
+
+msgid "Remove uploaded document"
+msgstr "Remove uploaded document"
+
+msgid "Topic"
+msgstr "Topic"
+
+msgid "Discussion title"
+msgstr "Discussion title"
+
+msgid "Your question or tip"
+msgstr "Your question or tip"
+
+msgid "Soil health"
+msgstr "Soil health"
+
+msgid "Pest management"
+msgstr "Pest management"
+
+msgid "Market access"
+msgstr "Market access"
+
+msgid "Water saving"
+msgstr "Water saving"
+
+msgid "Other farming topic"
+msgstr "Other farming topic"
+
+msgid "Choose a topic"
+msgstr "Choose a topic"
+
+msgid "Please enter a discussion title."
+msgstr "Please enter a discussion title."
+
+msgid "Please enter your question or tip."
+msgstr "Please enter your question or tip."
+
+msgid "Email address"
+msgstr "Email address"
+
+msgid "Farmer"
+msgstr "Farmer"
+
+msgid "Buyer"
+msgstr "Buyer"
+
+msgid "Account type"
+msgstr "Account type"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Phone number"
+msgstr "Phone number"
+
+msgid "Allow buyers to see my phone number"
+msgstr "Allow buyers to see my phone number"
+
+msgid "Preferred communication language"
+msgstr "Preferred communication language"
+
+msgid "Enter a valid phone number."
+msgstr "Enter a valid phone number."
+
+msgid "Product created successfully."
+msgstr "Product created successfully."
+
+msgid "Product updated successfully."
+msgstr "Product updated successfully."
+
+msgid "Product deleted successfully."
+msgstr "Product deleted successfully."
+
+msgid "Your profile was updated."
+msgstr "Your profile was updated."
+
+msgid "Your account was created. Please log in."
+msgstr "Your account was created. Please log in."
+
+msgid "You are now logged in."
+msgstr "You are now logged in."
+
+msgid "The username or password was not accepted."
+msgstr "The username or password was not accepted."
+
+msgid "You have been logged out."
+msgstr "You have been logged out."
+
+msgid "Add a product"
+msgstr "Add a product"
+
+msgid "Edit product"
+msgstr "Edit product"
+
+msgid "Your discussion was posted."
+msgstr "Your discussion was posted."
+
+msgid "Your discussion was updated."
+msgstr "Your discussion was updated."
+
+msgid "Your discussion was deleted."
+msgstr "Your discussion was deleted."
+
+msgid ""
+"Connect with local farmers, share practical advice, and learn with the "
+"AgriConnect community."
+msgstr "Connect with local farmers, share practical advice, and learn with the AgriConnect community."
+"Connect with local farmers, share practical advice, and learn with the "
+"AgriConnect community."
+
+msgid "Farmer Community | AgriConnect"
+msgstr "Farmer Community | AgriConnect"
+
+msgid "The AgriConnect community"
+msgstr "The AgriConnect community"
+
+msgid "Farm knowledge grows when it is shared."
+msgstr "Farm knowledge grows when it is shared."
+
+msgid ""
+"Ask a question, share what works on your farm, and learn from growers who "
+"understand your season."
+msgstr "Ask a question, share what works on your farm, and learn from growers who understand your season."
+"Ask a question, share what works on your farm, and learn from growers who "
+"understand your season."
+
+msgid "Start a discussion"
+msgstr "Start a discussion"
+
+msgid "From the field"
+msgstr "From the field"
+
+msgid "Farmer discussions"
+msgstr "Farmer discussions"
+
+msgid "Share your experience"
+msgstr "Share your experience"
+
+msgid "Posted"
+msgstr "Posted"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid ""
+"There are no discussions yet. Start the first conversation with your farming "
+"community."
+msgstr "There are no discussions yet. Start the first conversation with your farming community."
+"There are no discussions yet. Start the first conversation with your farming "
+"community."
+
+msgid "Explore the community"
+msgstr "Explore the community"
+
+msgid "Popular topics"
+msgstr "Popular topics"
+
+msgid "Good conversations start with a question."
+msgstr "Good conversations start with a question."
+
+msgid ""
+"Share details about your crop and growing conditions so other farmers can "
+"offer useful advice."
+msgstr "Share details about your crop and growing conditions so other farmers can offer useful advice."
+"Share details about your crop and growing conditions so other farmers can "
+"offer useful advice."
+
+msgid "Your experience matters"
+msgstr "Your experience matters"
+
+msgid "Share a question or a practical tip with farmers in the community."
+msgstr "Share a question or a practical tip with farmers in the community."
+
+msgid "Please check your discussion details:"
+msgstr "Please check your discussion details:"
+
+msgid "Posting as"
+msgstr "Posting as"
+
+msgid "Cancel editing"
+msgstr "Cancel editing"
+
+msgid "Your discussion will be saved and shared with the community."
+msgstr "Your discussion will be saved and shared with the community."
+
+msgid ""
+"Posting is available to Farmer and Buyer accounts, and authorized community "
+"moderators."
+msgstr "Posting is available to Farmer and Buyer accounts, and authorized community moderators."
+"Posting is available to Farmer and Buyer accounts, and authorized community "
+"moderators."
+
+msgid "Log in"
+msgstr "Log in"
+
+msgid "as a Farmer or Buyer to share a discussion."
+msgstr "as a Farmer or Buyer to share a discussion."
+
+msgid "Small steps, healthy farms"
+msgstr "Small steps, healthy farms"
+
+msgid "Field notes for this week"
+msgstr "Field notes for this week"
+
+msgid ""
+"A few simple reminders to help prepare for changing weather and the next "
+"planting cycle."
+msgstr "A few simple reminders to help prepare for changing weather and the next planting cycle."
+"A few simple reminders to help prepare for changing weather and the next "
+"planting cycle."
+
+msgid "Hide farming tips"
+msgstr "Hide farming tips"
+
+msgid "Check soil moisture before watering."
+msgstr "Check soil moisture before watering."
+
+msgid "A quick check below the surface can help prevent overwatering."
+msgstr "A quick check below the surface can help prevent overwatering."
+
+msgid "Keep a simple field record."
+msgstr "Keep a simple field record."
+
+msgid ""
+"Note planting dates, rainfall, and crop observations for future planning."
+msgstr "Note planting dates, rainfall, and crop observations for future planning."
+"Note planting dates, rainfall, and crop observations for future planning."
+
+msgid "Inspect plants regularly."
+msgstr "Inspect plants regularly."
+
+msgid "Early checks can help you notice changes and seek advice sooner."
+msgstr "Early checks can help you notice changes and seek advice sooner."
+
+msgid "AgriConnect"
+msgstr "AgriConnect"
+
+msgid ""
+"Connecting farms, buyers, and communities for a more sustainable future."
+msgstr "Connecting farms, buyers, and communities for a more sustainable future."
+"Connecting farms, buyers, and communities for a more sustainable future."
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Marketplace"
+msgstr "Marketplace"
+
+#| msgid "AgriConnect | Growing Together"
+msgid "© 2026 AgriConnect. Growing together."
+msgstr "© 2026 AgriConnect. Growing together."
+
+msgid "Made for a better harvest."
+msgstr "Made for a better harvest."
+
+msgid "Delete discussion | AgriConnect"
+msgstr "Delete discussion | AgriConnect"
+
+msgid "Community moderation"
+msgstr "Community moderation"
+
+msgid "Delete this discussion?"
+msgstr "Delete this discussion?"
+
+msgid ""
+"This discussion will be removed from the community feed. This action cannot "
+"be undone."
+msgstr "This discussion will be removed from the community feed. This action cannot be undone."
+"This discussion will be removed from the community feed. This action cannot "
+"be undone."
+
+msgid "Yes, delete discussion"
+msgstr "Yes, delete discussion"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Back to Community"
+msgstr "Back to Community"
+
+msgid "Local farmer"
+msgstr "Local farmer"
+
+msgid ""
+"AgriConnect helps farmers find buyers, share knowledge, and grow their "
+"businesses."
+msgstr "AgriConnect helps farmers find buyers, share knowledge, and grow their businesses."
+"AgriConnect helps farmers find buyers, share knowledge, and grow their "
+"businesses."
+
+msgid "AgriConnect | Growing Together"
+msgstr "AgriConnect | Growing Together"
+
+msgid "Green farmland stretching across the countryside"
+msgstr "Green farmland stretching across the countryside"
+
+msgid "Better connections. Stronger harvests."
+msgstr "Better connections. Stronger harvests."
+
+msgid "A brighter future"
+msgstr "A brighter future"
+
+msgid "for every farmer"
+msgstr "for every farmer"
+
+msgid ""
+"AgriConnect brings farmers and buyers together to share knowledge, reach new "
+"markets, and grow their businesses."
+msgstr "AgriConnect brings farmers and buyers together to share knowledge, reach new markets, and grow their businesses."
+"AgriConnect brings farmers and buyers together to share knowledge, reach new "
+"markets, and grow their businesses."
+
+msgid "Get Started"
+msgstr "Get Started"
+
+msgid "Rooted in community. Growing with purpose."
+msgstr "Rooted in community. Growing with purpose."
+
+msgid "Fresh from the farm"
+msgstr "Fresh from the farm"
+
+msgid "Featured products"
+msgstr "Featured products"
+
+msgid "Explore marketplace"
+msgstr "Explore marketplace"
+
+#, python-format
+msgid "Rs. %(price)s · %(quantity)s available"
+msgstr "Rs. %(price)s · %(quantity)s available"
+
+msgid "Pickup:"
+msgstr "Pickup:"
+
+msgid "View Details / Contact Farmer"
+msgstr "View Details / Contact Farmer"
+
+msgid ""
+"There are no products available yet. Visit the marketplace again when "
+"farmers add listings."
+msgstr "There are no products available yet. Visit the marketplace again when farmers add listings."
+"There are no products available yet. Visit the marketplace again when "
+"farmers add listings."
+
+msgid "Simple by nature"
+msgstr "Simple by nature"
+
+msgid "Good things grow when we work together."
+msgstr "Good things grow when we work together."
+
+msgid ""
+"AgriConnect makes it easier for local farms and the people who value fresh, "
+"responsible food to find each other."
+msgstr "AgriConnect makes it easier for local farms and the people who value fresh, responsible food to find each other."
+"AgriConnect makes it easier for local farms and the people who value fresh, "
+"responsible food to find each other."
+
+msgid "01"
+msgstr "01"
+
+msgid "Farmers share their harvest"
+msgstr "Farmers share their harvest"
+
+msgid ""
+"Showcase your products, tell your story, and connect directly with "
+"interested buyers."
+msgstr "Showcase your products, tell your story, and connect directly with interested buyers."
+"Showcase your products, tell your story, and connect directly with "
+"interested buyers."
+
+msgid "02"
+msgstr "02"
+
+msgid "Buyers discover local farms"
+msgstr "Buyers discover local farms"
+
+msgid "Explore seasonal produce and find trusted growers in your community."
+msgstr "Explore seasonal produce and find trusted growers in your community."
+
+msgid "03"
+msgstr "03"
+
+msgid "Everyone grows together"
+msgstr "Everyone grows together"
+
+msgid ""
+"Build lasting relationships that support farmers and strengthen local food "
+"networks."
+msgstr "Build lasting relationships that support farmers and strengthen local food networks."
+"Build lasting relationships that support farmers and strengthen local food "
+"networks."
+
+msgid "Growing better, together"
+msgstr "Growing better, together"
+
+msgid "Your community is ready to grow with you."
+msgstr "Your community is ready to grow with you."
+
+msgid ""
+"Meet fellow farmers, exchange practical ideas, and find new opportunities "
+"close to home."
+msgstr "Meet fellow farmers, exchange practical ideas, and find new opportunities close to home."
+"Meet fellow farmers, exchange practical ideas, and find new opportunities "
+"close to home."
+
+msgid "Join the community"
+msgstr "Join the community"
+
+msgid "Community"
+msgstr "Community"
+
+msgid "Log in to your AgriConnect account."
+msgstr "Log in to your AgriConnect account."
+
+msgid "Log in | AgriConnect"
+msgstr "Log in | AgriConnect"
+
+msgid "Welcome back"
+msgstr "Welcome back"
+
+msgid "Log in to AgriConnect"
+msgstr "Log in to AgriConnect"
+
+msgid "Use your username and password to continue."
+msgstr "Use your username and password to continue."
+
+msgid "Create an account"
+msgstr "Create an account"
+
+msgid "Forgot your password?"
+msgstr "Forgot your password?"
+
+msgid "Browse products"
+msgstr "Browse products"
+
+msgid "Legacy listing"
+msgstr "Legacy listing"
+
+msgid ""
+"Browse fresh local produce and farm goods on the AgriConnect marketplace."
+msgstr "Browse fresh local produce and farm goods on the AgriConnect marketplace."
+"Browse fresh local produce and farm goods on the AgriConnect marketplace."
+
+msgid "Marketplace | AgriConnect"
+msgstr "Marketplace | AgriConnect"
+
+msgid "Marketplace messages"
+msgstr "Marketplace messages"
+
+msgid "The AgriConnect marketplace"
+msgstr "The AgriConnect marketplace"
+
+msgid "Good food, grown close to home."
+msgstr "Good food, grown close to home."
+
+msgid ""
+"Discover fresh harvests and farm-made goods from growers in your community."
+msgstr "Discover fresh harvests and farm-made goods from growers in your community."
+"Discover fresh harvests and farm-made goods from growers in your community."
+
+msgid "Rows of green crops growing on a farm"
+msgstr "Rows of green crops growing on a farm"
+
+msgid "Every purchase helps local farms thrive."
+msgstr "Every purchase helps local farms thrive."
+
+msgid "Search farm products"
+msgstr "Search farm products"
+
+msgid "What are you looking for?"
+msgstr "What are you looking for?"
+
+msgid "Try tomatoes or honey"
+msgstr "Try tomatoes or honey"
+
+msgid "Product type"
+msgstr "Product type"
+
+msgid "All products"
+msgstr "All products"
+
+msgid "Farm location"
+msgstr "Farm location"
+
+msgid "Town or region"
+msgstr "Town or region"
+
+msgid "Search products"
+msgstr "Search products"
+
+#, python-format
+msgid "Showing %(count)s products."
+msgstr "Showing %(count)s products."
+
+msgid "Last used search"
+msgstr "Last used search"
+
+msgid "Clear remembered search"
+msgstr "Clear remembered search"
+
+msgid "Marketplace display preference"
+msgstr "Marketplace display preference"
+
+msgid "Display:"
+msgstr "Display:"
+
+msgid "Normal View"
+msgstr "Normal View"
+
+msgid "Compact View"
+msgstr "Compact View"
+
+msgid "Picked with care"
+msgstr "Picked with care"
+
+msgid "My product listings"
+msgstr "My product listings"
+
+msgid "Marketplace listings"
+msgstr "Marketplace listings"
+
+#, python-format
+msgid "Available: %(quantity)s"
+msgstr "Available: %(quantity)s"
+
+#, python-format
+msgid "Quantity (up to %(quantity)s)"
+msgstr "Quantity (up to %(quantity)s)"
+
+#, python-format
+msgid "Estimated total: Rs. %(price)s"
+msgstr "Estimated total: Rs. %(price)s"
+
+msgid "Currently out of stock"
+msgstr "Currently out of stock"
+
+msgid "View product document (PDF)"
+msgstr "View product document (PDF)"
+
+msgid ""
+"No products are currently available to browse. In-stock farm listings will "
+"appear here."
+msgstr "No products are currently available to browse. In-stock farm listings will appear here."
+"No products are currently available to browse. In-stock farm listings will "
+"appear here."
+
+msgid "Current marketplace stock"
+msgstr "Current marketplace stock"
+
+msgid "Product availability"
+msgstr "Product availability"
+
+msgid "In-stock product listings from AgriConnect farmers"
+msgstr "In-stock product listings from AgriConnect farmers"
+
+msgid "Product"
+msgstr "Product"
+
+msgid "Pickup landmark:"
+msgstr "Pickup landmark:"
+
+msgid ""
+"No products are currently available. In-stock listings will appear here when "
+"farmers add them."
+msgstr "No products are currently available. In-stock listings will appear here when farmers add them."
+"No products are currently available. In-stock listings will appear here when "
+"farmers add them."
+
+msgid "A note on seasonal buying"
+msgstr "A note on seasonal buying"
+
+msgid "Harvests change throughout the year"
+msgstr "Harvests change throughout the year"
+
+msgid ""
+"Use the product listings above for current descriptions and stock. For "
+"growing advice or questions for local farmers, visit the AgriConnect "
+"community."
+msgstr "Use the product listings above for current descriptions and stock. For growing advice or questions for local farmers, visit the AgriConnect community."
+"Use the product listings above for current descriptions and stock. For "
+"growing advice or questions for local farmers, visit the AgriConnect "
+"community."
+
+msgid "Meet the farmers"
+msgstr "Meet the farmers"
+
+msgid "Main navigation"
+msgstr "Main navigation"
+
+msgid "AgriConnect home"
+msgstr "AgriConnect home"
+
+msgid "Browse Products"
+msgstr "Browse Products"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "My Profile"
+msgstr "My Profile"
+
+msgid "My Products"
+msgstr "My Products"
+
+msgid "Admin Dashboard"
+msgstr "Admin Dashboard"
+
+msgid "Add Product"
+msgstr "Add Product"
+
+msgid "Log out"
+msgstr "Log out"
+
+msgid "Sign up"
+msgstr "Sign up"
+
+msgid "Site messages"
+msgstr "Site messages"
+
+msgid "Password updated | AgriConnect"
+msgstr "Password updated | AgriConnect"
+
+msgid "All set"
+msgstr "All set"
+
+msgid "Your password has been updated"
+msgstr "Your password has been updated"
+
+msgid "You can now log in with your new password."
+msgstr "You can now log in with your new password."
+
+msgid "Choose a new password | AgriConnect"
+msgstr "Choose a new password | AgriConnect"
+
+msgid "Account security"
+msgstr "Account security"
+
+msgid "Choose a new password"
+msgstr "Choose a new password"
+
+msgid "Enter your new password twice so we can confirm it."
+msgstr "Enter your new password twice so we can confirm it."
+
+msgid "Save new password"
+msgstr "Save new password"
+
+msgid ""
+"This password reset link is invalid or has expired. Request a new link to "
+"continue."
+msgstr "This password reset link is invalid or has expired. Request a new link to continue."
+"This password reset link is invalid or has expired. Request a new link to "
+"continue."
+
+msgid "Request a new reset link"
+msgstr "Request a new reset link"
+
+msgid "Check your email | AgriConnect"
+msgstr "Check your email | AgriConnect"
+
+msgid "Next step"
+msgstr "Next step"
+
+msgid "Check your email"
+msgstr "Check your email"
+
+msgid ""
+"If an account matches that email address, password reset instructions have "
+"been sent. Check your inbox and spam folder."
+msgstr "If an account matches that email address, password reset instructions have been sent. Check your inbox and spam folder."
+"If an account matches that email address, password reset instructions have "
+"been sent. Check your inbox and spam folder."
+
+msgid "Return to log in"
+msgstr "Return to log in"
+
+#, python-format
+msgid "Hello %(username)s,"
+msgstr "Hello %(username)s,"
+
+msgid ""
+"We received a request to reset the password for your AgriConnect account."
+msgstr "We received a request to reset the password for your AgriConnect account."
+"We received a request to reset the password for your AgriConnect account."
+
+msgid "Use this secure link to choose a new password:"
+msgstr "Use this secure link to choose a new password:"
+
+msgid ""
+"If you did not request a password reset, you can ignore this email. Your "
+"password will not change."
+msgstr "If you did not request a password reset, you can ignore this email. Your password will not change."
+"If you did not request a password reset, you can ignore this email. Your "
+"password will not change."
+
+msgid "Reset password | AgriConnect"
+msgstr "Reset password | AgriConnect"
+
+msgid "Account help"
+msgstr "Account help"
+
+msgid ""
+"Enter the email address for your AgriConnect account. If it matches an "
+"account, we will send a secure reset link."
+msgstr "Enter the email address for your AgriConnect account. If it matches an account, we will send a secure reset link."
+"Enter the email address for your AgriConnect account. If it matches an "
+"account, we will send a secure reset link."
+
+msgid "Registered email address"
+msgstr "Registered email address"
+
+msgid "Send reset link"
+msgstr "Send reset link"
+
+msgid "Back to log in"
+msgstr "Back to log in"
+
+msgid "Reset your AgriConnect password"
+msgstr "Reset your AgriConnect password"
+
+msgid "Delete product | AgriConnect"
+msgstr "Delete product | AgriConnect"
+
+msgid "Confirm your choice"
+msgstr "Confirm your choice"
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "Delete %(name)s?"
+
+msgid ""
+"This will remove the product listing from the marketplace. This action "
+"cannot be undone."
+msgstr "This will remove the product listing from the marketplace. This action cannot be undone."
+"This will remove the product listing from the marketplace. This action "
+"cannot be undone."
+
+msgid "Yes, delete product"
+msgstr "Yes, delete product"
+
+msgid "Back to marketplace"
+msgstr "Back to marketplace"
+
+msgid "Not provided"
+msgstr "Not provided"
+
+#, python-format
+msgid "%(name)s | AgriConnect"
+msgstr "%(name)s | AgriConnect"
+
+msgid "Product details"
+msgstr "Product details"
+
+#, python-format
+msgid "Photo of %(name)s"
+msgstr "Photo of %(name)s"
+
+msgid "No product photo"
+msgstr "No product photo"
+
+#, python-format
+msgid "Rs. %(price)s"
+msgstr "Rs. %(price)s"
+
+msgid "Contact Farmer"
+msgstr "Contact Farmer"
+
+msgid "Contact details are unavailable for this listing."
+msgstr "Contact details are unavailable for this listing."
+
+msgid "Log in to contact the farmer"
+msgstr "Log in to contact the farmer"
+
+msgid "Farmer phone numbers are available to authenticated buyers only."
+msgstr "Farmer phone numbers are available to authenticated buyers only."
+
+msgid "The farmer has not provided a phone number."
+msgstr "The farmer has not provided a phone number."
+
+msgid "The farmer has not enabled phone sharing."
+msgstr "The farmer has not enabled phone sharing."
+
+msgid "Call farmer"
+msgstr "Call farmer"
+
+msgid "Marketplace listing"
+msgstr "Marketplace listing"
+
+msgid ""
+"Enter the product details below. Fields marked as required must be completed."
+msgstr "Enter the product details below. Fields marked as required must be completed."
+"Enter the product details below. Fields marked as required must be completed."
+
+msgid "We could not save this product yet. Please check these details:"
+msgstr "We could not save this product yet. Please check these details:"
+
+msgid "Product photo"
+msgstr "Product photo"
+
+msgid "(optional)"
+msgstr "(optional)"
+
+msgid ""
+"A photo helps buyers recognize your product. JPG, PNG or WebP photos under 5 "
+"MB work best. This is optional, so you can save without a photo."
+msgstr "A photo helps buyers recognize your product. JPG, PNG or WebP photos under 5 MB work best. This is optional, so you can save without a photo."
+"A photo helps buyers recognize your product. JPG, PNG or WebP photos under 5 "
+"MB work best. This is optional, so you can save without a photo."
+
+msgid "Product photo preview"
+msgstr "Product photo preview"
+
+#, python-format
+msgid "Current photo of %(name)s"
+msgstr "Current photo of %(name)s"
+
+msgid "No photo added yet"
+msgstr "No photo added yet"
+
+msgid "Preview of the selected product photo"
+msgstr "Preview of the selected product photo"
+
+msgid ""
+"Your current photo is shown. Choose a new photo to replace it, or mark "
+"Remove the current saved photo below."
+msgstr "Your current photo is shown. Choose a new photo to replace it, or mark Remove the current saved photo below."
+"Your current photo is shown. Choose a new photo to replace it, or mark "
+"Remove the current saved photo below."
+
+msgid "You can add a photo now or continue without one."
+msgstr "You can add a photo now or continue without one."
+
+msgid "Take a New Photo"
+msgstr "Take a New Photo"
+
+msgid "Take a Photo"
+msgstr "Take a Photo"
+
+msgid "Choose a Replacement Photo"
+msgstr "Choose a Replacement Photo"
+
+msgid "Choose from Gallery"
+msgstr "Choose from Gallery"
+
+msgid "Remove selected photo"
+msgstr "Remove selected photo"
+
+msgid "Remove the current saved photo"
+msgstr "Remove the current saved photo"
+
+msgid "Three steps for adding a product photo"
+msgstr "Three steps for adding a product photo"
+
+msgid "Adding a photo is easy"
+msgstr "Adding a photo is easy"
+
+msgid "Tap the upload button."
+msgstr "Tap the upload button."
+
+msgid "Select a photo or take a new one."
+msgstr "Select a photo or take a new one."
+
+msgid "Save your product."
+msgstr "Save your product."
+
+msgid "PDF document"
+msgstr "PDF document"
+
+msgid ""
+"Choose a PDF under 10 MB, such as a quality certificate or product details. "
+"It is optional; you can save without a document."
+msgstr "Choose a PDF under 10 MB, such as a quality certificate or product details. It is optional; you can save without a document."
+"Choose a PDF under 10 MB, such as a quality certificate or product details. "
+"It is optional; you can save without a document."
+
+msgid "Currently uploaded document"
+msgstr "Currently uploaded document"
+
+msgid "Open or download this PDF"
+msgstr "Open or download this PDF"
+
+msgid "No document uploaded yet."
+msgstr "No document uploaded yet."
+
+msgid ""
+"Your current PDF will stay unless you choose a replacement or mark it for "
+"removal below."
+msgstr "Your current PDF will stay unless you choose a replacement or mark it for removal below."
+"Your current PDF will stay unless you choose a replacement or mark it for "
+"removal below."
+
+msgid "No PDF is needed to save this product."
+msgstr "No PDF is needed to save this product."
+
+msgid "Remove the currently uploaded document"
+msgstr "Remove the currently uploaded document"
+
+msgid "Save product"
+msgstr "Save product"
+
+msgid "Account settings"
+msgstr "Account settings"
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Save profile"
+msgstr "Save profile"
+
+msgid "Create an AgriConnect Farmer or Buyer account."
+msgstr "Create an AgriConnect Farmer or Buyer account."
+
+msgid "Sign up | AgriConnect"
+msgstr "Sign up | AgriConnect"
+
+msgid "Join the growing community"
+msgstr "Join the growing community"
+
+msgid "Create your account"
+msgstr "Create your account"
+
+msgid ""
+"Choose Farmer to list and manage your own products, or Buyer to browse the "
+"marketplace."
+msgstr "Choose Farmer to list and manage your own products, or Buyer to browse the marketplace."
+"Choose Farmer to list and manage your own products, or Buyer to browse the "
+"marketplace."
+
+msgid "Create account"
+msgstr "Create account"
+
+msgid "I already have an account"
+msgstr "I already have an account"
+
+

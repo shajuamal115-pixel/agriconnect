@@ -1,0 +1,169 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% translate 'Connect with local farmers, share practical advice, and learn with the AgriConnect community.' %}">
+    <title>{% translate "Farmer Community | AgriConnect" %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% url 'javascript-catalog' %}"></script>
+    <script defer src="{% static 'js/script.js' %}"></script>
+</head>
+<body>
+    {% include 'partials/site_header.html' %}
+
+    <main>
+        <!-- Community introduction -->
+        <section class="community-page-intro" aria-labelledby="community-page-heading">
+            <div class="container community-page-intro-content">
+                <p class="eyebrow">{% translate "The AgriConnect community" %}</p>
+                <h1 id="community-page-heading">{% translate "Farm knowledge grows when it is shared." %}</h1>
+                <p>{% translate "Ask a question, share what works on your farm, and learn from growers who understand your season." %}</p>
+                <a class="button button-light" href="#discussion-form">{% translate "Start a discussion" %} <span aria-hidden="true">&#8595;</span></a>
+            </div>
+        </section>
+
+        <!-- Farmer discussion posts and popular topics -->
+        <section class="section community-discussions" aria-labelledby="discussions-heading">
+            <div class="container community-layout">
+                <div class="discussion-main">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">{% translate "From the field" %}</p>
+                            <h2 id="discussions-heading">{% translate "Farmer discussions" %}</h2>
+                        </div>
+                        <a class="text-link" href="#discussion-form">{% translate "Share your experience" %} <span aria-hidden="true">&#8594;</span></a>
+                    </div>
+                    <div class="discussion-list">
+                        {% for post in posts %}
+                            <article class="discussion-card">
+                                <div class="discussion-meta">
+                                    <span class="topic-label">{{ post.topic_label }}</span>
+                                    <span>{{ post.author_name }}</span>
+                                </div>
+                                <h3>{{ post.title }}</h3>
+                                <p>{{ post.message|linebreaksbr }}</p>
+                                <p class="discussion-byline">{% translate "Posted" %} <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"M j, Y, g:i a" }}</time></p>
+                                {% if post.can_edit or post.can_delete %}
+                                    <div class="discussion-actions">
+                                        {% if post.can_edit %}
+                                            <a class="button button-small button-outline" href="{% url 'community_post_edit' post.pk %}">{% translate "Edit" %}</a>
+                                        {% endif %}
+                                        {% if post.can_delete %}
+                                            <a class="button button-small button-outline discussion-delete-link" href="{% url 'community_post_delete' post.pk %}">{% translate "Delete" %}</a>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </article>
+                        {% empty %}
+                            <p class="discussion-empty">{% translate "There are no discussions yet. Start the first conversation with your farming community." %}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <aside class="community-aside" aria-labelledby="topics-heading">
+                    <p class="eyebrow">{% translate "Explore the community" %}</p>
+                    <h2 id="topics-heading">{% translate "Popular topics" %}</h2>
+                    <ul class="topic-list">
+                        {% for topic_name, topic_count in community_topics %}
+                            <li><a href="#discussions-heading"><span>{{ topic_name }}</span><span>{{ topic_count }}</span></a></li>
+                        {% endfor %}
+                    </ul>
+                    <div class="aside-note">
+                        <h3>{% translate "Good conversations start with a question." %}</h3>
+                        <p>{% translate "Share details about your crop and growing conditions so other farmers can offer useful advice." %}</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Discussion form with a visible label for every field -->
+        <section class="section discussion-form-section" aria-labelledby="form-heading">
+            <div class="container form-layout">
+                <div class="form-intro">
+                    <p class="eyebrow">{% translate "Your experience matters" %}</p>
+                    <h2 id="form-heading">{% translate "Start a discussion" %}</h2>
+                    <p>{% translate "Share a question or a practical tip with farmers in the community." %}</p>
+                </div>
+                {% if can_post %}
+                    <form class="discussion-form" id="discussion-form" action="{% if editing_post %}{% url 'community_post_edit' editing_post.pk %}{% else %}{% url 'community' %}{% endif %}" method="post" novalidate>
+                        {% csrf_token %}
+                        {% if form.errors %}
+                            <div class="form-error-summary" role="alert">
+                                <strong>{% translate "Please check your discussion details:" %}</strong>
+                                <ul>
+                                    {% for field in form %}
+                                        {% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}
+                                    {% endfor %}
+                                    {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+                        <p class="posting-as">{% translate "Posting as" %} <strong>{{ request.user.get_username }}</strong></p>
+                        <div class="form-field">
+                            <label for="id_topic">{% translate "Topic" %}</label>
+                            {{ form.topic }}
+                            <small class="field-error" id="id_topic-error">{% for error in form.topic.errors %}{{ error }}{% endfor %}</small>
+                        </div>
+                        <div class="form-field">
+                            <label for="id_title">{% translate "Discussion title" %}</label>
+                            {{ form.title }}
+                            <small class="field-error" id="id_title-error">{% for error in form.title.errors %}{{ error }}{% endfor %}</small>
+                        </div>
+                        <div class="form-field">
+                            <label for="id_message">{% translate "Your question or tip" %}</label>
+                            {{ form.message }}
+                            <small class="field-error" id="id_message-error">{% for error in form.message.errors %}{{ error }}{% endfor %}</small>
+                        </div>
+                        <button class="button search-button" type="submit">{% if editing_post %}Save changes{% else %}Post discussion{% endif %}</button>
+                        <p class="discussion-feedback" id="discussion-feedback" role="status" aria-live="polite"></p>
+                        {% if editing_post %}
+                            <a class="text-link" href="{% url 'community' %}">{% translate "Cancel editing" %}</a>
+                        {% else %}
+                            <p class="form-note">{% translate "Your discussion will be saved and shared with the community." %}</p>
+                        {% endif %}
+                    </form>
+                {% elif user.is_authenticated %}
+                    <p class="community-access-note">{% translate "Posting is available to Farmer and Buyer accounts, and authorized community moderators." %}</p>
+                {% else %}
+                    <p class="community-access-note"><a href="{% url 'login' %}">{% translate "Log in" %}</a> {% translate "as a Farmer or Buyer to share a discussion." %}</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Practical tips use an ordered list to demonstrate list markup -->
+        <section class="section tips-section" aria-labelledby="tips-heading">
+            <div class="container tips-layout">
+                <div>
+                    <p class="eyebrow">{% translate "Small steps, healthy farms" %}</p>
+                    <h2 id="tips-heading">{% translate "Field notes for this week" %}</h2>
+                    <p class="tips-intro">{% translate "A few simple reminders to help prepare for changing weather and the next planting cycle." %}</p>
+                    <button class="button button-outline tips-toggle" id="toggle-tips" type="button" aria-controls="tip-list" aria-expanded="true" hidden>{% translate "Hide farming tips" %}</button>
+                </div>
+                <ol class="tip-list" id="tip-list">
+                    <li><span><strong>{% translate "Check soil moisture before watering." %}</strong> {% translate "A quick check below the surface can help prevent overwatering." %}</span></li>
+                    <li><span><strong>{% translate "Keep a simple field record." %}</strong> {% translate "Note planting dates, rainfall, and crop observations for future planning." %}</span></li>
+                    <li><span><strong>{% translate "Inspect plants regularly." %}</strong> {% translate "Early checks can help you notice changes and seek advice sooner." %}</span></li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared site footer -->
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a class="brand footer-logo" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">A</span><span>{% translate "AgriConnect" %}</span></a>
+                <p>{% translate "Connecting farms, buyers, and communities for a more sustainable future." %}</p>
+            </div>
+            <div class="footer-links">
+                <a href="{% url 'home' %}">{% translate "Home" %}</a>
+                <a href="{% url 'marketplace' %}">{% translate "Marketplace" %}</a>
+            </div>
+        </div>
+        <div class="container footer-bottom"><p>{% translate "© 2026 AgriConnect. Growing together." %}</p><p>{% translate "Made for a better harvest." %}</p></div>
+    </footer>
+</body>
+</html>

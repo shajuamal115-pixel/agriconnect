@@ -1,0 +1,42 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% translate 'Log in to your AgriConnect account.' %}">
+    <title>{% translate "Log in | AgriConnect" %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include 'partials/site_header.html' %}
+    <main class="section product-form-section">
+        <section class="container product-form-container" aria-labelledby="login-heading">
+            <p class="eyebrow">{% translate "Welcome back" %}</p>
+            <h1 id="login-heading">{% translate "Log in to AgriConnect" %}</h1>
+            <p class="form-intro-text">{% translate "Use your username and password to continue." %}</p>
+            <form class="product-form" method="post">
+                {% csrf_token %}
+                {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+                {% for error in form.non_field_errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+                {% for field in form %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="product-form-actions">
+                    <button class="button search-button" type="submit">{% translate "Log in" %}</button>
+                    <a class="button button-outline" href="{% url 'signup' %}">{% translate "Create an account" %}</a>
+                </div>
+                <p class="password-reset-link"><a class="text-link" href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a></p>
+            </form>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-bottom"><p>{% translate "© 2026 AgriConnect. Growing together." %}</p><a href="{% url 'marketplace' %}">{% translate "Browse products" %}</a></div>
+    </footer>
+</body>
+</html>

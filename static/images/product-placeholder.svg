@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">AgriConnect product photo placeholder</title>
+  <desc id="desc">Soft green hills and a sprouting plant for product listings without a photo.</desc>
+  <rect width="800" height="520" fill="#eaf2e9"/>
+  <circle cx="665" cy="105" r="52" fill="#f2d58b"/>
+  <path d="M0 315 Q180 205 370 315 T800 285 V520 H0Z" fill="#c8ddc3"/>
+  <path d="M0 390 Q170 305 365 390 T800 360 V520 H0Z" fill="#91b88f"/>
+  <path d="M398 420 C398 365 401 320 400 265" fill="none" stroke="#36764b" stroke-width="13" stroke-linecap="round"/>
+  <path d="M400 330 C343 326 321 293 328 261 C365 260 393 278 400 330Z" fill="#36764b"/>
+  <path d="M402 300 C410 251 445 230 481 242 C478 279 451 302 402 300Z" fill="#4f8b5c"/>
+  <path d="M345 421 H455" fill="none" stroke="#765b3c" stroke-width="12" stroke-linecap="round"/>
+</svg>

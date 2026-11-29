@@ -1,0 +1,228 @@
+{% load i18n %}
+{% translate "Legacy listing" as legacy_listing_label %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% translate 'Browse fresh local produce and farm goods on the AgriConnect marketplace.' %}">
+    <title>{% translate "Marketplace | AgriConnect" %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% url 'javascript-catalog' %}"></script>
+    <script defer src="{% static 'js/script.js' %}"></script>
+</head>
+<body class="marketplace-page marketplace-view-{{ view_preference }}">
+    {% include 'partials/site_header.html' %}
+
+    <main>
+        <!-- Query-string feedback remains for product CRUD; search memory uses the session below. -->
+        {% if success_message %}
+            <section class="container message-list" aria-label="{% translate 'Marketplace messages' %}">
+                <p class="site-message" role="status">{{ success_message }}</p>
+            </section>
+        {% endif %}
+        <!-- Page introduction and a captioned farm image -->
+        <section class="market-intro" aria-labelledby="market-heading">
+            <div class="container market-intro-layout">
+                <div class="market-intro-copy">
+                    <p class="eyebrow">{% translate "The AgriConnect marketplace" %}</p>
+                    <h1 id="market-heading">{% translate "Good food, grown close to home." %}</h1>
+                    <p>{% translate "Discover fresh harvests and farm-made goods from growers in your community." %}</p>
+                </div>
+                <figure class="market-figure">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                         alt="{% translate 'Rows of green crops growing on a farm' %}">
+                    <figcaption>{% translate "Every purchase helps local farms thrive." %}</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Product search filters the cards below by name, category, or location. -->
+        <section class="market-search-section" aria-labelledby="search-heading">
+            <div class="container">
+                <h2 id="search-heading" class="visually-hidden">{% translate "Search farm products" %}</h2>
+                <form id="marketplace-search-form" class="marketplace-search" action="{% url 'marketplace' %}" method="get" data-memory-url="{% url 'marketplace_search_memory' %}">
+                    <div class="form-field">
+                        <label for="product-search">{% translate "What are you looking for?" %}</label>
+                        <input id="product-search" name="q" type="search" value="{{ remembered_search_term }}" placeholder="{% translate 'Try tomatoes or honey' %}">
+                    </div>
+                    <div class="form-field">
+                        <label for="category">{% translate "Product type" %}</label>
+                        <select id="category" name="category">
+                            <option value="">{% translate "All products" %}</option>
+                            {% for category in categories %}
+                                <option value="{{ category|lower }}" {% if remembered_category == category|lower %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="location">{% translate "Farm location" %}</label>
+                        <input id="location" name="location" type="text" placeholder="{% translate 'Town or region' %}">
+                    </div>
+                    <button class="button search-button" type="submit">{% translate "Search products" %}</button>
+                </form>
+                <p class="search-feedback" id="search-feedback" role="status" aria-live="polite">{% blocktranslate with count=products|length %}Showing {{ count }} products.{% endblocktranslate %}</p>
+                <div class="marketplace-preference-row">
+                    {% if remembered_search_term or remembered_category %}
+                        <p class="market-result-note">
+                            {% translate "Last used search" %}{% if remembered_search_term %}: {{ remembered_search_term }}{% endif %}{% if remembered_category %}{% if remembered_search_term %}, {% else %}: {% endif %}{{ remembered_category|title }}{% endif %}
+                        </p>
+                    {% endif %}
+                    <form class="clear-search-form" action="{% url 'marketplace_search_clear' %}" method="post">
+                        {% csrf_token %}
+                        <button class="text-link clear-search-button" type="submit">{% translate "Clear remembered search" %}</button>
+                    </form>
+                    <div class="view-preference-control" aria-label="{% translate 'Marketplace display preference' %}">
+                        <span class="view-preference-label">{% translate "Display:" %}</span>
+                        <form action="{% url 'marketplace_view_preference' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="view" value="normal">
+                            <button class="button button-small view-mode-button {% if view_preference == 'normal' %}is-selected{% endif %}" type="submit" aria-pressed="{% if view_preference == 'normal' %}true{% else %}false{% endif %}">{% translate "Normal View" %}</button>
+                        </form>
+                        <form action="{% url 'marketplace_view_preference' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="view" value="compact">
+                            <button class="button button-small view-mode-button {% if view_preference == 'compact' %}is-selected{% endif %}" type="submit" aria-pressed="{% if view_preference == 'compact' %}true{% else %}false{% endif %}">{% translate "Compact View" %}</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- This separate token lets JavaScript save searches with a CSRF-protected POST. -->
+                <form id="marketplace-session-token" class="visually-hidden" aria-hidden="true">
+                    {% csrf_token %}
+                </form>
+            </div>
+        </section>
+
+        <!-- Product cards are loaded from saved database records. -->
+        <section class="section marketplace-products" aria-labelledby="products-heading">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">{% translate "Picked with care" %}</p>
+                        <h2 id="products-heading">{% if showing_my_products %}{% translate "My product listings" %}{% else %}{% translate "Marketplace listings" %}{% endif %}</h2>
+                    </div>
+                    {% if can_add_product %}<a class="button button-small search-button" href="{% url 'product_create' %}">{% translate "Add a product" %}</a>{% endif %}
+                </div>
+                <div class="market-product-grid">
+                    {% for product in products %}
+                        <article class="product-card market-product-card" data-product-name="{{ product.name|lower }}" data-category="{{ product.category|lower }}" data-farmer-location="{{ product.owner.username|default:legacy_listing_label|lower }} {{ product.location|lower }}">
+                            <figure class="market-product-photo">
+                                {% if product.image %}
+                                    <img src="{{ product.image.url }}" alt="Photo of {{ product.name }}">
+                                {% else %}
+                                    <img src="{% static 'images/product-placeholder.svg' %}" alt="No photo uploaded for {{ product.name }}">
+                                {% endif %}
+                                <figcaption>{{ product.category }}</figcaption>
+                            </figure>
+                            <div class="product-info">
+                                <h3>{{ product.name }}</h3>
+                                <p class="market-price">Rs. {{ product.price|floatformat:2 }}</p>
+                                <p class="product-detail">{% blocktranslate with quantity=product.quantity %}Available: {{ quantity }}{% endblocktranslate %}</p>
+                                <p class="product-description">{{ product.description }}</p>
+                                {% if product.quantity > 0 %}
+                                    <div class="price-calculator">
+                                        <label for="quantity-{{ product.pk }}">{% blocktranslate with quantity=product.quantity %}Quantity (up to {{ quantity }}){% endblocktranslate %}</label>
+                                        <input class="quantity-input" id="quantity-{{ product.pk }}" type="number" min="1" max="{{ product.quantity }}" step="1" value="1" data-unit-price="{{ product.price }}" data-maximum="{{ product.quantity }}" aria-describedby="total-{{ product.pk }} error-{{ product.pk }}">
+                                        <p class="calculated-total" id="total-{{ product.pk }}" aria-live="polite">{% blocktranslate with price=product.price|floatformat:2 %}Estimated total: Rs. {{ price }}{% endblocktranslate %}</p>
+                                        <p class="calculator-error" id="error-{{ product.pk }}" aria-live="polite"></p>
+                                    </div>
+                                {% else %}
+                                    <p class="product-detail">{% translate "Currently out of stock" %}</p>
+                                {% endif %}
+                                <p class="farmer-location">{{ product.owner.username|default:_('Legacy listing') }} <span aria-hidden="true">&middot;</span> {{ product.location }}{% if product.pickup_landmark %} <span aria-hidden="true">&middot;</span> {% translate "Pickup:" %} {{ product.pickup_landmark }}{% endif %}</p>
+                                <a class="text-link" href="{% url 'product_detail' product.pk %}">{% translate "View Details / Contact Farmer" %}</a>
+                                {% if product.document %}
+                                    <a class="product-document-link" href="{% url 'product_document' product.pk %}">{% translate "View product document (PDF)" %}</a>
+                                {% endif %}
+                                <div class="product-actions">
+                                    {% if perms.agriapp.change_product or user.is_authenticated and user.profile.role == 'farmer' and product.owner_id == user.id %}
+                                        <a class="button button-small button-outline" href="{% url 'product_update' product.pk %}">{% translate "Edit" %}</a>
+                                    {% endif %}
+                                    {% if perms.agriapp.delete_product or user.is_authenticated and user.profile.role == 'farmer' and product.owner_id == user.id %}
+                                        <a class="button button-small button-outline" href="{% url 'product_delete' product.pk %}">{% translate "Delete" %}</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </article>
+                    {% empty %}
+                        <p class="empty-state">{% translate "No products are currently available to browse. In-stock farm listings will appear here." %}</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Compact stock table reuses the same Product records as the cards above. -->
+        <section class="section availability-section" aria-labelledby="availability-heading">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">{% translate "Current marketplace stock" %}</p>
+                        <h2 id="availability-heading">{% translate "Product availability" %}</h2>
+                    </div>
+                </div>
+                <div class="table-scroll">
+                    <table class="availability-table">
+                        <caption>{% translate "In-stock product listings from AgriConnect farmers" %}</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">{% translate "Product" %}</th>
+                                <th scope="col">{% translate "Category" %}</th>
+                                <th scope="col">{% translate "Price" %}</th>
+                                <th scope="col">{% translate "Available quantity" %}</th>
+                                <th scope="col">{% translate "Farmer" %}</th>
+                                <th scope="col">{% translate "Location" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in available_products %}
+                                <tr class="availability-product-row"
+                                    data-product-name="{{ product.name|lower }}"
+                                    data-category="{{ product.category|lower }}"
+                                    data-farmer-location="{{ product.owner.username|default:legacy_listing_label|lower }} {{ product.location|lower }}">
+                                    <th scope="row">{{ product.name }}</th>
+                                    <td>{{ product.category }}</td>
+                                    <td>Rs. {{ product.price|floatformat:2 }}</td>
+                                    <td>{{ product.quantity }}</td>
+                                    <td>{{ product.owner.username|default:legacy_listing_label }}</td>
+                                    <td>{{ product.location }}{% if product.pickup_landmark %}<br><small>{% translate "Pickup landmark:" %} {{ product.pickup_landmark }}</small>{% endif %}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td class="table-empty-state" colspan="6">{% translate "No products are currently available. In-stock listings will appear here when farmers add them." %}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <aside class="market-aside seasonal-note" aria-labelledby="seasonal-heading">
+                    <p class="eyebrow">{% translate "A note on seasonal buying" %}</p>
+                    <h2 id="seasonal-heading">{% translate "Harvests change throughout the year" %}</h2>
+                    <p>{% translate "Use the product listings above for current descriptions and stock. For growing advice or questions for local farmers, visit the AgriConnect community." %}</p>
+                    <a class="text-link" href="{% url 'community' %}">{% translate "Meet the farmers" %} <span aria-hidden="true">&#8594;</span></a>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared site footer -->
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="footer-brand">
+                <a class="brand footer-logo" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">A</span><span>{% translate "AgriConnect" %}</span></a>
+                <p>{% translate "Connecting farms, buyers, and communities for a more sustainable future." %}</p>
+            </div>
+            <div class="footer-links">
+                <a href="{% url 'home' %}">{% translate "Home" %}</a>
+                <a href="{% url 'community' %}">{% translate "Community" %}</a>
+            </div>
+        </div>
+        <div class="container footer-bottom"><p>{% translate "© 2026 AgriConnect. Growing together." %}</p><p>{% translate "Made for a better harvest." %}</p></div>
+    </footer>
+</body>
+</html>
+
+
+
+
+

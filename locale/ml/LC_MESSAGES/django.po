@@ -1,0 +1,980 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:49+0530\n"
+"PO-Revision-Date: 2026-11-29 22:50+0530\n"
+"Last-Translator: AgriConnect translators\n"
+"Language-Team: Malayalam\n"
+"Language: ml\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Product photo (optional)"
+msgstr "ഉൽപ്പന്നത്തിന്റെ ഫോട്ടോ (ഐച്ഛികം)"
+
+msgid "We could not read that photo. Choose a JPG, PNG, or WebP image."
+msgstr "ആ ഫോട്ടോ വായിക്കാനായില്ല. JPG, PNG അല്ലെങ്കിൽ WebP ചിത്രം തിരഞ്ഞെടുക്കുക."
+
+msgid "PDF document (optional)"
+msgstr "PDF രേഖ (ഐച്ഛികം)"
+
+msgid "Choose a PDF document smaller than 10 MB."
+msgstr "10 MB-ൽ താഴെയുള്ള PDF രേഖ തിരഞ്ഞെടുക്കുക."
+
+msgid "Product name"
+msgstr "ഉൽപ്പന്നത്തിന്റെ പേര്"
+
+msgid "Category"
+msgstr "വിഭാഗം"
+
+msgid "Price"
+msgstr "വില"
+
+msgid "Available quantity"
+msgstr "ലഭ്യമായ അളവ്"
+
+msgid "Location"
+msgstr "സ്ഥലം"
+
+msgid "Pickup landmark"
+msgstr "പിക്കപ്പ് അടയാളസ്ഥലം"
+
+msgid "Description"
+msgstr "വിവരണം"
+
+msgid "Choose a photo smaller than 5 MB."
+msgstr "5 MB-ൽ താഴെയുള്ള ഫോട്ടോ തിരഞ്ഞെടുക്കുക."
+
+msgid "Choose a PDF smaller than 10 MB."
+msgstr "10 MB-ൽ താഴെയുള്ള PDF തിരഞ്ഞെടുക്കുക."
+
+msgid "That file could not be opened as a PDF. Choose a valid PDF document."
+msgstr "ആ ഫയൽ PDF ആയി തുറക്കാനായില്ല. സാധുവായ PDF രേഖ തിരഞ്ഞെടുക്കുക."
+
+msgid "Remove saved photo"
+msgstr "സംരക്ഷിച്ച ഫോട്ടോ നീക്കുക"
+
+msgid "Remove uploaded document"
+msgstr "അപ്‌ലോഡ് ചെയ്ത രേഖ നീക്കുക"
+
+msgid "Topic"
+msgstr "വിഷയം"
+
+msgid "Discussion title"
+msgstr "ചർച്ചയുടെ ശീർഷകം"
+
+msgid "Your question or tip"
+msgstr "നിങ്ങളുടെ ചോദ്യമോ നിർദ്ദേശമോ"
+
+msgid "Soil health"
+msgstr "മണ്ണിന്റെ ആരോഗ്യം"
+
+msgid "Pest management"
+msgstr "കീട നിയന്ത്രണം"
+
+msgid "Market access"
+msgstr "വിപണി ലഭ്യത"
+
+msgid "Water saving"
+msgstr "ജല സംരക്ഷണം"
+
+msgid "Other farming topic"
+msgstr "മറ്റൊരു കൃഷി വിഷയം"
+
+msgid "Choose a topic"
+msgstr "ഒരു വിഷയം തിരഞ്ഞെടുക്കുക"
+
+msgid "Please enter a discussion title."
+msgstr "ചർച്ചയുടെ ശീർഷകം നൽകുക."
+
+msgid "Please enter your question or tip."
+msgstr "നിങ്ങളുടെ ചോദ്യമോ നിർദ്ദേശമോ നൽകുക."
+
+msgid "Email address"
+msgstr "ഇമെയിൽ വിലാസം"
+
+msgid "Farmer"
+msgstr "കർഷകൻ"
+
+msgid "Buyer"
+msgstr "വാങ്ങുന്നയാൾ"
+
+msgid "Account type"
+msgstr "അക്കൗണ്ട് തരം"
+
+msgid "Username"
+msgstr "ഉപയോക്തൃനാമം"
+
+msgid "Password"
+msgstr "പാസ്‌വേഡ്"
+
+msgid "Phone number"
+msgstr "ഫോൺ നമ്പർ"
+
+msgid "Allow buyers to see my phone number"
+msgstr "വാങ്ങുന്നവർക്ക് എന്റെ ഫോൺ നമ്പർ കാണാൻ അനുവദിക്കുക"
+
+msgid "Preferred communication language"
+msgstr "ആശയവിനിമയത്തിനുള്ള ഇഷ്ടഭാഷ"
+
+msgid "Enter a valid phone number."
+msgstr "സാധുവായ ഫോൺ നമ്പർ നൽകുക."
+
+msgid "Product created successfully."
+msgstr "ഉൽപ്പന്നം സൃഷ്ടിച്ചു."
+
+msgid "Product updated successfully."
+msgstr "ഉൽപ്പന്നം പുതുക്കി."
+
+msgid "Product deleted successfully."
+msgstr "ഉൽപ്പന്നം നീക്കി."
+
+msgid "Your profile was updated."
+msgstr "നിങ്ങളുടെ പ്രൊഫൈൽ പുതുക്കി."
+
+msgid "Your account was created. Please log in."
+msgstr "നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിച്ചു. ലോഗിൻ ചെയ്യുക."
+
+msgid "You are now logged in."
+msgstr "നിങ്ങൾ ഇപ്പോൾ ലോഗിൻ ചെയ്തിരിക്കുന്നു."
+
+msgid "The username or password was not accepted."
+msgstr "ഉപയോക്തൃനാമമോ പാസ്‌വേഡോ ശരിയായില്ല."
+
+msgid "You have been logged out."
+msgstr "നിങ്ങൾ ലോഗ് ഔട്ട് ചെയ്തു."
+
+msgid "Add a product"
+msgstr "ഉൽപ്പന്നം ചേർക്കുക"
+
+msgid "Edit product"
+msgstr "ഉൽപ്പന്നം തിരുത്തുക"
+
+msgid "Your discussion was posted."
+msgstr "നിങ്ങളുടെ ചർച്ച പോസ്റ്റ് ചെയ്തു."
+
+msgid "Your discussion was updated."
+msgstr "നിങ്ങളുടെ ചർച്ച പുതുക്കി."
+
+msgid "Your discussion was deleted."
+msgstr "നിങ്ങളുടെ ചർച്ച നീക്കി."
+
+msgid ""
+"Connect with local farmers, share practical advice, and learn with the "
+"AgriConnect community."
+msgstr "പ്രാദേശിക കർഷകരുമായി ബന്ധപ്പെടുക, പ്രായോഗിക ഉപദേശം പങ്കിടുക, അഗ്രികണക്ട് സമൂഹത്തോടൊപ്പം പഠിക്കുക."
+"പ്രാദേശിക കർഷകരുമായി ബന്ധപ്പെടുക, പ്രായോഗിക ഉപദേശം പങ്കിടുക, അഗ്രികണക്ട് സമൂഹത്തോടൊപ്പം "
+"പഠിക്കുക."
+
+msgid "Farmer Community | AgriConnect"
+msgstr "കർഷക സമൂഹം | അഗ്രികണക്ട്"
+
+msgid "The AgriConnect community"
+msgstr "അഗ്രികണക്ട് സമൂഹം"
+
+msgid "Farm knowledge grows when it is shared."
+msgstr "പങ്കിടുമ്പോൾ കൃഷി അറിവ് വളരും."
+
+msgid ""
+"Ask a question, share what works on your farm, and learn from growers who "
+"understand your season."
+msgstr "ചോദ്യം ചോദിക്കുക, കൃഷിയിടത്തിൽ ഫലിക്കുന്ന കാര്യങ്ങൾ പങ്കിടുക, നിങ്ങളുടെ കാലാവസ്ഥ അറിയുന്ന കർഷകരിൽ നിന്ന് പഠിക്കുക."
+"ചോദ്യം ചോദിക്കുക, കൃഷിയിടത്തിൽ ഫലിക്കുന്ന കാര്യങ്ങൾ പങ്കിടുക, നിങ്ങളുടെ കാലാവസ്ഥ അറിയുന്ന "
+"കർഷകരിൽ നിന്ന് പഠിക്കുക."
+
+msgid "Start a discussion"
+msgstr "ചർച്ച ആരംഭിക്കുക"
+
+msgid "From the field"
+msgstr "കൃഷിയിടത്തിൽ നിന്ന്"
+
+msgid "Farmer discussions"
+msgstr "കർഷകരുടെ ചർച്ചകൾ"
+
+msgid "Share your experience"
+msgstr "നിങ്ങളുടെ അനുഭവം പങ്കിടുക"
+
+msgid "Posted"
+msgstr "പോസ്റ്റ് ചെയ്തത്"
+
+msgid "Edit"
+msgstr "തിരുത്തുക"
+
+msgid "Delete"
+msgstr "നീക്കുക"
+
+msgid ""
+"There are no discussions yet. Start the first conversation with your farming "
+"community."
+msgstr "ഇതുവരെ ചർച്ചകളില്ല. കർഷക സമൂഹവുമായി ആദ്യ സംഭാഷണം ആരംഭിക്കുക."
+
+msgid "Explore the community"
+msgstr "സമൂഹം പര്യവേക്ഷണം ചെയ്യുക"
+
+msgid "Popular topics"
+msgstr "ജനപ്രിയ വിഷയങ്ങൾ"
+
+msgid "Good conversations start with a question."
+msgstr "നല്ല സംഭാഷണങ്ങൾ ഒരു ചോദ്യത്തിൽ തുടങ്ങുന്നു."
+
+msgid ""
+"Share details about your crop and growing conditions so other farmers can "
+"offer useful advice."
+msgstr "നിങ്ങളുടെ വിളയുടെയും വളർച്ചാ സാഹചര്യങ്ങളുടെയും വിവരങ്ങൾ പങ്കിടുക; മറ്റ് കർഷകർക്ക് പ്രയോജനകരമായ ഉപദേശം നൽകാം."
+"നിങ്ങളുടെ വിളയുടെയും വളർച്ചാ സാഹചര്യങ്ങളുടെയും വിവരങ്ങൾ പങ്കിടുക; മറ്റ് കർഷകർക്ക് "
+"പ്രയോജനകരമായ ഉപദേശം നൽകാം."
+
+msgid "Your experience matters"
+msgstr "നിങ്ങളുടെ അനുഭവം പ്രധാനമാണ്"
+
+msgid "Share a question or a practical tip with farmers in the community."
+msgstr "സമൂഹത്തിലെ കർഷകരുമായി ഒരു ചോദ്യമോ പ്രായോഗിക നിർദ്ദേശമോ പങ്കിടുക."
+
+msgid "Please check your discussion details:"
+msgstr "ചർച്ചയുടെ വിവരങ്ങൾ പരിശോധിക്കുക:"
+
+msgid "Posting as"
+msgstr "പോസ്റ്റ് ചെയ്യുന്നത്"
+
+msgid "Cancel editing"
+msgstr "തിരുത്തൽ റദ്ദാക്കുക"
+
+msgid "Your discussion will be saved and shared with the community."
+msgstr "നിങ്ങളുടെ ചർച്ച സംരക്ഷിച്ച് സമൂഹവുമായി പങ്കിടും."
+
+msgid ""
+"Posting is available to Farmer and Buyer accounts, and authorized community "
+"moderators."
+msgstr "കർഷക, വാങ്ങുന്നയാൾ അക്കൗണ്ടുകൾക്കും അംഗീകൃത സമൂഹ മോഡറേറ്റർമാർക്കും പോസ്റ്റ് ചെയ്യാം."
+
+msgid "Log in"
+msgstr "ലോഗിൻ"
+
+msgid "as a Farmer or Buyer to share a discussion."
+msgstr "ചർച്ച പങ്കിടാൻ കർഷകനായോ വാങ്ങുന്നയാളായോ"
+
+msgid "Small steps, healthy farms"
+msgstr "ചെറിയ ചുവടുകൾ, ആരോഗ്യകരമായ കൃഷിയിടങ്ങൾ"
+
+msgid "Field notes for this week"
+msgstr "ഈ ആഴ്ചയിലെ കൃഷിയിട കുറിപ്പുകൾ"
+
+msgid ""
+"A few simple reminders to help prepare for changing weather and the next "
+"planting cycle."
+msgstr "മാറുന്ന കാലാവസ്ഥയ്ക്കും അടുത്ത നടീൽ കാലത്തിനും തയ്യാറെടുക്കാൻ ചില ലളിത ഓർമ്മപ്പെടുത്തലുകൾ."
+"മാറുന്ന കാലാവസ്ഥയ്ക്കും അടുത്ത നടീൽ കാലത്തിനും തയ്യാറെടുക്കാൻ ചില ലളിത ഓർമ്മപ്പെടുത്തലുകൾ."
+
+msgid "Hide farming tips"
+msgstr "കൃഷി നിർദ്ദേശങ്ങൾ മറയ്ക്കുക"
+
+msgid "Check soil moisture before watering."
+msgstr "നനയ്ക്കുന്നതിന് മുമ്പ് മണ്ണിലെ ഈർപ്പം പരിശോധിക്കുക."
+
+msgid "A quick check below the surface can help prevent overwatering."
+msgstr "മേൽപ്പരപ്പിന് താഴെ പെട്ടെന്ന് പരിശോധിക്കുന്നത് അധികം നനയ്ക്കുന്നത് തടയും."
+
+msgid "Keep a simple field record."
+msgstr "ലളിതമായ കൃഷിയിട രേഖ സൂക്ഷിക്കുക."
+
+msgid ""
+"Note planting dates, rainfall, and crop observations for future planning."
+msgstr "ഭാവി ആസൂത്രണത്തിനായി നടീൽ തീയതികൾ, മഴ, വിള നിരീക്ഷണങ്ങൾ എന്നിവ കുറിക്കുക."
+
+msgid "Inspect plants regularly."
+msgstr "ചെടികൾ പതിവായി പരിശോധിക്കുക."
+
+msgid "Early checks can help you notice changes and seek advice sooner."
+msgstr "നേരത്തെ പരിശോധിക്കുന്നത് മാറ്റങ്ങൾ കണ്ടെത്താനും വേഗം ഉപദേശം തേടാനും സഹായിക്കും."
+
+msgid "AgriConnect"
+msgstr "AgriConnect"
+
+msgid ""
+"Connecting farms, buyers, and communities for a more sustainable future."
+msgstr "സുസ്ഥിരമായ ഭാവിക്കായി കൃഷിയിടങ്ങളെയും വാങ്ങുന്നവരെയും സമൂഹങ്ങളെയും ബന്ധിപ്പിക്കുന്നു."
+
+msgid "Home"
+msgstr "ഹോം"
+
+msgid "Marketplace"
+msgstr "വിപണിസ്ഥലം"
+
+#| msgid "AgriConnect | Growing Together"
+msgid "© 2026 AgriConnect. Growing together."
+msgstr "© 2026 AgriConnect. ഒരുമിച്ച് വളരാം."
+
+msgid "Made for a better harvest."
+msgstr "മികച്ച വിളവെടുപ്പിനായി."
+
+msgid "Delete discussion | AgriConnect"
+msgstr "ചർച്ച നീക്കുക | അഗ്രികണക്ട്"
+
+msgid "Community moderation"
+msgstr "സമൂഹ നിയന്ത്രണം"
+
+msgid "Delete this discussion?"
+msgstr "ഈ ചർച്ച നീക്കണോ?"
+
+msgid ""
+"This discussion will be removed from the community feed. This action cannot "
+"be undone."
+msgstr "ഈ ചർച്ച സമൂഹ ഫീഡിൽ നിന്ന് നീക്കം ചെയ്യും. ഇത് പഴയപടിയാക്കാനാവില്ല."
+
+msgid "Yes, delete discussion"
+msgstr "അതെ, ചർച്ച നീക്കുക"
+
+msgid "Cancel"
+msgstr "റദ്ദാക്കുക"
+
+msgid "Back to Community"
+msgstr "സമൂഹത്തിലേക്ക് മടങ്ങുക"
+
+msgid "Local farmer"
+msgstr "പ്രാദേശിക കർഷകൻ"
+
+msgid ""
+"AgriConnect helps farmers find buyers, share knowledge, and grow their "
+"businesses."
+msgstr "വാങ്ങുന്നവരെ കണ്ടെത്താനും അറിവ് പങ്കിടാനും ബിസിനസ് വളർത്താനും അഗ്രികണക്ട് കർഷകരെ സഹായിക്കുന്നു."
+"വാങ്ങുന്നവരെ കണ്ടെത്താനും അറിവ് പങ്കിടാനും ബിസിനസ് വളർത്താനും അഗ്രികണക്ട് കർഷകരെ സഹായിക്കുന്നു."
+
+msgid "AgriConnect | Growing Together"
+msgstr "അഗ്രികണക്ട് | ഒരുമിച്ച് വളരാം"
+
+msgid "Green farmland stretching across the countryside"
+msgstr "ഗ്രാമപ്രദേശങ്ങളിലാകെ വ്യാപിച്ചുകിടക്കുന്ന പച്ച കൃഷിയിടം"
+
+msgid "Better connections. Stronger harvests."
+msgstr "മികച്ച ബന്ധങ്ങൾ. സമൃദ്ധമായ വിളവെടുപ്പ്."
+
+msgid "A brighter future"
+msgstr "ശോഭനമായ ഭാവി"
+
+msgid "for every farmer"
+msgstr "ഓരോ കർഷകനും"
+
+msgid ""
+"AgriConnect brings farmers and buyers together to share knowledge, reach new "
+"markets, and grow their businesses."
+msgstr "അറിവ് പങ്കിടാനും പുതിയ വിപണികളിലെത്താനും ബിസിനസ് വളർത്താനും അഗ്രികണക്ട് കർഷകരെയും വാങ്ങുന്നവരെയും കൂട്ടിച്ചേർക്കുന്നു."
+"അറിവ് പങ്കിടാനും പുതിയ വിപണികളിലെത്താനും ബിസിനസ് വളർത്താനും അഗ്രികണക്ട് കർഷകരെയും "
+"വാങ്ങുന്നവരെയും കൂട്ടിച്ചേർക്കുന്നു."
+
+msgid "Get Started"
+msgstr "ആരംഭിക്കുക"
+
+msgid "Rooted in community. Growing with purpose."
+msgstr "സമൂഹത്തിൽ വേരൂന്നി. ലക്ഷ്യത്തോടെ വളരുന്നു."
+
+msgid "Fresh from the farm"
+msgstr "കൃഷിയിടത്തിൽ നിന്ന് പുതിയത്"
+
+msgid "Featured products"
+msgstr "തിരഞ്ഞെടുത്ത ഉൽപ്പന്നങ്ങൾ"
+
+msgid "Explore marketplace"
+msgstr "വിപണിസ്ഥലം കാണുക"
+
+#, python-format
+msgid "Rs. %(price)s · %(quantity)s available"
+msgstr "രൂ. %(price)s · %(quantity)s ലഭ്യം"
+
+msgid "Pickup:"
+msgstr "എടുക്കേണ്ട സ്ഥലം:"
+
+msgid "View Details / Contact Farmer"
+msgstr "വിശദാംശങ്ങൾ കാണുക / കർഷകനെ ബന്ധപ്പെടുക"
+
+msgid ""
+"There are no products available yet. Visit the marketplace again when "
+"farmers add listings."
+msgstr "ഇപ്പോൾ ഉൽപ്പന്നങ്ങളൊന്നും ലഭ്യമല്ല. കർഷകർ ചേർക്കുമ്പോൾ വീണ്ടും വിപണിസ്ഥലം സന്ദർശിക്കുക."
+
+msgid "Simple by nature"
+msgstr "ലളിതമാണ് സ്വഭാവം"
+
+msgid "Good things grow when we work together."
+msgstr "ഒരുമിച്ച് പ്രവർത്തിക്കുമ്പോൾ നല്ല കാര്യങ്ങൾ വളരും."
+
+msgid ""
+"AgriConnect makes it easier for local farms and the people who value fresh, "
+"responsible food to find each other."
+msgstr "പ്രാദേശിക കൃഷിയിടങ്ങളെയും പുതുമയുള്ള, ഉത്തരവാദിത്തത്തോടെ ഉൽപ്പാദിപ്പിച്ച ഭക്ഷണം വിലമതിക്കുന്നവരെയും അഗ്രികണക്ട് എളുപ്പത്തിൽ ബന്ധിപ്പിക്കുന്നു."
+"പ്രാദേശിക കൃഷിയിടങ്ങളെയും പുതുമയുള്ള, ഉത്തരവാദിത്തത്തോടെ ഉൽപ്പാദിപ്പിച്ച ഭക്ഷണം "
+"വിലമതിക്കുന്നവരെയും അഗ്രികണക്ട് എളുപ്പത്തിൽ ബന്ധിപ്പിക്കുന്നു."
+
+msgid "01"
+msgstr "01"
+
+msgid "Farmers share their harvest"
+msgstr "കർഷകർ വിളവെടുപ്പ് പങ്കിടുന്നു"
+
+msgid ""
+"Showcase your products, tell your story, and connect directly with "
+"interested buyers."
+msgstr "നിങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ പ്രദർശിപ്പിക്കുക, അനുഭവം പങ്കിടുക, താൽപര്യമുള്ള വാങ്ങുന്നവരുമായി നേരിട്ട് ബന്ധപ്പെടുക."
+"നിങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ പ്രദർശിപ്പിക്കുക, അനുഭവം പങ്കിടുക, താൽപര്യമുള്ള വാങ്ങുന്നവരുമായി നേരിട്ട് "
+"ബന്ധപ്പെടുക."
+
+msgid "02"
+msgstr "02"
+
+msgid "Buyers discover local farms"
+msgstr "വാങ്ങുന്നവർ പ്രാദേശിക കൃഷിയിടങ്ങൾ കണ്ടെത്തുന്നു"
+
+msgid "Explore seasonal produce and find trusted growers in your community."
+msgstr "കാലാനുസൃത വിളകൾ കാണുകയും നിങ്ങളുടെ സമൂഹത്തിലെ വിശ്വസ്ത കർഷകരെ കണ്ടെത്തുകയും ചെയ്യുക."
+
+msgid "03"
+msgstr "03"
+
+msgid "Everyone grows together"
+msgstr "എല്ലാവരും ഒരുമിച്ച് വളരുന്നു"
+
+msgid ""
+"Build lasting relationships that support farmers and strengthen local food "
+"networks."
+msgstr "കർഷകരെ പിന്തുണയ്ക്കുകയും പ്രാദേശിക ഭക്ഷ്യ ശൃംഖലകൾ ശക്തിപ്പെടുത്തുകയും ചെയ്യുന്ന ദീർഘകാല ബന്ധങ്ങൾ സൃഷ്ടിക്കുക."
+"കർഷകരെ പിന്തുണയ്ക്കുകയും പ്രാദേശിക ഭക്ഷ്യ ശൃംഖലകൾ ശക്തിപ്പെടുത്തുകയും ചെയ്യുന്ന ദീർഘകാല ബന്ധങ്ങൾ "
+"സൃഷ്ടിക്കുക."
+
+msgid "Growing better, together"
+msgstr "ഒരുമിച്ച് മെച്ചമായി വളരാം"
+
+msgid "Your community is ready to grow with you."
+msgstr "നിങ്ങളോടൊപ്പം വളരാൻ നിങ്ങളുടെ സമൂഹം തയ്യാറാണ്."
+
+msgid ""
+"Meet fellow farmers, exchange practical ideas, and find new opportunities "
+"close to home."
+msgstr "മറ്റ് കർഷകരെ കാണുക, പ്രായോഗിക ആശയങ്ങൾ കൈമാറുക, സമീപത്തുള്ള പുതിയ അവസരങ്ങൾ കണ്ടെത്തുക."
+"മറ്റ് കർഷകരെ കാണുക, പ്രായോഗിക ആശയങ്ങൾ കൈമാറുക, സമീപത്തുള്ള പുതിയ അവസരങ്ങൾ കണ്ടെത്തുക."
+
+msgid "Join the community"
+msgstr "സമൂഹത്തിൽ ചേരുക"
+
+msgid "Community"
+msgstr "സമൂഹം"
+
+msgid "Log in to your AgriConnect account."
+msgstr "നിങ്ങളുടെ അഗ്രികണക്ട് അക്കൗണ്ടിലേക്ക് ലോഗിൻ ചെയ്യുക."
+
+msgid "Log in | AgriConnect"
+msgstr "ലോഗിൻ | അഗ്രികണക്ട്"
+
+msgid "Welcome back"
+msgstr "തിരികെ സ്വാഗതം"
+
+msgid "Log in to AgriConnect"
+msgstr "അഗ്രികണക്ടിലേക്ക് ലോഗിൻ ചെയ്യുക"
+
+msgid "Use your username and password to continue."
+msgstr "തുടരാൻ ഉപയോക്തൃനാമവും പാസ്‌വേഡും നൽകുക."
+
+msgid "Create an account"
+msgstr "അക്കൗണ്ട് സൃഷ്ടിക്കുക"
+
+msgid "Forgot your password?"
+msgstr "പാസ്‌വേഡ് മറന്നോ?"
+
+msgid "Browse products"
+msgstr "ഉൽപ്പന്നങ്ങൾ കാണുക"
+
+msgid "Legacy listing"
+msgstr "പഴയ പട്ടിക"
+
+msgid ""
+"Browse fresh local produce and farm goods on the AgriConnect marketplace."
+msgstr "അഗ്രികണക്ട് വിപണിയിൽ പുതുമയുള്ള പ്രാദേശിക വിളകളും കൃഷിയിട ഉൽപ്പന്നങ്ങളും കാണുക."
+
+msgid "Marketplace | AgriConnect"
+msgstr "വിപണിസ്ഥലം | അഗ്രികണക്ട്"
+
+msgid "Marketplace messages"
+msgstr "വിപണി സന്ദേശങ്ങൾ"
+
+msgid "The AgriConnect marketplace"
+msgstr "അഗ്രികണക്ട് വിപണിസ്ഥലം"
+
+msgid "Good food, grown close to home."
+msgstr "വീടിനടുത്ത് വളർത്തിയ നല്ല ഭക്ഷണം."
+
+msgid ""
+"Discover fresh harvests and farm-made goods from growers in your community."
+msgstr "നിങ്ങളുടെ സമൂഹത്തിലെ കർഷകരിൽ നിന്ന് പുതുവിളവും കൃഷിയിടത്തിൽ നിർമ്മിച്ച ഉൽപ്പന്നങ്ങളും കണ്ടെത്തുക."
+"നിങ്ങളുടെ സമൂഹത്തിലെ കർഷകരിൽ നിന്ന് പുതുവിളവും കൃഷിയിടത്തിൽ നിർമ്മിച്ച ഉൽപ്പന്നങ്ങളും കണ്ടെത്തുക."
+
+msgid "Rows of green crops growing on a farm"
+msgstr "കൃഷിയിടത്തിൽ വളരുന്ന പച്ച വിളകളുടെ നിരകൾ"
+
+msgid "Every purchase helps local farms thrive."
+msgstr "ഓരോ വാങ്ങലും പ്രാദേശിക കൃഷിയിടങ്ങളുടെ വളർച്ചയ്ക്ക് സഹായിക്കുന്നു."
+
+msgid "Search farm products"
+msgstr "കൃഷി ഉൽപ്പന്നങ്ങൾ തിരയുക"
+
+msgid "What are you looking for?"
+msgstr "നിങ്ങൾ എന്താണ് തിരയുന്നത്?"
+
+msgid "Try tomatoes or honey"
+msgstr "തക്കാളി അല്ലെങ്കിൽ തേൻ തിരയുക"
+
+msgid "Product type"
+msgstr "ഉൽപ്പന്ന തരം"
+
+msgid "All products"
+msgstr "എല്ലാ ഉൽപ്പന്നങ്ങളും"
+
+msgid "Farm location"
+msgstr "കൃഷിയിടത്തിന്റെ സ്ഥലം"
+
+msgid "Town or region"
+msgstr "നഗരം അല്ലെങ്കിൽ പ്രദേശം"
+
+msgid "Search products"
+msgstr "ഉൽപ്പന്നങ്ങൾ തിരയുക"
+
+#, python-format
+msgid "Showing %(count)s products."
+msgstr "%(count)s ഉൽപ്പന്നങ്ങൾ കാണിക്കുന്നു."
+
+msgid "Last used search"
+msgstr "അവസാനം ഉപയോഗിച്ച തിരച്ചിൽ"
+
+msgid "Clear remembered search"
+msgstr "സേവ് ചെയ്ത തിരച്ചിൽ മായ്‌ക്കുക"
+
+msgid "Marketplace display preference"
+msgstr "വിപണി കാഴ്ച മുൻഗണന"
+
+msgid "Display:"
+msgstr "കാഴ്ച:"
+
+msgid "Normal View"
+msgstr "സാധാരണ കാഴ്ച"
+
+msgid "Compact View"
+msgstr "ചുരുക്ക കാഴ്ച"
+
+msgid "Picked with care"
+msgstr "ശ്രദ്ധയോടെ തിരഞ്ഞെടുത്തത്"
+
+msgid "My product listings"
+msgstr "എന്റെ ഉൽപ്പന്ന പട്ടികകൾ"
+
+msgid "Marketplace listings"
+msgstr "വിപണിയിലെ ഉൽപ്പന്നങ്ങൾ"
+
+#, python-format
+msgid "Available: %(quantity)s"
+msgstr "ലഭ്യം: %(quantity)s"
+
+#, python-format
+msgid "Quantity (up to %(quantity)s)"
+msgstr "അളവ് (%(quantity)s വരെ)"
+
+#, python-format
+msgid "Estimated total: Rs. %(price)s"
+msgstr "കണക്കാക്കിയ ആകെ തുക: രൂ. %(price)s"
+
+msgid "Currently out of stock"
+msgstr "നിലവിൽ സ്റ്റോക്കില്ല"
+
+msgid "View product document (PDF)"
+msgstr "ഉൽപ്പന്ന രേഖ കാണുക (PDF)"
+
+msgid ""
+"No products are currently available to browse. In-stock farm listings will "
+"appear here."
+msgstr "ഇപ്പോൾ കാണാൻ ഉൽപ്പന്നങ്ങളില്ല. സ്റ്റോക്കിലുള്ള കൃഷിയിട ഉൽപ്പന്നങ്ങൾ ഇവിടെ കാണിക്കും."
+
+msgid "Current marketplace stock"
+msgstr "നിലവിലെ വിപണി സ്റ്റോക്ക്"
+
+msgid "Product availability"
+msgstr "ഉൽപ്പന്ന ലഭ്യത"
+
+msgid "In-stock product listings from AgriConnect farmers"
+msgstr "അഗ്രികണക്ട് കർഷകരുടെ സ്റ്റോക്കിലുള്ള ഉൽപ്പന്ന പട്ടികകൾ"
+
+msgid "Product"
+msgstr "ഉൽപ്പന്നം"
+
+msgid "Pickup landmark:"
+msgstr "എടുക്കേണ്ട സ്ഥലത്തിന്റെ അടയാളം:"
+
+msgid ""
+"No products are currently available. In-stock listings will appear here when "
+"farmers add them."
+msgstr "ഇപ്പോൾ ഉൽപ്പന്നങ്ങളില്ല. കർഷകർ സ്റ്റോക്കിലുള്ളവ ചേർക്കുമ്പോൾ ഇവിടെ കാണിക്കും."
+
+msgid "A note on seasonal buying"
+msgstr "കാലാനുസൃത വാങ്ങലിനെക്കുറിച്ച്"
+
+msgid "Harvests change throughout the year"
+msgstr "വർഷം മുഴുവൻ വിളവെടുപ്പ് മാറുന്നു"
+
+msgid ""
+"Use the product listings above for current descriptions and stock. For "
+"growing advice or questions for local farmers, visit the AgriConnect "
+"community."
+msgstr "നിലവിലെ വിവരണത്തിനും സ്റ്റോക്കിനും മുകളിലെ ഉൽപ്പന്ന പട്ടികകൾ കാണുക. കൃഷി ഉപദേശത്തിനോ പ്രാദേശിക കർഷകരോടുള്ള ചോദ്യങ്ങൾക്കോ അഗ്രികണക്ട് സമൂഹം സന്ദർശിക്കുക."
+"നിലവിലെ വിവരണത്തിനും സ്റ്റോക്കിനും മുകളിലെ ഉൽപ്പന്ന പട്ടികകൾ കാണുക. കൃഷി ഉപദേശത്തിനോ "
+"പ്രാദേശിക കർഷകരോടുള്ള ചോദ്യങ്ങൾക്കോ അഗ്രികണക്ട് സമൂഹം സന്ദർശിക്കുക."
+
+msgid "Meet the farmers"
+msgstr "കർഷകരെ പരിചയപ്പെടുക"
+
+msgid "Main navigation"
+msgstr "പ്രധാന നാവിഗേഷൻ"
+
+msgid "AgriConnect home"
+msgstr "അഗ്രികണക്ട് ഹോം"
+
+msgid "Browse Products"
+msgstr "ഉൽപ്പന്നങ്ങൾ കാണുക"
+
+msgid "Language"
+msgstr "ഭാഷ"
+
+msgid "My Profile"
+msgstr "എന്റെ പ്രൊഫൈൽ"
+
+msgid "My Products"
+msgstr "എന്റെ ഉൽപ്പന്നങ്ങൾ"
+
+msgid "Admin Dashboard"
+msgstr "അഡ്മിൻ ഡാഷ്ബോർഡ്"
+
+msgid "Add Product"
+msgstr "ഉൽപ്പന്നം ചേർക്കുക"
+
+msgid "Log out"
+msgstr "ലോഗ് ഔട്ട്"
+
+msgid "Sign up"
+msgstr "രജിസ്റ്റർ ചെയ്യുക"
+
+msgid "Site messages"
+msgstr "സൈറ്റ് സന്ദേശങ്ങൾ"
+
+msgid "Password updated | AgriConnect"
+msgstr "പാസ്‌വേഡ് പുതുക്കി | അഗ്രികണക്ട്"
+
+msgid "All set"
+msgstr "എല്ലാം തയ്യാറായി"
+
+msgid "Your password has been updated"
+msgstr "നിങ്ങളുടെ പാസ്‌വേഡ് പുതുക്കി"
+
+msgid "You can now log in with your new password."
+msgstr "ഇപ്പോൾ പുതിയ പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യാം."
+
+msgid "Choose a new password | AgriConnect"
+msgstr "പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക | അഗ്രികണക്ട്"
+
+msgid "Account security"
+msgstr "അക്കൗണ്ട് സുരക്ഷ"
+
+msgid "Choose a new password"
+msgstr "പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക"
+
+msgid "Enter your new password twice so we can confirm it."
+msgstr "സ്ഥിരീകരണത്തിനായി പുതിയ പാസ്‌വേഡ് രണ്ടുതവണ നൽകുക."
+
+msgid "Save new password"
+msgstr "പുതിയ പാസ്‌വേഡ് സംരക്ഷിക്കുക"
+
+msgid ""
+"This password reset link is invalid or has expired. Request a new link to "
+"continue."
+msgstr "ഈ പാസ്‌വേഡ് പുനഃസജ്ജീകരണ ലിങ്ക് അസാധുവാണ് അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു. തുടരാൻ പുതിയ ലിങ്ക് അഭ്യർത്ഥിക്കുക."
+"ഈ പാസ്‌വേഡ് പുനഃസജ്ജീകരണ ലിങ്ക് അസാധുവാണ് അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു. തുടരാൻ പുതിയ ലിങ്ക് "
+"അഭ്യർത്ഥിക്കുക."
+
+msgid "Request a new reset link"
+msgstr "പുതിയ പുനഃസജ്ജീകരണ ലിങ്ക് അഭ്യർത്ഥിക്കുക"
+
+msgid "Check your email | AgriConnect"
+msgstr "ഇമെയിൽ പരിശോധിക്കുക | അഗ്രികണക്ട്"
+
+msgid "Next step"
+msgstr "അടുത്ത ഘട്ടം"
+
+msgid "Check your email"
+msgstr "ഇമെയിൽ പരിശോധിക്കുക"
+
+msgid ""
+"If an account matches that email address, password reset instructions have "
+"been sent. Check your inbox and spam folder."
+msgstr "ഈ ഇമെയിൽ വിലാസവുമായി അക്കൗണ്ട് പൊരുത്തപ്പെട്ടാൽ പാസ്‌വേഡ് പുനഃസജ്ജീകരണ നിർദ്ദേശങ്ങൾ അയച്ചിട്ടുണ്ട്. ഇൻബോക്സും സ്പാം ഫോൾഡറും പരിശോധിക്കുക."
+"ഈ ഇമെയിൽ വിലാസവുമായി അക്കൗണ്ട് പൊരുത്തപ്പെട്ടാൽ പാസ്‌വേഡ് പുനഃസജ്ജീകരണ നിർദ്ദേശങ്ങൾ "
+"അയച്ചിട്ടുണ്ട്. ഇൻബോക്സും സ്പാം ഫോൾഡറും പരിശോധിക്കുക."
+
+msgid "Return to log in"
+msgstr "ലോഗിനിലേക്ക് മടങ്ങുക"
+
+#, python-format
+msgid "Hello %(username)s,"
+msgstr "നമസ്കാരം %(username)s,"
+
+msgid ""
+"We received a request to reset the password for your AgriConnect account."
+msgstr "നിങ്ങളുടെ അഗ്രികണക്ട് അക്കൗണ്ടിന്റെ പാസ്‌വേഡ് പുനഃസജ്ജീകരിക്കാൻ അഭ്യർത്ഥന ലഭിച്ചു."
+
+msgid "Use this secure link to choose a new password:"
+msgstr "പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കാൻ ഈ സുരക്ഷിത ലിങ്ക് ഉപയോഗിക്കുക:"
+
+msgid ""
+"If you did not request a password reset, you can ignore this email. Your "
+"password will not change."
+msgstr "പാസ്‌വേഡ് പുനഃസജ്ജീകരണം നിങ്ങൾ അഭ്യർത്ഥിച്ചില്ലെങ്കിൽ ഈ ഇമെയിൽ അവഗണിക്കാം. പാസ്‌വേഡ് മാറില്ല."
+"പാസ്‌വേഡ് പുനഃസജ്ജീകരണം നിങ്ങൾ അഭ്യർത്ഥിച്ചില്ലെങ്കിൽ ഈ ഇമെയിൽ അവഗണിക്കാം. പാസ്‌വേഡ് മാറില്ല."
+
+msgid "Reset password | AgriConnect"
+msgstr "പാസ്‌വേഡ് പുനഃസജ്ജീകരിക്കുക | അഗ്രികണക്ട്"
+
+msgid "Account help"
+msgstr "അക്കൗണ്ട് സഹായം"
+
+msgid ""
+"Enter the email address for your AgriConnect account. If it matches an "
+"account, we will send a secure reset link."
+msgstr "നിങ്ങളുടെ അഗ്രികണക്ട് അക്കൗണ്ടിന്റെ ഇമെയിൽ വിലാസം നൽകുക. അക്കൗണ്ട് പൊരുത്തപ്പെട്ടാൽ സുരക്ഷിത പുനഃസജ്ജീകരണ ലിങ്ക് അയക്കും."
+"നിങ്ങളുടെ അഗ്രികണക്ട് അക്കൗണ്ടിന്റെ ഇമെയിൽ വിലാസം നൽകുക. അക്കൗണ്ട് പൊരുത്തപ്പെട്ടാൽ സുരക്ഷിത "
+"പുനഃസജ്ജീകരണ ലിങ്ക് അയക്കും."
+
+msgid "Registered email address"
+msgstr "രജിസ്റ്റർ ചെയ്ത ഇമെയിൽ വിലാസം"
+
+msgid "Send reset link"
+msgstr "പുനഃസജ്ജീകരണ ലിങ്ക് അയയ്ക്കുക"
+
+msgid "Back to log in"
+msgstr "ലോഗിനിലേക്ക് മടങ്ങുക"
+
+msgid "Reset your AgriConnect password"
+msgstr "അഗ്രികണക്ട് പാസ്‌വേഡ് പുനഃസജ്ജീകരിക്കുക"
+
+msgid "Delete product | AgriConnect"
+msgstr "ഉൽപ്പന്നം നീക്കുക | അഗ്രികണക്ട്"
+
+msgid "Confirm your choice"
+msgstr "നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് സ്ഥിരീകരിക്കുക"
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "%(name)s നീക്കണോ?"
+
+msgid ""
+"This will remove the product listing from the marketplace. This action "
+"cannot be undone."
+msgstr "ഇത് വിപണിയിൽ നിന്ന് ഉൽപ്പന്ന പട്ടിക നീക്കും. ഈ നടപടി പഴയപടിയാക്കാനാവില്ല."
+
+msgid "Yes, delete product"
+msgstr "അതെ, ഉൽപ്പന്നം നീക്കുക"
+
+msgid "Back to marketplace"
+msgstr "വിപണിസ്ഥലത്തേക്ക് മടങ്ങുക"
+
+msgid "Not provided"
+msgstr "നൽകിയിട്ടില്ല"
+
+#, python-format
+msgid "%(name)s | AgriConnect"
+msgstr "%(name)s | അഗ്രികണക്ട്"
+
+msgid "Product details"
+msgstr "ഉൽപ്പന്ന വിശദാംശങ്ങൾ"
+
+#, python-format
+msgid "Photo of %(name)s"
+msgstr "%(name)s-ന്റെ ഫോട്ടോ"
+
+msgid "No product photo"
+msgstr "ഉൽപ്പന്നത്തിന്റെ ഫോട്ടോയില്ല"
+
+#, python-format
+msgid "Rs. %(price)s"
+msgstr "രൂ. %(price)s"
+
+msgid "Contact Farmer"
+msgstr "കർഷകനെ ബന്ധപ്പെടുക"
+
+msgid "Contact details are unavailable for this listing."
+msgstr "ഈ പട്ടികയ്ക്കുള്ള ബന്ധപ്പെടൽ വിവരങ്ങൾ ലഭ്യമല്ല."
+
+msgid "Log in to contact the farmer"
+msgstr "കർഷകനെ ബന്ധപ്പെടാൻ ലോഗിൻ ചെയ്യുക"
+
+msgid "Farmer phone numbers are available to authenticated buyers only."
+msgstr "സ്ഥിരീകരിച്ച വാങ്ങുന്നവർക്ക് മാത്രമേ കർഷകരുടെ ഫോൺ നമ്പറുകൾ ലഭ്യമാകൂ."
+
+msgid "The farmer has not provided a phone number."
+msgstr "കർഷകൻ ഫോൺ നമ്പർ നൽകിയിട്ടില്ല."
+
+msgid "The farmer has not enabled phone sharing."
+msgstr "കർഷകൻ ഫോൺ പങ്കിടൽ അനുവദിച്ചിട്ടില്ല."
+
+msgid "Call farmer"
+msgstr "കർഷകനെ വിളിക്കുക"
+
+msgid "Marketplace listing"
+msgstr "വിപണി പട്ടിക"
+
+msgid ""
+"Enter the product details below. Fields marked as required must be completed."
+msgstr "താഴെ ഉൽപ്പന്ന വിവരങ്ങൾ നൽകുക. ആവശ്യമായെന്ന് അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ പൂരിപ്പിക്കണം."
+
+msgid "We could not save this product yet. Please check these details:"
+msgstr "ഈ ഉൽപ്പന്നം സംരക്ഷിക്കാനായില്ല. ഈ വിവരങ്ങൾ പരിശോധിക്കുക:"
+
+msgid "Product photo"
+msgstr "ഉൽപ്പന്ന ഫോട്ടോ"
+
+msgid "(optional)"
+msgstr "(ഐച്ഛികം)"
+
+msgid ""
+"A photo helps buyers recognize your product. JPG, PNG or WebP photos under 5 "
+"MB work best. This is optional, so you can save without a photo."
+msgstr "വാങ്ങുന്നവർക്ക് ഉൽപ്പന്നം തിരിച്ചറിയാൻ ഫോട്ടോ സഹായിക്കും. 5 MB-ൽ താഴെയുള്ള JPG, PNG അല്ലെങ്കിൽ WebP ഫോട്ടോകൾ അനുയോജ്യം. ഫോട്ടോ ഐച്ഛികമാണ്."
+"വാങ്ങുന്നവർക്ക് ഉൽപ്പന്നം തിരിച്ചറിയാൻ ഫോട്ടോ സഹായിക്കും. 5 MB-ൽ താഴെയുള്ള JPG, PNG "
+"അല്ലെങ്കിൽ WebP ഫോട്ടോകൾ അനുയോജ്യം. ഫോട്ടോ ഐച്ഛികമാണ്."
+
+msgid "Product photo preview"
+msgstr "ഉൽപ്പന്ന ഫോട്ടോ പ്രിവ്യൂ"
+
+#, python-format
+msgid "Current photo of %(name)s"
+msgstr "%(name)s-ന്റെ നിലവിലെ ഫോട്ടോ"
+
+msgid "No photo added yet"
+msgstr "ഫോട്ടോ ചേർത്തിട്ടില്ല"
+
+msgid "Preview of the selected product photo"
+msgstr "തിരഞ്ഞെടുത്ത ഉൽപ്പന്ന ഫോട്ടോയുടെ പ്രിവ്യൂ"
+
+msgid ""
+"Your current photo is shown. Choose a new photo to replace it, or mark "
+"Remove the current saved photo below."
+msgstr "നിലവിലെ ഫോട്ടോ കാണിക്കുന്നു. മാറ്റാൻ പുതിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ താഴെ നിലവിലെ ഫോട്ടോ നീക്കുക എന്നത് അടയാളപ്പെടുത്തുക."
+"നിലവിലെ ഫോട്ടോ കാണിക്കുന്നു. മാറ്റാൻ പുതിയ ഫോട്ടോ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ താഴെ നിലവിലെ "
+"ഫോട്ടോ നീക്കുക എന്നത് അടയാളപ്പെടുത്തുക."
+
+msgid "You can add a photo now or continue without one."
+msgstr "ഇപ്പോൾ ഫോട്ടോ ചേർക്കാം അല്ലെങ്കിൽ ഫോട്ടോ ഇല്ലാതെ തുടരാം."
+
+msgid "Take a New Photo"
+msgstr "പുതിയ ഫോട്ടോ എടുക്കുക"
+
+msgid "Take a Photo"
+msgstr "ഫോട്ടോ എടുക്കുക"
+
+msgid "Choose a Replacement Photo"
+msgstr "മാറ്റിസ്ഥാപിക്കാൻ ഫോട്ടോ തിരഞ്ഞെടുക്കുക"
+
+msgid "Choose from Gallery"
+msgstr "ഗാലറിയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക"
+
+msgid "Remove selected photo"
+msgstr "തിരഞ്ഞെടുത്ത ഫോട്ടോ നീക്കുക"
+
+msgid "Remove the current saved photo"
+msgstr "നിലവിൽ സംരക്ഷിച്ച ഫോട്ടോ നീക്കുക"
+
+msgid "Three steps for adding a product photo"
+msgstr "ഉൽപ്പന്ന ഫോട്ടോ ചേർക്കാനുള്ള മൂന്ന് ഘട്ടങ്ങൾ"
+
+msgid "Adding a photo is easy"
+msgstr "ഫോട്ടോ ചേർക്കുന്നത് എളുപ്പമാണ്"
+
+msgid "Tap the upload button."
+msgstr "അപ്‌ലോഡ് ബട്ടൺ അമർത്തുക."
+
+msgid "Select a photo or take a new one."
+msgstr "ഒരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പുതിയത് എടുക്കുക."
+
+msgid "Save your product."
+msgstr "നിങ്ങളുടെ ഉൽപ്പന്നം സംരക്ഷിക്കുക."
+
+msgid "PDF document"
+msgstr "PDF രേഖ"
+
+msgid ""
+"Choose a PDF under 10 MB, such as a quality certificate or product details. "
+"It is optional; you can save without a document."
+msgstr "ഗുണനിലവാര സർട്ടിഫിക്കറ്റോ ഉൽപ്പന്ന വിവരങ്ങളോ പോലുള്ള 10 MB-ൽ താഴെയുള്ള PDF തിരഞ്ഞെടുക്കുക. ഇത് ഐച്ഛികമാണ്."
+"ഗുണനിലവാര സർട്ടിഫിക്കറ്റോ ഉൽപ്പന്ന വിവരങ്ങളോ പോലുള്ള 10 MB-ൽ താഴെയുള്ള PDF തിരഞ്ഞെടുക്കുക. "
+"ഇത് ഐച്ഛികമാണ്."
+
+msgid "Currently uploaded document"
+msgstr "നിലവിൽ അപ്‌ലോഡ് ചെയ്ത രേഖ"
+
+msgid "Open or download this PDF"
+msgstr "ഈ PDF തുറക്കുക അല്ലെങ്കിൽ ഡൗൺലോഡ് ചെയ്യുക"
+
+msgid "No document uploaded yet."
+msgstr "ഇതുവരെ രേഖ അപ്‌ലോഡ് ചെയ്തിട്ടില്ല."
+
+msgid ""
+"Your current PDF will stay unless you choose a replacement or mark it for "
+"removal below."
+msgstr "മാറ്റിസ്ഥാപിക്കാൻ തിരഞ്ഞെടുക്കുകയോ താഴെ നീക്കാൻ അടയാളപ്പെടുത്തുകയോ ചെയ്യാത്തപക്ഷം നിലവിലെ PDF തുടരും."
+"മാറ്റിസ്ഥാപിക്കാൻ തിരഞ്ഞെടുക്കുകയോ താഴെ നീക്കാൻ അടയാളപ്പെടുത്തുകയോ ചെയ്യാത്തപക്ഷം നിലവിലെ "
+"PDF തുടരും."
+
+msgid "No PDF is needed to save this product."
+msgstr "ഈ ഉൽപ്പന്നം സംരക്ഷിക്കാൻ PDF ആവശ്യമില്ല."
+
+msgid "Remove the currently uploaded document"
+msgstr "നിലവിൽ അപ്‌ലോഡ് ചെയ്ത രേഖ നീക്കുക"
+
+msgid "Save product"
+msgstr "ഉൽപ്പന്നം സംരക്ഷിക്കുക"
+
+msgid "Account settings"
+msgstr "അക്കൗണ്ട് ക്രമീകരണങ്ങൾ"
+
+msgid "Role"
+msgstr "പങ്ക്"
+
+msgid "Save profile"
+msgstr "പ്രൊഫൈൽ സംരക്ഷിക്കുക"
+
+msgid "Create an AgriConnect Farmer or Buyer account."
+msgstr "അഗ്രികണക്ട് കർഷക അല്ലെങ്കിൽ വാങ്ങുന്നയാൾ അക്കൗണ്ട് സൃഷ്ടിക്കുക."
+
+msgid "Sign up | AgriConnect"
+msgstr "സൈൻ അപ്പ് | അഗ്രികണക്ട്"
+
+msgid "Join the growing community"
+msgstr "വളരുന്ന സമൂഹത്തിൽ ചേരുക"
+
+msgid "Create your account"
+msgstr "നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക"
+
+msgid ""
+"Choose Farmer to list and manage your own products, or Buyer to browse the "
+"marketplace."
+msgstr "നിങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ പട്ടികപ്പെടുത്താനും നിയന്ത്രിക്കാനും കർഷകനെ തിരഞ്ഞെടുക്കുക; വിപണി കാണാൻ വാങ്ങുന്നയാളെ തിരഞ്ഞെടുക്കുക."
+"നിങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ പട്ടികപ്പെടുത്താനും നിയന്ത്രിക്കാനും കർഷകനെ തിരഞ്ഞെടുക്കുക; വിപണി കാണാൻ "
+"വാങ്ങുന്നയാളെ തിരഞ്ഞെടുക്കുക."
+
+msgid "Create account"
+msgstr "അക്കൗണ്ട് സൃഷ്ടിക്കുക"
+
+msgid "I already have an account"
+msgstr "എനിക്ക് ഇതിനകം അക്കൗണ്ട് ഉണ്ട്"
+
+

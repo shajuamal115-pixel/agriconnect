@@ -1,0 +1,32 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% translate "Delete discussion | AgriConnect" %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include 'partials/site_header.html' %}
+    <main class="section community-delete-section">
+        <div class="container">
+            <section class="community-delete-confirmation" aria-labelledby="delete-heading">
+                <p class="eyebrow">{% translate "Community moderation" %}</p>
+                <h1 id="delete-heading">{% translate "Delete this discussion?" %}</h1>
+                <p><strong>{{ post.title }}</strong></p>
+                <p>{% translate "This discussion will be removed from the community feed. This action cannot be undone." %}</p>
+                <form method="post" action="{% url 'community_post_delete' post.pk %}">
+                    {% csrf_token %}
+                    <button class="button delete-button" type="submit">{% translate "Yes, delete discussion" %}</button>
+                    <a class="button button-outline" href="{% url 'community' %}">{% translate "Cancel" %}</a>
+                </form>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-bottom"><p>{% translate "© 2026 AgriConnect. Growing together." %}</p><a href="{% url 'community' %}">{% translate "Back to Community" %}</a></div>
+    </footer>
+</body>
+</html>

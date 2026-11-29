@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:06+0530\n"
+"PO-Revision-Date: 2026-11-29 22:50+0530\n"
+"Last-Translator: AgriConnect translators\n"
+"Language-Team: Malayalam\n"
+"Language: ml\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "No matching products found. Try another name, category, or location."
+msgstr "പൊരുത്തപ്പെടുന്ന ഉൽപ്പന്നങ്ങളില്ല. മറ്റൊരു പേര്, വിഭാഗം, സ്ഥലം എന്നിവ പരീക്ഷിക്കുക."
+
+msgid "Showing"
+msgstr "കാണിക്കുന്നു"
+
+msgid "of"
+msgstr "ൽ"
+
+msgid "products."
+msgstr "ഉൽപ്പന്നങ്ങൾ."
+
+msgid "Enter a whole quantity from 1 to %(maximum)s."
+msgstr "1 മുതൽ %(maximum)s വരെ പൂർണ്ണ സംഖ്യ നൽകുക."
+
+msgid "Estimated total: --"
+msgstr "കണക്കാക്കിയ ആകെ തുക: --"
+
+msgid "Estimated total: Rs. "
+msgstr "കണക്കാക്കിയ ആകെ തുക: രൂപ "
+
+msgid "Please choose a discussion topic."
+msgstr "ചർച്ചാ വിഷയം തിരഞ്ഞെടുക്കുക."
+
+msgid "Please enter a discussion title."
+msgstr "ചർച്ചയുടെ ശീർഷകം നൽകുക."
+
+msgid "Please write your question or tip."
+msgstr "നിങ്ങളുടെ ചോദ്യമോ നിർദ്ദേശമോ എഴുതുക."
+
+msgid "Please complete the highlighted fields before posting."
+msgstr "പോസ്റ്റ് ചെയ്യുന്നതിന് മുമ്പ് ഹൈലൈറ്റ് ചെയ്ത ഫീൽഡുകൾ പൂരിപ്പിക്കുക."
+
+msgid "Submitting your discussion."
+msgstr "നിങ്ങളുടെ ചർച്ച സമർപ്പിക്കുന്നു."
+
+msgid "Hide farming tips"
+msgstr "കൃഷി നിർദ്ദേശങ്ങൾ മറയ്ക്കുക"
+
+msgid "Show farming tips"
+msgstr "കൃഷി നിർദ്ദേശങ്ങൾ കാണിക്കുക"
+
+msgid "Photo removed. You can choose another or continue without a photo."
+msgstr "ഫോട്ടോ നീക്കി. മറ്റൊന്ന് തിരഞ്ഞെടുക്കാം അല്ലെങ്കിൽ ഫോട്ടോ ഇല്ലാതെ തുടരാം."
+
+msgid "That photo is too large. Choose one smaller than 5 MB."
+msgstr "ഫോട്ടോ വളരെ വലുതാണ്. 5 MB-ൽ താഴെയുള്ളത് തിരഞ്ഞെടുക്കുക."
+
+msgid "Choose a JPG, PNG, or WebP photo."
+msgstr "JPG, PNG അല്ലെങ്കിൽ WebP ഫോട്ടോ തിരഞ്ഞെടുക്കുക."
+
+msgid "Photo ready. It will be saved when you save this product."
+msgstr "ഫോട്ടോ തയ്യാറാണ്. ഉൽപ്പന്നം സംരക്ഷിക്കുമ്പോൾ ഇത് സംരക്ഷിക്കും."
+
+msgid ""
+"We could not preview that photo. Choose another photo or continue without "
+"one."
+msgstr "ആ ഫോട്ടോയുടെ പ്രിവ്യൂ കാണാനായില്ല. മറ്റൊരു ഫോട്ടോ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ഫോട്ടോ ഇല്ലാതെ തുടരുക."
+
+msgid "The current photo will be removed when you save."
+msgstr "സംരക്ഷിക്കുമ്പോൾ നിലവിലെ ഫോട്ടോ നീക്കം ചെയ്യും."
+
+msgid "The current photo will stay unless you choose a new one."
+msgstr "പുതിയത് തിരഞ്ഞെടുക്കാത്തപക്ഷം നിലവിലെ ഫോട്ടോ തുടരും."
+
+msgid "The current PDF will be removed when you save."
+msgstr "സംരക്ഷിക്കുമ്പോൾ നിലവിലെ PDF നീക്കം ചെയ്യും."
+
+msgid ""
+"Your current PDF will stay. Choose a PDF to replace it, or mark it for "
+"removal."
+msgstr "നിലവിലെ PDF തുടരും. മാറ്റിസ്ഥാപിക്കാൻ PDF തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ നീക്കം ചെയ്യാൻ അടയാളപ്പെടുത്തുക."
+
+msgid ""
+"No PDF is needed to save this product. You can leave this optional field "
+"empty."
+msgstr "ഉൽപ്പന്നം സംരക്ഷിക്കാൻ PDF ആവശ്യമില്ല. ഈ ഐച്ഛിക ഫീൽഡ് ഒഴിച്ചിടാം."
+
+msgid ""
+"That does not look like a PDF. Choose a PDF file, or leave this optional "
+"field empty."
+msgstr "ഇത് PDF ആയി തോന്നുന്നില്ല. PDF തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ഈ ഐച്ഛിക ഫീൽഡ് ഒഴിച്ചിടുക."
+
+msgid "That document is too large. Choose a PDF smaller than 10 MB."
+msgstr "രേഖ വളരെ വലുതാണ്. 10 MB-ൽ താഴെയുള്ള PDF തിരഞ്ഞെടുക്കുക."
+
+msgid "PDF ready: %(name)s. It will replace the current PDF when you save."
+msgstr "PDF തയ്യാറാണ്: %(name)s. സംരക്ഷിക്കുമ്പോൾ നിലവിലെ PDF മാറ്റിസ്ഥാപിക്കും."
+
+msgid "PDF ready: %(name)s. It will be added when you save."
+msgstr "PDF തയ്യാറാണ്: %(name)s. സംരക്ഷിക്കുമ്പോൾ ചേർക്കും."
+
+
+
+
+
+
+
+
+
+
+

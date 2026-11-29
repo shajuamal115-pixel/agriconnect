@@ -1,0 +1,955 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:49+0530\n"
+"PO-Revision-Date: 2026-11-29 22:50+0530\n"
+"Last-Translator: AgriConnect translators\n"
+"Language-Team: Telugu\n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Product photo (optional)"
+msgstr "ఉత్పత్తి ఫోటో (ఐచ్ఛికం)"
+
+msgid "We could not read that photo. Choose a JPG, PNG, or WebP image."
+msgstr "ఆ ఫోటోను చదవలేకపోయాం. JPG, PNG లేదా WebP చిత్రాన్ని ఎంచుకోండి."
+
+msgid "PDF document (optional)"
+msgstr "PDF పత్రం (ఐచ్ఛికం)"
+
+msgid "Choose a PDF document smaller than 10 MB."
+msgstr "10 MB కంటే చిన్న PDF పత్రాన్ని ఎంచుకోండి."
+
+msgid "Product name"
+msgstr "ఉత్పత్తి పేరు"
+
+msgid "Category"
+msgstr "వర్గం"
+
+msgid "Price"
+msgstr "ధర"
+
+msgid "Available quantity"
+msgstr "అందుబాటులో ఉన్న పరిమాణం"
+
+msgid "Location"
+msgstr "ప్రాంతం"
+
+msgid "Pickup landmark"
+msgstr "పికప్ గుర్తింపు స్థలం"
+
+msgid "Description"
+msgstr "వివరణ"
+
+msgid "Choose a photo smaller than 5 MB."
+msgstr "5 MB కంటే చిన్న ఫోటోను ఎంచుకోండి."
+
+msgid "Choose a PDF smaller than 10 MB."
+msgstr "10 MB కంటే చిన్న PDF ఎంచుకోండి."
+
+msgid "That file could not be opened as a PDF. Choose a valid PDF document."
+msgstr "ఆ ఫైల్‌ను PDFగా తెరవలేకపోయాం. సరైన PDF పత్రాన్ని ఎంచుకోండి."
+
+msgid "Remove saved photo"
+msgstr "సేవ్ చేసిన ఫోటోను తొలగించండి"
+
+msgid "Remove uploaded document"
+msgstr "అప్‌లోడ్ చేసిన పత్రాన్ని తొలగించండి"
+
+msgid "Topic"
+msgstr "అంశం"
+
+msgid "Discussion title"
+msgstr "చర్చ శీర్షిక"
+
+msgid "Your question or tip"
+msgstr "మీ ప్రశ్న లేదా చిట్కా"
+
+msgid "Soil health"
+msgstr "నేల ఆరోగ్యం"
+
+msgid "Pest management"
+msgstr "తెగుళ్ల నిర్వహణ"
+
+msgid "Market access"
+msgstr "మార్కెట్ అందుబాటు"
+
+msgid "Water saving"
+msgstr "నీటి పొదుపు"
+
+msgid "Other farming topic"
+msgstr "ఇతర వ్యవసాయ అంశం"
+
+msgid "Choose a topic"
+msgstr "ఒక అంశాన్ని ఎంచుకోండి"
+
+msgid "Please enter a discussion title."
+msgstr "చర్చ శీర్షికను నమోదు చేయండి."
+
+msgid "Please enter your question or tip."
+msgstr "మీ ప్రశ్న లేదా చిట్కాను నమోదు చేయండి."
+
+msgid "Email address"
+msgstr "ఇమెయిల్ చిరునామా"
+
+msgid "Farmer"
+msgstr "రైతు"
+
+msgid "Buyer"
+msgstr "కొనుగోలుదారు"
+
+msgid "Account type"
+msgstr "ఖాతా రకం"
+
+msgid "Username"
+msgstr "వినియోగదారు పేరు"
+
+msgid "Password"
+msgstr "పాస్‌వర్డ్"
+
+msgid "Phone number"
+msgstr "ఫోన్ నంబర్"
+
+msgid "Allow buyers to see my phone number"
+msgstr "కొనుగోలుదారులు నా ఫోన్ నంబర్ చూడటానికి అనుమతించండి"
+
+msgid "Preferred communication language"
+msgstr "ఇష్టమైన సంభాషణ భాష"
+
+msgid "Enter a valid phone number."
+msgstr "చెల్లుబాటు అయ్యే ఫోన్ నంబర్ నమోదు చేయండి."
+
+msgid "Product created successfully."
+msgstr "ఉత్పత్తి విజయవంతంగా సృష్టించబడింది."
+
+msgid "Product updated successfully."
+msgstr "ఉత్పత్తి విజయవంతంగా నవీకరించబడింది."
+
+msgid "Product deleted successfully."
+msgstr "ఉత్పత్తి విజయవంతంగా తొలగించబడింది."
+
+msgid "Your profile was updated."
+msgstr "మీ ప్రొఫైల్ నవీకరించబడింది."
+
+msgid "Your account was created. Please log in."
+msgstr "మీ ఖాతా సృష్టించబడింది. దయచేసి లాగిన్ చేయండి."
+
+msgid "You are now logged in."
+msgstr "మీరు ఇప్పుడు లాగిన్ అయ్యారు."
+
+msgid "The username or password was not accepted."
+msgstr "వినియోగదారు పేరు లేదా పాస్‌వర్డ్ ఆమోదించబడలేదు."
+
+msgid "You have been logged out."
+msgstr "మీరు లాగ్ అవుట్ అయ్యారు."
+
+msgid "Add a product"
+msgstr "ఉత్పత్తిని జోడించండి"
+
+msgid "Edit product"
+msgstr "ఉత్పత్తిని సవరించండి"
+
+msgid "Your discussion was posted."
+msgstr "మీ చర్చ పోస్ట్ చేయబడింది."
+
+msgid "Your discussion was updated."
+msgstr "మీ చర్చ నవీకరించబడింది."
+
+msgid "Your discussion was deleted."
+msgstr "మీ చర్చ తొలగించబడింది."
+
+msgid ""
+"Connect with local farmers, share practical advice, and learn with the "
+"AgriConnect community."
+msgstr "స్థానిక రైతులతో కలవండి, ఆచరణాత్మక సలహాలు పంచుకోండి, అగ్రికనెక్ట్ సంఘంతో నేర్చుకోండి."
+
+msgid "Farmer Community | AgriConnect"
+msgstr "రైతుల సంఘం | అగ్రికనెక్ట్"
+
+msgid "The AgriConnect community"
+msgstr "అగ్రికనెక్ట్ సంఘం"
+
+msgid "Farm knowledge grows when it is shared."
+msgstr "పంచుకున్నప్పుడు వ్యవసాయ జ్ఞానం పెరుగుతుంది."
+
+msgid ""
+"Ask a question, share what works on your farm, and learn from growers who "
+"understand your season."
+msgstr "ప్రశ్న అడగండి, మీ పొలంలో పనిచేసే పద్ధతులను పంచుకోండి, మీ కాలాన్ని అర్థం చేసుకున్న రైతుల నుంచి నేర్చుకోండి."
+"ప్రశ్న అడగండి, మీ పొలంలో పనిచేసే పద్ధతులను పంచుకోండి, మీ కాలాన్ని అర్థం చేసుకున్న రైతుల నుంచి "
+"నేర్చుకోండి."
+
+msgid "Start a discussion"
+msgstr "చర్చ ప్రారంభించండి"
+
+msgid "From the field"
+msgstr "పొలం నుంచి"
+
+msgid "Farmer discussions"
+msgstr "రైతుల చర్చలు"
+
+msgid "Share your experience"
+msgstr "మీ అనుభవాన్ని పంచుకోండి"
+
+msgid "Posted"
+msgstr "పోస్ట్ చేయబడింది"
+
+msgid "Edit"
+msgstr "సవరించండి"
+
+msgid "Delete"
+msgstr "తొలగించండి"
+
+msgid ""
+"There are no discussions yet. Start the first conversation with your farming "
+"community."
+msgstr "ఇంకా చర్చలు లేవు. రైతుల సంఘంతో మొదటి సంభాషణను ప్రారంభించండి."
+
+msgid "Explore the community"
+msgstr "సంఘాన్ని అన్వేషించండి"
+
+msgid "Popular topics"
+msgstr "ప్రసిద్ధ అంశాలు"
+
+msgid "Good conversations start with a question."
+msgstr "మంచి సంభాషణలు ప్రశ్నతో మొదలవుతాయి."
+
+msgid ""
+"Share details about your crop and growing conditions so other farmers can "
+"offer useful advice."
+msgstr "మీ పంట, పెరుగుదల పరిస్థితుల వివరాలు పంచుకోండి; ఇతర రైతులు ఉపయోగకరమైన సలహా ఇస్తారు."
+
+msgid "Your experience matters"
+msgstr "మీ అనుభవం ముఖ్యం"
+
+msgid "Share a question or a practical tip with farmers in the community."
+msgstr "సంఘంలోని రైతులతో ప్రశ్న లేదా ఆచరణాత్మక చిట్కా పంచుకోండి."
+
+msgid "Please check your discussion details:"
+msgstr "చర్చ వివరాలను పరిశీలించండి:"
+
+msgid "Posting as"
+msgstr "పోస్ట్ చేస్తున్నది"
+
+msgid "Cancel editing"
+msgstr "సవరణను రద్దు చేయండి"
+
+msgid "Your discussion will be saved and shared with the community."
+msgstr "మీ చర్చను సేవ్ చేసి సంఘంతో పంచుకుంటాం."
+
+msgid ""
+"Posting is available to Farmer and Buyer accounts, and authorized community "
+"moderators."
+msgstr "రైతు, కొనుగోలుదారు ఖాతాలు మరియు అధీకృత సంఘ నిర్వాహకులు పోస్ట్ చేయవచ్చు."
+
+msgid "Log in"
+msgstr "లాగిన్"
+
+msgid "as a Farmer or Buyer to share a discussion."
+msgstr "చర్చ పంచుకోవడానికి రైతు లేదా కొనుగోలుదారుగా"
+
+msgid "Small steps, healthy farms"
+msgstr "చిన్న అడుగులు, ఆరోగ్యకరమైన పొలాలు"
+
+msgid "Field notes for this week"
+msgstr "ఈ వారం పొలం గమనికలు"
+
+msgid ""
+"A few simple reminders to help prepare for changing weather and the next "
+"planting cycle."
+msgstr "మారే వాతావరణం, తదుపరి నాట్లకు సిద్ధం కావడానికి కొన్ని సరళమైన గుర్తింపులు."
+
+msgid "Hide farming tips"
+msgstr "వ్యవసాయ సూచనలను దాచండి"
+
+msgid "Check soil moisture before watering."
+msgstr "నీరు పెట్టే ముందు నేల తేమను పరిశీలించండి."
+
+msgid "A quick check below the surface can help prevent overwatering."
+msgstr "పైపొర కింద త్వరగా పరిశీలించడం వల్ల అధికంగా నీరు పెట్టకుండా ఉండవచ్చు."
+
+msgid "Keep a simple field record."
+msgstr "సరళమైన పొలం రికార్డు ఉంచండి."
+
+msgid ""
+"Note planting dates, rainfall, and crop observations for future planning."
+msgstr "భవిష్యత్ ప్రణాళిక కోసం నాట్ల తేదీలు, వర్షపాతం, పంట పరిశీలనలను నమోదు చేయండి."
+
+msgid "Inspect plants regularly."
+msgstr "మొక్కలను క్రమం తప్పకుండా పరిశీలించండి."
+
+msgid "Early checks can help you notice changes and seek advice sooner."
+msgstr "ముందుగా పరిశీలిస్తే మార్పులను గుర్తించి త్వరగా సలహా పొందవచ్చు."
+
+msgid "AgriConnect"
+msgstr "AgriConnect"
+
+msgid ""
+"Connecting farms, buyers, and communities for a more sustainable future."
+msgstr "సుస్థిర భవిష్యత్తు కోసం పొలాలు, కొనుగోలుదారులు, సంఘాలను కలుపుతుంది."
+
+msgid "Home"
+msgstr "హోమ్"
+
+msgid "Marketplace"
+msgstr "మార్కెట్‌ప్లేస్"
+
+#| msgid "AgriConnect | Growing Together"
+msgid "© 2026 AgriConnect. Growing together."
+msgstr "© 2026 AgriConnect. కలిసి ఎదుగుదాం."
+
+msgid "Made for a better harvest."
+msgstr "మెరుగైన పంట కోసం."
+
+msgid "Delete discussion | AgriConnect"
+msgstr "చర్చను తొలగించండి | అగ్రికనెక్ట్"
+
+msgid "Community moderation"
+msgstr "సంఘ నిర్వహణ"
+
+msgid "Delete this discussion?"
+msgstr "ఈ చర్చను తొలగించాలా?"
+
+msgid ""
+"This discussion will be removed from the community feed. This action cannot "
+"be undone."
+msgstr "ఈ చర్చ సంఘ ఫీడ్ నుంచి తొలగించబడుతుంది. దీన్ని తిరిగి మార్చలేరు."
+
+msgid "Yes, delete discussion"
+msgstr "అవును, చర్చను తొలగించండి"
+
+msgid "Cancel"
+msgstr "రద్దు చేయండి"
+
+msgid "Back to Community"
+msgstr "సంఘానికి తిరిగి వెళ్ళండి"
+
+msgid "Local farmer"
+msgstr "స్థానిక రైతు"
+
+msgid ""
+"AgriConnect helps farmers find buyers, share knowledge, and grow their "
+"businesses."
+msgstr "కొనుగోలుదారులను కనుగొనడానికి, జ్ఞానం పంచుకోవడానికి, వ్యాపారం పెంచుకోవడానికి అగ్రికనెక్ట్ రైతులకు సహాయపడుతుంది."
+"కొనుగోలుదారులను కనుగొనడానికి, జ్ఞానం పంచుకోవడానికి, వ్యాపారం పెంచుకోవడానికి అగ్రికనెక్ట్ రైతులకు "
+"సహాయపడుతుంది."
+
+msgid "AgriConnect | Growing Together"
+msgstr "అగ్రికనెక్ట్ | కలిసి ఎదుగుదాం"
+
+msgid "Green farmland stretching across the countryside"
+msgstr "గ్రామీణ ప్రాంతమంతా విస్తరించిన పచ్చని వ్యవసాయ భూమి"
+
+msgid "Better connections. Stronger harvests."
+msgstr "మెరుగైన అనుసంధానాలు. సమృద్ధిగా పంటలు."
+
+msgid "A brighter future"
+msgstr "ఉజ్వల భవిష్యత్తు"
+
+msgid "for every farmer"
+msgstr "ప్రతి రైతు కోసం"
+
+msgid ""
+"AgriConnect brings farmers and buyers together to share knowledge, reach new "
+"markets, and grow their businesses."
+msgstr "జ్ఞానం పంచుకోవడానికి, కొత్త మార్కెట్లను చేరుకోవడానికి, వ్యాపారం పెంచుకోవడానికి అగ్రికనెక్ట్ రైతులు, కొనుగోలుదారులను కలుపుతుంది."
+"జ్ఞానం పంచుకోవడానికి, కొత్త మార్కెట్లను చేరుకోవడానికి, వ్యాపారం పెంచుకోవడానికి అగ్రికనెక్ట్ రైతులు, "
+"కొనుగోలుదారులను కలుపుతుంది."
+
+msgid "Get Started"
+msgstr "ప్రారంభించండి"
+
+msgid "Rooted in community. Growing with purpose."
+msgstr "సంఘంలో వేరూని. లక్ష్యంతో ఎదుగుదాం."
+
+msgid "Fresh from the farm"
+msgstr "పొలం నుంచి తాజాగా"
+
+msgid "Featured products"
+msgstr "ప్రత్యేక ఉత్పత్తులు"
+
+msgid "Explore marketplace"
+msgstr "మార్కెట్‌ప్లేస్‌ను చూడండి"
+
+#, python-format
+msgid "Rs. %(price)s · %(quantity)s available"
+msgstr "రూ. %(price)s · %(quantity)s అందుబాటులో"
+
+msgid "Pickup:"
+msgstr "తీసుకునే స్థలం:"
+
+msgid "View Details / Contact Farmer"
+msgstr "వివరాలు చూడండి / రైతును సంప్రదించండి"
+
+msgid ""
+"There are no products available yet. Visit the marketplace again when "
+"farmers add listings."
+msgstr "ప్రస్తుతం ఉత్పత్తులు లేవు. రైతులు జాబితాలు చేర్చిన తర్వాత మళ్లీ చూడండి."
+
+msgid "Simple by nature"
+msgstr "సహజంగా సరళం"
+
+msgid "Good things grow when we work together."
+msgstr "కలిసి పనిచేస్తే మంచి ఫలితాలు పెరుగుతాయి."
+
+msgid ""
+"AgriConnect makes it easier for local farms and the people who value fresh, "
+"responsible food to find each other."
+msgstr "స్థానిక పొలాలు, తాజా బాధ్యతాయుత ఆహారాన్ని విలువైనవిగా భావించే వారిని అగ్రికనెక్ట్ సులభంగా కలుపుతుంది."
+
+msgid "01"
+msgstr "01"
+
+msgid "Farmers share their harvest"
+msgstr "రైతులు తమ పంటను పంచుకుంటారు"
+
+msgid ""
+"Showcase your products, tell your story, and connect directly with "
+"interested buyers."
+msgstr "మీ ఉత్పత్తులను ప్రదర్శించి, మీ కథను చెప్పి, ఆసక్తిగల కొనుగోలుదారులతో నేరుగా కలవండి."
+
+msgid "02"
+msgstr "02"
+
+msgid "Buyers discover local farms"
+msgstr "కొనుగోలుదారులు స్థానిక పొలాలను కనుగొంటారు"
+
+msgid "Explore seasonal produce and find trusted growers in your community."
+msgstr "కాలానుగుణ పంటలను చూసి మీ సంఘంలోని నమ్మకమైన రైతులను కనుగొనండి."
+
+msgid "03"
+msgstr "03"
+
+msgid "Everyone grows together"
+msgstr "అందరం కలిసి ఎదుగుతాం"
+
+msgid ""
+"Build lasting relationships that support farmers and strengthen local food "
+"networks."
+msgstr "రైతులకు తోడ్పడి స్థానిక ఆహార నెట్‌వర్క్‌లను బలోపేతం చేసే దీర్ఘకాల సంబంధాలను నిర్మించండి."
+
+msgid "Growing better, together"
+msgstr "కలిసి మరింతగా ఎదుగుదాం"
+
+msgid "Your community is ready to grow with you."
+msgstr "మీతో కలిసి ఎదగడానికి మీ సంఘం సిద్ధంగా ఉంది."
+
+msgid ""
+"Meet fellow farmers, exchange practical ideas, and find new opportunities "
+"close to home."
+msgstr "తోటి రైతులను కలసి, ఆచరణాత్మక ఆలోచనలు పంచుకుని, సమీపంలోని అవకాశాలను కనుగొనండి."
+
+msgid "Join the community"
+msgstr "సంఘంలో చేరండి"
+
+msgid "Community"
+msgstr "సంఘం"
+
+msgid "Log in to your AgriConnect account."
+msgstr "మీ అగ్రికనెక్ట్ ఖాతాకు లాగిన్ చేయండి."
+
+msgid "Log in | AgriConnect"
+msgstr "లాగిన్ | అగ్రికనెక్ట్"
+
+msgid "Welcome back"
+msgstr "తిరిగి స్వాగతం"
+
+msgid "Log in to AgriConnect"
+msgstr "అగ్రికనెక్ట్‌కు లాగిన్ చేయండి"
+
+msgid "Use your username and password to continue."
+msgstr "కొనసాగించడానికి వినియోగదారు పేరు, పాస్‌వర్డ్ ఉపయోగించండి."
+
+msgid "Create an account"
+msgstr "ఖాతాను సృష్టించండి"
+
+msgid "Forgot your password?"
+msgstr "పాస్‌వర్డ్ మర్చిపోయారా?"
+
+msgid "Browse products"
+msgstr "ఉత్పత్తులను చూడండి"
+
+msgid "Legacy listing"
+msgstr "పాత జాబితా"
+
+msgid ""
+"Browse fresh local produce and farm goods on the AgriConnect marketplace."
+msgstr "అగ్రికనెక్ట్ మార్కెట్‌ప్లేస్‌లో తాజా స్థానిక పంటలు, వ్యవసాయ వస్తువులను చూడండి."
+
+msgid "Marketplace | AgriConnect"
+msgstr "మార్కెట్‌ప్లేస్ | అగ్రికనెక్ట్"
+
+msgid "Marketplace messages"
+msgstr "మార్కెట్ సందేశాలు"
+
+msgid "The AgriConnect marketplace"
+msgstr "అగ్రికనెక్ట్ మార్కెట్‌ప్లేస్"
+
+msgid "Good food, grown close to home."
+msgstr "ఇంటికి దగ్గరగా పండించిన మంచి ఆహారం."
+
+msgid ""
+"Discover fresh harvests and farm-made goods from growers in your community."
+msgstr "మీ సంఘంలోని రైతుల నుంచి తాజా పంటలు, పొలంలో తయారైన వస్తువులను కనుగొనండి."
+
+msgid "Rows of green crops growing on a farm"
+msgstr "పొలంలో పెరుగుతున్న పచ్చని పంట వరుసలు"
+
+msgid "Every purchase helps local farms thrive."
+msgstr "ప్రతి కొనుగోలు స్థానిక పొలాల అభివృద్ధికి తోడ్పడుతుంది."
+
+msgid "Search farm products"
+msgstr "వ్యవసాయ ఉత్పత్తులను వెతకండి"
+
+msgid "What are you looking for?"
+msgstr "మీరు ఏమి వెతుకుతున్నారు?"
+
+msgid "Try tomatoes or honey"
+msgstr "టమాటాలు లేదా తేనె వెతకండి"
+
+msgid "Product type"
+msgstr "ఉత్పత్తి రకం"
+
+msgid "All products"
+msgstr "అన్ని ఉత్పత్తులు"
+
+msgid "Farm location"
+msgstr "వ్యవసాయ క్షేత్రం స్థానం"
+
+msgid "Town or region"
+msgstr "పట్టణం లేదా ప్రాంతం"
+
+msgid "Search products"
+msgstr "ఉత్పత్తులను వెతకండి"
+
+#, python-format
+msgid "Showing %(count)s products."
+msgstr "%(count)s ఉత్పత్తులు చూపబడుతున్నాయి."
+
+msgid "Last used search"
+msgstr "చివరిగా ఉపయోగించిన శోధన"
+
+msgid "Clear remembered search"
+msgstr "సేవ్ చేసిన శోధనను తొలగించండి"
+
+msgid "Marketplace display preference"
+msgstr "మార్కెట్ వీక్షణ అభిరుచి"
+
+msgid "Display:"
+msgstr "వీక్షణ:"
+
+msgid "Normal View"
+msgstr "సాధారణ వీక్షణ"
+
+msgid "Compact View"
+msgstr "కాంపాక్ట్ వీక్షణ"
+
+msgid "Picked with care"
+msgstr "జాగ్రత్తగా ఎంపిక చేసినవి"
+
+msgid "My product listings"
+msgstr "నా ఉత్పత్తుల జాబితాలు"
+
+msgid "Marketplace listings"
+msgstr "మార్కెట్‌ప్లేస్ జాబితాలు"
+
+#, python-format
+msgid "Available: %(quantity)s"
+msgstr "అందుబాటులో: %(quantity)s"
+
+#, python-format
+msgid "Quantity (up to %(quantity)s)"
+msgstr "పరిమాణం (%(quantity)s వరకు)"
+
+#, python-format
+msgid "Estimated total: Rs. %(price)s"
+msgstr "అంచనా మొత్తం: రూ. %(price)s"
+
+msgid "Currently out of stock"
+msgstr "ప్రస్తుతం నిల్వలో లేదు"
+
+msgid "View product document (PDF)"
+msgstr "ఉత్పత్తి పత్రాన్ని చూడండి (PDF)"
+
+msgid ""
+"No products are currently available to browse. In-stock farm listings will "
+"appear here."
+msgstr "ప్రస్తుతం చూడటానికి ఉత్పత్తులు లేవు. నిల్వలో ఉన్న పొలపు జాబితాలు ఇక్కడ కనిపిస్తాయి."
+
+msgid "Current marketplace stock"
+msgstr "ప్రస్తుత మార్కెట్ నిల్వ"
+
+msgid "Product availability"
+msgstr "ఉత్పత్తి లభ్యత"
+
+msgid "In-stock product listings from AgriConnect farmers"
+msgstr "అగ్రికనెక్ట్ రైతుల నిల్వలో ఉన్న ఉత్పత్తుల జాబితా"
+
+msgid "Product"
+msgstr "ఉత్పత్తి"
+
+msgid "Pickup landmark:"
+msgstr "తీసుకునే స్థలం గుర్తు:"
+
+msgid ""
+"No products are currently available. In-stock listings will appear here when "
+"farmers add them."
+msgstr "ప్రస్తుతం ఉత్పత్తులు లేవు. రైతులు నిల్వలో ఉన్న జాబితాలు చేర్చినప్పుడు ఇక్కడ కనిపిస్తాయి."
+
+msgid "A note on seasonal buying"
+msgstr "కాలానుగుణ కొనుగోలు గురించి"
+
+msgid "Harvests change throughout the year"
+msgstr "ఏడాది పొడవునా పంటలు మారుతుంటాయి"
+
+msgid ""
+"Use the product listings above for current descriptions and stock. For "
+"growing advice or questions for local farmers, visit the AgriConnect "
+"community."
+msgstr "ప్రస్తుత వివరణ, నిల్వ కోసం పై జాబితాలను చూడండి. సాగు సలహాలు లేదా స్థానిక రైతులను అడగడానికి అగ్రికనెక్ట్ సంఘాన్ని సందర్శించండి."
+"ప్రస్తుత వివరణ, నిల్వ కోసం పై జాబితాలను చూడండి. సాగు సలహాలు లేదా స్థానిక రైతులను అడగడానికి అగ్రికనెక్ట్ "
+"సంఘాన్ని సందర్శించండి."
+
+msgid "Meet the farmers"
+msgstr "రైతులను కలవండి"
+
+msgid "Main navigation"
+msgstr "ప్రధాన నావిగేషన్"
+
+msgid "AgriConnect home"
+msgstr "అగ్రికనెక్ట్ హోమ్"
+
+msgid "Browse Products"
+msgstr "ఉత్పత్తులను చూడండి"
+
+msgid "Language"
+msgstr "భాష"
+
+msgid "My Profile"
+msgstr "నా ప్రొఫైల్"
+
+msgid "My Products"
+msgstr "నా ఉత్పత్తులు"
+
+msgid "Admin Dashboard"
+msgstr "నిర్వాహక డ్యాష్‌బోర్డ్"
+
+msgid "Add Product"
+msgstr "ఉత్పత్తిని జోడించండి"
+
+msgid "Log out"
+msgstr "లాగ్ అవుట్"
+
+msgid "Sign up"
+msgstr "సైన్ అప్"
+
+msgid "Site messages"
+msgstr "సైట్ సందేశాలు"
+
+msgid "Password updated | AgriConnect"
+msgstr "పాస్‌వర్డ్ నవీకరించబడింది | అగ్రికనెక్ట్"
+
+msgid "All set"
+msgstr "అంతా సిద్ధం"
+
+msgid "Your password has been updated"
+msgstr "మీ పాస్‌వర్డ్ నవీకరించబడింది"
+
+msgid "You can now log in with your new password."
+msgstr "ఇప్పుడు కొత్త పాస్‌వర్డ్‌తో లాగిన్ చేయవచ్చు."
+
+msgid "Choose a new password | AgriConnect"
+msgstr "కొత్త పాస్‌వర్డ్ ఎంచుకోండి | అగ్రికనెక్ట్"
+
+msgid "Account security"
+msgstr "ఖాతా భద్రత"
+
+msgid "Choose a new password"
+msgstr "కొత్త పాస్‌వర్డ్ ఎంచుకోండి"
+
+msgid "Enter your new password twice so we can confirm it."
+msgstr "నిర్ధారించడానికి కొత్త పాస్‌వర్డ్‌ను రెండుసార్లు నమోదు చేయండి."
+
+msgid "Save new password"
+msgstr "కొత్త పాస్‌వర్డ్‌ను సేవ్ చేయండి"
+
+msgid ""
+"This password reset link is invalid or has expired. Request a new link to "
+"continue."
+msgstr "ఈ పాస్‌వర్డ్ రీసెట్ లింక్ చెల్లదు లేదా గడువు ముగిసింది. కొనసాగడానికి కొత్త లింక్ కోరండి."
+
+msgid "Request a new reset link"
+msgstr "కొత్త రీసెట్ లింక్‌ను కోరండి"
+
+msgid "Check your email | AgriConnect"
+msgstr "ఇమెయిల్‌ను పరిశీలించండి | అగ్రికనెక్ట్"
+
+msgid "Next step"
+msgstr "తదుపరి దశ"
+
+msgid "Check your email"
+msgstr "ఇమెయిల్‌ను పరిశీలించండి"
+
+msgid ""
+"If an account matches that email address, password reset instructions have "
+"been sent. Check your inbox and spam folder."
+msgstr "ఈ ఇమెయిల్‌కు ఖాతా సరిపోతే, పాస్‌వర్డ్ రీసెట్ సూచనలు పంపించాం. ఇన్‌బాక్స్, స్పామ్ ఫోల్డర్ చూడండి."
+
+msgid "Return to log in"
+msgstr "లాగిన్‌కు తిరిగి వెళ్ళండి"
+
+#, python-format
+msgid "Hello %(username)s,"
+msgstr "నమస్కారం %(username)s,"
+
+msgid ""
+"We received a request to reset the password for your AgriConnect account."
+msgstr "మీ అగ్రికనెక్ట్ ఖాతా పాస్‌వర్డ్‌ను రీసెట్ చేయమని అభ్యర్థన వచ్చింది."
+
+msgid "Use this secure link to choose a new password:"
+msgstr "కొత్త పాస్‌వర్డ్ ఎంచుకోవడానికి ఈ సురక్షిత లింక్‌ను ఉపయోగించండి:"
+
+msgid ""
+"If you did not request a password reset, you can ignore this email. Your "
+"password will not change."
+msgstr "మీరు పాస్‌వర్డ్ రీసెట్ కోరుకోకపోతే ఈ ఇమెయిల్‌ను పట్టించుకోకండి. పాస్‌వర్డ్ మారదు."
+
+msgid "Reset password | AgriConnect"
+msgstr "పాస్‌వర్డ్ రీసెట్ | అగ్రికనెక్ట్"
+
+msgid "Account help"
+msgstr "ఖాతా సహాయం"
+
+msgid ""
+"Enter the email address for your AgriConnect account. If it matches an "
+"account, we will send a secure reset link."
+msgstr "మీ అగ్రికనెక్ట్ ఖాతా ఇమెయిల్ చిరునామా నమోదు చేయండి. ఖాతా సరిపోతే సురక్షిత రీసెట్ లింక్ పంపుతాం."
+
+msgid "Registered email address"
+msgstr "నమోదిత ఇమెయిల్ చిరునామా"
+
+msgid "Send reset link"
+msgstr "రీసెట్ లింక్ పంపండి"
+
+msgid "Back to log in"
+msgstr "లాగిన్‌కు తిరిగి వెళ్ళండి"
+
+msgid "Reset your AgriConnect password"
+msgstr "అగ్రికనెక్ట్ పాస్‌వర్డ్‌ను రీసెట్ చేయండి"
+
+msgid "Delete product | AgriConnect"
+msgstr "ఉత్పత్తిని తొలగించండి | అగ్రికనెక్ట్"
+
+msgid "Confirm your choice"
+msgstr "మీ ఎంపికను నిర్ధారించండి"
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "%(name)sను తొలగించాలా?"
+
+msgid ""
+"This will remove the product listing from the marketplace. This action "
+"cannot be undone."
+msgstr "ఇది మార్కెట్‌ప్లేస్ నుంచి ఉత్పత్తి జాబితాను తొలగిస్తుంది. దీన్ని తిరిగి మార్చలేరు."
+
+msgid "Yes, delete product"
+msgstr "అవును, ఉత్పత్తిని తొలగించండి"
+
+msgid "Back to marketplace"
+msgstr "మార్కెట్‌ప్లేస్‌కు తిరిగి వెళ్ళండి"
+
+msgid "Not provided"
+msgstr "అందించలేదు"
+
+#, python-format
+msgid "%(name)s | AgriConnect"
+msgstr "%(name)s | అగ్రికనెక్ట్"
+
+msgid "Product details"
+msgstr "ఉత్పత్తి వివరాలు"
+
+#, python-format
+msgid "Photo of %(name)s"
+msgstr "%(name)s ఫోటో"
+
+msgid "No product photo"
+msgstr "ఉత్పత్తి ఫోటో లేదు"
+
+#, python-format
+msgid "Rs. %(price)s"
+msgstr "రూ. %(price)s"
+
+msgid "Contact Farmer"
+msgstr "రైతును సంప్రదించండి"
+
+msgid "Contact details are unavailable for this listing."
+msgstr "ఈ జాబితాకు సంప్రదింపు వివరాలు అందుబాటులో లేవు."
+
+msgid "Log in to contact the farmer"
+msgstr "రైతును సంప్రదించడానికి లాగిన్ చేయండి"
+
+msgid "Farmer phone numbers are available to authenticated buyers only."
+msgstr "ధృవీకరించిన కొనుగోలుదారులకు మాత్రమే రైతుల ఫోన్ నంబర్లు అందుబాటులో ఉంటాయి."
+
+msgid "The farmer has not provided a phone number."
+msgstr "రైతు ఫోన్ నంబర్ ఇవ్వలేదు."
+
+msgid "The farmer has not enabled phone sharing."
+msgstr "రైతు ఫోన్ పంచుకోవడాన్ని ప్రారంభించలేదు."
+
+msgid "Call farmer"
+msgstr "రైతుకు కాల్ చేయండి"
+
+msgid "Marketplace listing"
+msgstr "మార్కెట్‌ప్లేస్ జాబితా"
+
+msgid ""
+"Enter the product details below. Fields marked as required must be completed."
+msgstr "క్రింద ఉత్పత్తి వివరాలు నమోదు చేయండి. అవసరమైన ఖాళీలను తప్పనిసరిగా పూరించండి."
+
+msgid "We could not save this product yet. Please check these details:"
+msgstr "ఈ ఉత్పత్తిని సేవ్ చేయలేకపోయాం. వివరాలను పరిశీలించండి:"
+
+msgid "Product photo"
+msgstr "ఉత్పత్తి ఫోటో"
+
+msgid "(optional)"
+msgstr "(ఐచ్ఛికం)"
+
+msgid ""
+"A photo helps buyers recognize your product. JPG, PNG or WebP photos under 5 "
+"MB work best. This is optional, so you can save without a photo."
+msgstr "కొనుగోలుదారులు ఉత్పత్తిని గుర్తించేందుకు ఫోటో సహాయపడుతుంది. 5 MB కంటే చిన్న JPG, PNG లేదా WebP ఫోటోలు మంచివి. ఫోటో ఐచ్ఛికం."
+"కొనుగోలుదారులు ఉత్పత్తిని గుర్తించేందుకు ఫోటో సహాయపడుతుంది. 5 MB కంటే చిన్న JPG, PNG లేదా WebP "
+"ఫోటోలు మంచివి. ఫోటో ఐచ్ఛికం."
+
+msgid "Product photo preview"
+msgstr "ఉత్పత్తి ఫోటో ప్రివ్యూ"
+
+#, python-format
+msgid "Current photo of %(name)s"
+msgstr "%(name)s ప్రస్తుత ఫోటో"
+
+msgid "No photo added yet"
+msgstr "ఫోటో ఇంకా జోడించలేదు"
+
+msgid "Preview of the selected product photo"
+msgstr "ఎంచుకున్న ఉత్పత్తి ఫోటో ప్రివ్యూ"
+
+msgid ""
+"Your current photo is shown. Choose a new photo to replace it, or mark "
+"Remove the current saved photo below."
+msgstr "ప్రస్తుత ఫోటో చూపబడుతోంది. మార్చడానికి కొత్తది ఎంచుకోండి లేదా క్రింద ప్రస్తుత ఫోటో తొలగించు అని గుర్తించండి."
+"ప్రస్తుత ఫోటో చూపబడుతోంది. మార్చడానికి కొత్తది ఎంచుకోండి లేదా క్రింద ప్రస్తుత ఫోటో తొలగించు అని "
+"గుర్తించండి."
+
+msgid "You can add a photo now or continue without one."
+msgstr "ఇప్పుడు ఫోటో జోడించండి లేదా ఫోటో లేకుండా కొనసాగండి."
+
+msgid "Take a New Photo"
+msgstr "కొత్త ఫోటో తీయండి"
+
+msgid "Take a Photo"
+msgstr "ఫోటో తీయండి"
+
+msgid "Choose a Replacement Photo"
+msgstr "మార్చడానికి ఫోటో ఎంచుకోండి"
+
+msgid "Choose from Gallery"
+msgstr "గ్యాలరీ నుంచి ఎంచుకోండి"
+
+msgid "Remove selected photo"
+msgstr "ఎంచుకున్న ఫోటోను తొలగించండి"
+
+msgid "Remove the current saved photo"
+msgstr "ప్రస్తుతం సేవ్ చేసిన ఫోటోను తొలగించండి"
+
+msgid "Three steps for adding a product photo"
+msgstr "ఉత్పత్తి ఫోటో జోడించడానికి మూడు దశలు"
+
+msgid "Adding a photo is easy"
+msgstr "ఫోటో జోడించడం సులభం"
+
+msgid "Tap the upload button."
+msgstr "అప్‌లోడ్ బటన్‌ను నొక్కండి."
+
+msgid "Select a photo or take a new one."
+msgstr "ఫోటో ఎంచుకోండి లేదా కొత్తది తీయండి."
+
+msgid "Save your product."
+msgstr "మీ ఉత్పత్తిని సేవ్ చేయండి."
+
+msgid "PDF document"
+msgstr "PDF పత్రం"
+
+msgid ""
+"Choose a PDF under 10 MB, such as a quality certificate or product details. "
+"It is optional; you can save without a document."
+msgstr "నాణ్యత ధృవీకరణ లేదా ఉత్పత్తి వివరాల వంటి 10 MB కంటే చిన్న PDF ఎంచుకోండి. ఇది ఐచ్ఛికం."
+
+msgid "Currently uploaded document"
+msgstr "ప్రస్తుతం అప్‌లోడ్ చేసిన పత్రం"
+
+msgid "Open or download this PDF"
+msgstr "ఈ PDF తెరవండి లేదా డౌన్‌లోడ్ చేయండి"
+
+msgid "No document uploaded yet."
+msgstr "ఇంకా పత్రం అప్‌లోడ్ చేయలేదు."
+
+msgid ""
+"Your current PDF will stay unless you choose a replacement or mark it for "
+"removal below."
+msgstr "మార్చడానికి ఎంచుకోకపోతే లేదా క్రింద తొలగించమని గుర్తించకపోతే ప్రస్తుత PDF అలాగే ఉంటుంది."
+
+msgid "No PDF is needed to save this product."
+msgstr "ఈ ఉత్పత్తిని సేవ్ చేయడానికి PDF అవసరం లేదు."
+
+msgid "Remove the currently uploaded document"
+msgstr "ప్రస్తుతం అప్‌లోడ్ చేసిన పత్రాన్ని తొలగించండి"
+
+msgid "Save product"
+msgstr "ఉత్పత్తిని సేవ్ చేయండి"
+
+msgid "Account settings"
+msgstr "ఖాతా సెట్టింగ్‌లు"
+
+msgid "Role"
+msgstr "పాత్ర"
+
+msgid "Save profile"
+msgstr "ప్రొఫైల్‌ను సేవ్ చేయండి"
+
+msgid "Create an AgriConnect Farmer or Buyer account."
+msgstr "అగ్రికనెక్ట్ రైతు లేదా కొనుగోలుదారు ఖాతాను సృష్టించండి."
+
+msgid "Sign up | AgriConnect"
+msgstr "సైన్ అప్ | అగ్రికనెక్ట్"
+
+msgid "Join the growing community"
+msgstr "వృద్ధి చెందుతున్న సంఘంలో చేరండి"
+
+msgid "Create your account"
+msgstr "మీ ఖాతాను సృష్టించండి"
+
+msgid ""
+"Choose Farmer to list and manage your own products, or Buyer to browse the "
+"marketplace."
+msgstr "మీ ఉత్పత్తులను జాబితా చేసి నిర్వహించడానికి రైతును, మార్కెట్ చూడటానికి కొనుగోలుదారును ఎంచుకోండి."
+
+msgid "Create account"
+msgstr "ఖాతాను సృష్టించండి"
+
+msgid "I already have an account"
+msgstr "నాకు ఇప్పటికే ఖాతా ఉంది"
+
+

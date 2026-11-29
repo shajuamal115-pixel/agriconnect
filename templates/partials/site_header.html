@@ -1,0 +1,54 @@
+{% load static %}
+{% load i18n %}
+<!-- Shared navigation adapts links to the visitor's account role. -->
+<header class="site-header">
+    <nav class="container nav-bar" aria-label="{% translate 'Main navigation' %}">
+        <a class="brand" href="{% url 'home' %}" aria-label="{% translate 'AgriConnect home' %}">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span>{% translate "AgriConnect" %}</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
+            <li><a href="{% url 'marketplace' %}">{% if user.is_authenticated and user.profile.role == 'buyer' %}{% translate "Browse Products" %}{% else %}{% translate "Marketplace" %}{% endif %}</a></li>
+            <li><a href="{% url 'community' %}">{% translate "Community" %}</a></li>
+        </ul>
+        <div class="nav-user-actions">
+            <form action="{% url 'set_language' %}" method="post" class="language-form">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <label for="site-language">{% trans "Language" %}</label>
+                <select id="site-language" name="language" onchange="this.form.submit()">
+                    {% get_current_language as CURRENT_LANGUAGE %}{% get_available_languages as LANGUAGES %}{% get_language_info_list for LANGUAGES as language_list %}
+                    {% for language in language_list %}<option value="{{ language.code }}"{% if language.code == CURRENT_LANGUAGE %} selected{% endif %}>{{ language.name_local }}</option>{% endfor %}
+                </select>
+            </form>
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}">{% trans "My Profile" %}</a>
+                {% if user.profile.role == 'farmer' %}
+                    <a href="{% url 'product_list' %}?mine=1">{% translate "My Products" %}</a>
+                {% endif %}
+                {% if user.is_superuser or user.is_staff %}
+                    <a href="{% url 'admin:index' %}">{% translate "Admin Dashboard" %}</a>
+                    {% if user.is_superuser or perms.agriapp.add_product or user.profile.role == 'farmer' %}<a href="{% url 'product_create' %}">{% translate "Add Product" %}</a>{% endif %}
+                {% elif user.profile.role == 'farmer' %}
+                    <a href="{% url 'product_create' %}">{% translate "Add Product" %}</a>
+                {% endif %}
+                <form class="nav-logout-form" action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button class="nav-action-button" type="submit">{% translate "Log out" %}</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">{% translate "Log in" %}</a>
+                <a class="nav-signup" href="{% url 'signup' %}">{% translate "Sign up" %}</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+<!-- Shared feedback area for login, signup, and logout messages. -->
+{% if messages %}
+    <div class="container message-list" aria-label="{% translate 'Site messages' %}">
+        {% for message in messages %}
+            <p class="site-message {{ message.tags }}" role="status">{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}

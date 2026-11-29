@@ -1,0 +1,958 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AgriConnect\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 22:49+0530\n"
+"PO-Revision-Date: 2026-11-29 22:50+0530\n"
+"Last-Translator: AgriConnect translators\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Product photo (optional)"
+msgstr "उत्पाद की फ़ोटो (वैकल्पिक)"
+
+msgid "We could not read that photo. Choose a JPG, PNG, or WebP image."
+msgstr "यह फ़ोटो पढ़ी नहीं जा सकी। JPG, PNG या WebP छवि चुनें।"
+
+msgid "PDF document (optional)"
+msgstr "PDF दस्तावेज़ (वैकल्पिक)"
+
+msgid "Choose a PDF document smaller than 10 MB."
+msgstr "10 MB से छोटी PDF चुनें।"
+
+msgid "Product name"
+msgstr "उत्पाद का नाम"
+
+msgid "Category"
+msgstr "श्रेणी"
+
+msgid "Price"
+msgstr "कीमत"
+
+msgid "Available quantity"
+msgstr "उपलब्ध मात्रा"
+
+msgid "Location"
+msgstr "स्थान"
+
+msgid "Pickup landmark"
+msgstr "पिकअप स्थल का संकेत"
+
+msgid "Description"
+msgstr "विवरण"
+
+msgid "Choose a photo smaller than 5 MB."
+msgstr "5 MB से छोटी फ़ोटो चुनें।"
+
+msgid "Choose a PDF smaller than 10 MB."
+msgstr "10 MB से छोटी PDF चुनें।"
+
+msgid "That file could not be opened as a PDF. Choose a valid PDF document."
+msgstr "यह फ़ाइल PDF के रूप में नहीं खुली। मान्य PDF चुनें।"
+
+msgid "Remove saved photo"
+msgstr "सहेजी गई फ़ोटो हटाएँ"
+
+msgid "Remove uploaded document"
+msgstr "अपलोड किया दस्तावेज़ हटाएँ"
+
+msgid "Topic"
+msgstr "विषय"
+
+msgid "Discussion title"
+msgstr "चर्चा का शीर्षक"
+
+msgid "Your question or tip"
+msgstr "आपका सवाल या सुझाव"
+
+msgid "Soil health"
+msgstr "मिट्टी का स्वास्थ्य"
+
+msgid "Pest management"
+msgstr "कीट प्रबंधन"
+
+msgid "Market access"
+msgstr "बाज़ार तक पहुँच"
+
+msgid "Water saving"
+msgstr "पानी की बचत"
+
+msgid "Other farming topic"
+msgstr "खेती का अन्य विषय"
+
+msgid "Choose a topic"
+msgstr "एक विषय चुनें"
+
+msgid "Please enter a discussion title."
+msgstr "कृपया चर्चा का शीर्षक दर्ज करें।"
+
+msgid "Please enter your question or tip."
+msgstr "कृपया अपना सवाल या सुझाव लिखें।"
+
+msgid "Email address"
+msgstr "ईमेल पता"
+
+msgid "Farmer"
+msgstr "किसान"
+
+msgid "Buyer"
+msgstr "खरीदार"
+
+msgid "Account type"
+msgstr "खाते का प्रकार"
+
+msgid "Username"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Phone number"
+msgstr "फ़ोन नंबर"
+
+msgid "Allow buyers to see my phone number"
+msgstr "खरीदारों को मेरा फ़ोन नंबर देखने दें"
+
+msgid "Preferred communication language"
+msgstr "पसंदीदा संपर्क भाषा"
+
+msgid "Enter a valid phone number."
+msgstr "मान्य फ़ोन नंबर दर्ज करें।"
+
+msgid "Product created successfully."
+msgstr "उत्पाद सफलतापूर्वक बनाया गया।"
+
+msgid "Product updated successfully."
+msgstr "उत्पाद सफलतापूर्वक अपडेट हुआ।"
+
+msgid "Product deleted successfully."
+msgstr "उत्पाद सफलतापूर्वक हटाया गया।"
+
+msgid "Your profile was updated."
+msgstr "आपकी प्रोफ़ाइल अपडेट हो गई।"
+
+msgid "Your account was created. Please log in."
+msgstr "आपका खाता बन गया है। कृपया लॉग इन करें।"
+
+msgid "You are now logged in."
+msgstr "आप लॉग इन हो गए हैं।"
+
+msgid "The username or password was not accepted."
+msgstr "उपयोगकर्ता नाम या पासवर्ड स्वीकार नहीं हुआ।"
+
+msgid "You have been logged out."
+msgstr "आप लॉग आउट हो गए हैं।"
+
+msgid "Add a product"
+msgstr "उत्पाद जोड़ें"
+
+msgid "Edit product"
+msgstr "उत्पाद संपादित करें"
+
+msgid "Your discussion was posted."
+msgstr "आपकी चर्चा पोस्ट हो गई।"
+
+msgid "Your discussion was updated."
+msgstr "आपकी चर्चा अपडेट हुई।"
+
+msgid "Your discussion was deleted."
+msgstr "आपकी चर्चा हटा दी गई।"
+
+msgid ""
+"Connect with local farmers, share practical advice, and learn with the "
+"AgriConnect community."
+msgstr "स्थानीय किसानों से जुड़ें, काम की सलाह साझा करें और एग्रीकनेक्ट समुदाय के साथ सीखें।"
+
+msgid "Farmer Community | AgriConnect"
+msgstr "किसान समुदाय | एग्रीकनेक्ट"
+
+msgid "The AgriConnect community"
+msgstr "एग्रीकनेक्ट समुदाय"
+
+msgid "Farm knowledge grows when it is shared."
+msgstr "खेती का ज्ञान साझा करने से बढ़ता है।"
+
+msgid ""
+"Ask a question, share what works on your farm, and learn from growers who "
+"understand your season."
+msgstr "सवाल पूछें, अपने खेत में कारगर तरीके साझा करें और अपने मौसम को समझने वाले किसानों से सीखें।"
+"सवाल पूछें, अपने खेत में कारगर तरीके साझा करें और अपने मौसम को समझने वाले किसानों से सीखें।"
+
+msgid "Start a discussion"
+msgstr "चर्चा शुरू करें"
+
+msgid "From the field"
+msgstr "खेत से"
+
+msgid "Farmer discussions"
+msgstr "किसानों की चर्चाएँ"
+
+msgid "Share your experience"
+msgstr "अपना अनुभव साझा करें"
+
+msgid "Posted"
+msgstr "पोस्ट किया"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgid ""
+"There are no discussions yet. Start the first conversation with your farming "
+"community."
+msgstr "अभी कोई चर्चा नहीं है। अपने किसान समुदाय के साथ पहली बातचीत शुरू करें।"
+
+msgid "Explore the community"
+msgstr "समुदाय देखें"
+
+msgid "Popular topics"
+msgstr "लोकप्रिय विषय"
+
+msgid "Good conversations start with a question."
+msgstr "अच्छी बातचीत सवाल से शुरू होती है।"
+
+msgid ""
+"Share details about your crop and growing conditions so other farmers can "
+"offer useful advice."
+msgstr "अपनी फसल और उगाने की परिस्थितियाँ बताएँ, ताकि दूसरे किसान उपयोगी सलाह दे सकें।"
+
+msgid "Your experience matters"
+msgstr "आपका अनुभव मायने रखता है"
+
+msgid "Share a question or a practical tip with farmers in the community."
+msgstr "समुदाय के किसानों के साथ सवाल या काम की सलाह साझा करें।"
+
+msgid "Please check your discussion details:"
+msgstr "कृपया चर्चा का विवरण जाँचें:"
+
+msgid "Posting as"
+msgstr "इस नाम से पोस्ट"
+
+msgid "Cancel editing"
+msgstr "संपादन रद्द करें"
+
+msgid "Your discussion will be saved and shared with the community."
+msgstr "आपकी चर्चा सहेजकर समुदाय के साथ साझा की जाएगी।"
+
+msgid ""
+"Posting is available to Farmer and Buyer accounts, and authorized community "
+"moderators."
+msgstr "किसान और खरीदार खाते तथा अधिकृत समुदाय मॉडरेटर पोस्ट कर सकते हैं।"
+
+msgid "Log in"
+msgstr "लॉग इन"
+
+msgid "as a Farmer or Buyer to share a discussion."
+msgstr "चर्चा साझा करने के लिए किसान या खरीदार के रूप में"
+
+msgid "Small steps, healthy farms"
+msgstr "छोटे कदम, स्वस्थ खेत"
+
+msgid "Field notes for this week"
+msgstr "इस सप्ताह के खेत नोट्स"
+
+msgid ""
+"A few simple reminders to help prepare for changing weather and the next "
+"planting cycle."
+msgstr "बदलते मौसम और अगली बुवाई की तैयारी के लिए कुछ सरल याद दिलाने वाली बातें।"
+
+msgid "Hide farming tips"
+msgstr "खेती के सुझाव छिपाएँ"
+
+msgid "Check soil moisture before watering."
+msgstr "पानी देने से पहले मिट्टी की नमी जाँचें।"
+
+msgid "A quick check below the surface can help prevent overwatering."
+msgstr "ऊपरी सतह के नीचे जाँच करने से ज़्यादा पानी देने से बच सकते हैं।"
+
+msgid "Keep a simple field record."
+msgstr "खेत का सरल रिकॉर्ड रखें।"
+
+msgid ""
+"Note planting dates, rainfall, and crop observations for future planning."
+msgstr "आगे की योजना के लिए बुवाई की तारीख, बारिश और फसल के अवलोकन लिखें।"
+
+msgid "Inspect plants regularly."
+msgstr "पौधों की नियमित जाँच करें।"
+
+msgid "Early checks can help you notice changes and seek advice sooner."
+msgstr "जल्दी जाँच से बदलाव पहचानकर समय पर सलाह मिल सकती है।"
+
+msgid "AgriConnect"
+msgstr "AgriConnect"
+
+msgid ""
+"Connecting farms, buyers, and communities for a more sustainable future."
+msgstr "टिकाऊ भविष्य के लिए खेतों, खरीदारों और समुदायों को जोड़ना।"
+
+msgid "Home"
+msgstr "होम"
+
+msgid "Marketplace"
+msgstr "बाज़ार"
+
+#| msgid "AgriConnect | Growing Together"
+msgid "© 2026 AgriConnect. Growing together."
+msgstr "© 2026 AgriConnect. साथ मिलकर बढ़ें।"
+
+msgid "Made for a better harvest."
+msgstr "बेहतर फसल के लिए।"
+
+msgid "Delete discussion | AgriConnect"
+msgstr "चर्चा हटाएँ | एग्रीकनेक्ट"
+
+msgid "Community moderation"
+msgstr "समुदाय मॉडरेशन"
+
+msgid "Delete this discussion?"
+msgstr "क्या यह चर्चा हटाएँ?"
+
+msgid ""
+"This discussion will be removed from the community feed. This action cannot "
+"be undone."
+msgstr "यह चर्चा समुदाय फ़ीड से हट जाएगी। इसे वापस नहीं किया जा सकता।"
+
+msgid "Yes, delete discussion"
+msgstr "हाँ, चर्चा हटाएँ"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Back to Community"
+msgstr "समुदाय पर वापस जाएँ"
+
+msgid "Local farmer"
+msgstr "स्थानीय किसान"
+
+msgid ""
+"AgriConnect helps farmers find buyers, share knowledge, and grow their "
+"businesses."
+msgstr "एग्रीकनेक्ट किसानों को खरीदार खोजने, ज्ञान साझा करने और कारोबार बढ़ाने में मदद करता है।"
+"एग्रीकनेक्ट किसानों को खरीदार खोजने, ज्ञान साझा करने और कारोबार बढ़ाने में मदद करता है।"
+
+msgid "AgriConnect | Growing Together"
+msgstr "एग्रीकनेक्ट | साथ मिलकर बढ़ें"
+
+msgid "Green farmland stretching across the countryside"
+msgstr "ग्रामीण इलाके में फैला हरा-भरा खेत"
+
+msgid "Better connections. Stronger harvests."
+msgstr "बेहतर जुड़ाव। भरपूर फसल।"
+
+msgid "A brighter future"
+msgstr "उज्ज्वल भविष्य"
+
+msgid "for every farmer"
+msgstr "हर किसान के लिए"
+
+msgid ""
+"AgriConnect brings farmers and buyers together to share knowledge, reach new "
+"markets, and grow their businesses."
+msgstr "ज्ञान साझा करने, नए बाज़ारों तक पहुँचने और कारोबार बढ़ाने के लिए एग्रीकनेक्ट किसानों और खरीदारों को जोड़ता है।"
+"ज्ञान साझा करने, नए बाज़ारों तक पहुँचने और कारोबार बढ़ाने के लिए एग्रीकनेक्ट किसानों और "
+"खरीदारों को जोड़ता है।"
+
+msgid "Get Started"
+msgstr "शुरू करें"
+
+msgid "Rooted in community. Growing with purpose."
+msgstr "समुदाय से जुड़े। उद्देश्य के साथ आगे बढ़ें।"
+
+msgid "Fresh from the farm"
+msgstr "खेत से ताज़ा"
+
+msgid "Featured products"
+msgstr "विशेष उत्पाद"
+
+msgid "Explore marketplace"
+msgstr "बाज़ार देखें"
+
+#, python-format
+msgid "Rs. %(price)s · %(quantity)s available"
+msgstr "₹%(price)s · %(quantity)s उपलब्ध"
+
+msgid "Pickup:"
+msgstr "पिकअप:"
+
+msgid "View Details / Contact Farmer"
+msgstr "विवरण देखें / किसान से संपर्क करें"
+
+msgid ""
+"There are no products available yet. Visit the marketplace again when "
+"farmers add listings."
+msgstr "अभी कोई उत्पाद उपलब्ध नहीं है। किसान सूची जोड़ें तो बाज़ार फिर देखें।"
+
+msgid "Simple by nature"
+msgstr "स्वभाव से सरल"
+
+msgid "Good things grow when we work together."
+msgstr "मिलकर काम करने से अच्छी चीज़ें बढ़ती हैं।"
+
+msgid ""
+"AgriConnect makes it easier for local farms and the people who value fresh, "
+"responsible food to find each other."
+msgstr "एग्रीकनेक्ट स्थानीय खेतों और ताज़ा, ज़िम्मेदारी से उगाए भोजन को महत्व देने वालों को आसानी से जोड़ता है।"
+"एग्रीकनेक्ट स्थानीय खेतों और ताज़ा, ज़िम्मेदारी से उगाए भोजन को महत्व देने वालों को आसानी से "
+"जोड़ता है।"
+
+msgid "01"
+msgstr "01"
+
+msgid "Farmers share their harvest"
+msgstr "किसान अपनी फसल साझा करते हैं"
+
+msgid ""
+"Showcase your products, tell your story, and connect directly with "
+"interested buyers."
+msgstr "अपने उत्पाद दिखाएँ, अपनी कहानी बताएँ और इच्छुक खरीदारों से सीधे जुड़ें।"
+
+msgid "02"
+msgstr "02"
+
+msgid "Buyers discover local farms"
+msgstr "खरीदार स्थानीय खेत खोजते हैं"
+
+msgid "Explore seasonal produce and find trusted growers in your community."
+msgstr "मौसमी उपज देखें और अपने समुदाय के भरोसेमंद किसानों को खोजें।"
+
+msgid "03"
+msgstr "03"
+
+msgid "Everyone grows together"
+msgstr "सब साथ मिलकर आगे बढ़ते हैं"
+
+msgid ""
+"Build lasting relationships that support farmers and strengthen local food "
+"networks."
+msgstr "किसानों का समर्थन करने और स्थानीय खाद्य नेटवर्क मज़बूत करने वाले स्थायी रिश्ते बनाएँ।"
+
+msgid "Growing better, together"
+msgstr "साथ मिलकर बेहतर बढ़ें"
+
+msgid "Your community is ready to grow with you."
+msgstr "आपके साथ आगे बढ़ने के लिए आपका समुदाय तैयार है।"
+
+msgid ""
+"Meet fellow farmers, exchange practical ideas, and find new opportunities "
+"close to home."
+msgstr "साथी किसानों से मिलें, काम की बातें साझा करें और आसपास नए अवसर खोजें।"
+
+msgid "Join the community"
+msgstr "समुदाय से जुड़ें"
+
+msgid "Community"
+msgstr "समुदाय"
+
+msgid "Log in to your AgriConnect account."
+msgstr "अपने एग्रीकनेक्ट खाते में लॉग इन करें।"
+
+msgid "Log in | AgriConnect"
+msgstr "लॉग इन | एग्रीकनेक्ट"
+
+msgid "Welcome back"
+msgstr "वापसी पर स्वागत है"
+
+msgid "Log in to AgriConnect"
+msgstr "एग्रीकनेक्ट में लॉग इन करें"
+
+msgid "Use your username and password to continue."
+msgstr "जारी रखने के लिए उपयोगकर्ता नाम और पासवर्ड दर्ज करें।"
+
+msgid "Create an account"
+msgstr "खाता बनाएँ"
+
+msgid "Forgot your password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Browse products"
+msgstr "उत्पाद देखें"
+
+msgid "Legacy listing"
+msgstr "पुरानी सूची"
+
+msgid ""
+"Browse fresh local produce and farm goods on the AgriConnect marketplace."
+msgstr "एग्रीकनेक्ट बाज़ार में ताज़ी स्थानीय उपज और खेत के सामान देखें।"
+
+msgid "Marketplace | AgriConnect"
+msgstr "बाज़ार | एग्रीकनेक्ट"
+
+msgid "Marketplace messages"
+msgstr "बाज़ार संदेश"
+
+msgid "The AgriConnect marketplace"
+msgstr "एग्रीकनेक्ट बाज़ार"
+
+msgid "Good food, grown close to home."
+msgstr "घर के पास उगाया गया अच्छा भोजन।"
+
+msgid ""
+"Discover fresh harvests and farm-made goods from growers in your community."
+msgstr "अपने समुदाय के किसानों से ताज़ी फसल और खेत में बने सामान खोजें।"
+
+msgid "Rows of green crops growing on a farm"
+msgstr "खेत में उगती हरी फसलों की कतारें"
+
+msgid "Every purchase helps local farms thrive."
+msgstr "हर खरीद स्थानीय खेतों को आगे बढ़ाती है।"
+
+msgid "Search farm products"
+msgstr "खेत के उत्पाद खोजें"
+
+msgid "What are you looking for?"
+msgstr "आप क्या ढूँढ़ रहे हैं?"
+
+msgid "Try tomatoes or honey"
+msgstr "टमाटर या शहद खोजें"
+
+msgid "Product type"
+msgstr "उत्पाद का प्रकार"
+
+msgid "All products"
+msgstr "सभी उत्पाद"
+
+msgid "Farm location"
+msgstr "खेत का स्थान"
+
+msgid "Town or region"
+msgstr "शहर या क्षेत्र"
+
+msgid "Search products"
+msgstr "उत्पाद खोजें"
+
+#, python-format
+msgid "Showing %(count)s products."
+msgstr "%(count)s उत्पाद दिखाए जा रहे हैं।"
+
+msgid "Last used search"
+msgstr "पिछली खोज"
+
+msgid "Clear remembered search"
+msgstr "सहेजी गई खोज साफ़ करें"
+
+msgid "Marketplace display preference"
+msgstr "बाज़ार दृश्य विकल्प"
+
+msgid "Display:"
+msgstr "दृश्य:"
+
+msgid "Normal View"
+msgstr "सामान्य दृश्य"
+
+msgid "Compact View"
+msgstr "संक्षिप्त दृश्य"
+
+msgid "Picked with care"
+msgstr "ध्यान से चुने गए"
+
+msgid "My product listings"
+msgstr "मेरी उत्पाद सूचियाँ"
+
+msgid "Marketplace listings"
+msgstr "बाज़ार की सूचियाँ"
+
+#, python-format
+msgid "Available: %(quantity)s"
+msgstr "उपलब्ध: %(quantity)s"
+
+#, python-format
+msgid "Quantity (up to %(quantity)s)"
+msgstr "मात्रा (%(quantity)s तक)"
+
+#, python-format
+msgid "Estimated total: Rs. %(price)s"
+msgstr "अनुमानित कुल: ₹%(price)s"
+
+msgid "Currently out of stock"
+msgstr "अभी उपलब्ध नहीं है"
+
+msgid "View product document (PDF)"
+msgstr "उत्पाद दस्तावेज़ देखें (PDF)"
+
+msgid ""
+"No products are currently available to browse. In-stock farm listings will "
+"appear here."
+msgstr "अभी देखने के लिए उत्पाद उपलब्ध नहीं हैं। स्टॉक वाले उत्पाद यहाँ दिखेंगे।"
+
+msgid "Current marketplace stock"
+msgstr "बाज़ार में मौजूदा स्टॉक"
+
+msgid "Product availability"
+msgstr "उत्पाद उपलब्धता"
+
+msgid "In-stock product listings from AgriConnect farmers"
+msgstr "एग्रीकनेक्ट किसानों के उपलब्ध उत्पादों की सूची"
+
+msgid "Product"
+msgstr "उत्पाद"
+
+msgid "Pickup landmark:"
+msgstr "पिकअप स्थल का संकेत:"
+
+msgid ""
+"No products are currently available. In-stock listings will appear here when "
+"farmers add them."
+msgstr "अभी उत्पाद उपलब्ध नहीं हैं। किसान स्टॉक वाली सूची जोड़ेंगे तो यहाँ दिखेगी।"
+
+msgid "A note on seasonal buying"
+msgstr "मौसमी खरीद पर एक बात"
+
+msgid "Harvests change throughout the year"
+msgstr "साल भर फसल बदलती रहती है"
+
+msgid ""
+"Use the product listings above for current descriptions and stock. For "
+"growing advice or questions for local farmers, visit the AgriConnect "
+"community."
+msgstr "मौजूदा विवरण और स्टॉक के लिए ऊपर की सूची देखें। खेती की सलाह या स्थानीय किसानों से सवाल के लिए एग्रीकनेक्ट समुदाय जाएँ।"
+"मौजूदा विवरण और स्टॉक के लिए ऊपर की सूची देखें। खेती की सलाह या स्थानीय किसानों से सवाल "
+"के लिए एग्रीकनेक्ट समुदाय जाएँ।"
+
+msgid "Meet the farmers"
+msgstr "किसानों से मिलें"
+
+msgid "Main navigation"
+msgstr "मुख्य नेविगेशन"
+
+msgid "AgriConnect home"
+msgstr "एग्रीकनेक्ट होम"
+
+msgid "Browse Products"
+msgstr "उत्पाद देखें"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+msgid "My Products"
+msgstr "मेरे उत्पाद"
+
+msgid "Admin Dashboard"
+msgstr "प्रशासन डैशबोर्ड"
+
+msgid "Add Product"
+msgstr "उत्पाद जोड़ें"
+
+msgid "Log out"
+msgstr "लॉग आउट"
+
+msgid "Sign up"
+msgstr "साइन अप"
+
+msgid "Site messages"
+msgstr "साइट संदेश"
+
+msgid "Password updated | AgriConnect"
+msgstr "पासवर्ड अपडेट हुआ | एग्रीकनेक्ट"
+
+msgid "All set"
+msgstr "सब तैयार है"
+
+msgid "Your password has been updated"
+msgstr "आपका पासवर्ड अपडेट हो गया है"
+
+msgid "You can now log in with your new password."
+msgstr "अब आप नए पासवर्ड से लॉग इन कर सकते हैं।"
+
+msgid "Choose a new password | AgriConnect"
+msgstr "नया पासवर्ड चुनें | एग्रीकनेक्ट"
+
+msgid "Account security"
+msgstr "खाता सुरक्षा"
+
+msgid "Choose a new password"
+msgstr "नया पासवर्ड चुनें"
+
+msgid "Enter your new password twice so we can confirm it."
+msgstr "पुष्टि के लिए नया पासवर्ड दो बार दर्ज करें।"
+
+msgid "Save new password"
+msgstr "नया पासवर्ड सहेजें"
+
+msgid ""
+"This password reset link is invalid or has expired. Request a new link to "
+"continue."
+msgstr "यह पासवर्ड रीसेट लिंक अमान्य है या समाप्त हो गया है। आगे बढ़ने के लिए नया लिंक माँगें।"
+"यह पासवर्ड रीसेट लिंक अमान्य है या समाप्त हो गया है। आगे बढ़ने के लिए नया लिंक माँगें।"
+
+msgid "Request a new reset link"
+msgstr "नया रीसेट लिंक माँगें"
+
+msgid "Check your email | AgriConnect"
+msgstr "ईमेल देखें | एग्रीकनेक्ट"
+
+msgid "Next step"
+msgstr "अगला कदम"
+
+msgid "Check your email"
+msgstr "ईमेल देखें"
+
+msgid ""
+"If an account matches that email address, password reset instructions have "
+"been sent. Check your inbox and spam folder."
+msgstr "यदि इस ईमेल से खाता मिलता है, तो पासवर्ड रीसेट निर्देश भेजे गए हैं। इनबॉक्स और स्पैम फ़ोल्डर देखें।"
+"यदि इस ईमेल से खाता मिलता है, तो पासवर्ड रीसेट निर्देश भेजे गए हैं। इनबॉक्स और स्पैम फ़ोल्डर "
+"देखें।"
+
+msgid "Return to log in"
+msgstr "लॉग इन पर वापस जाएँ"
+
+#, python-format
+msgid "Hello %(username)s,"
+msgstr "नमस्ते %(username)s,"
+
+msgid ""
+"We received a request to reset the password for your AgriConnect account."
+msgstr "आपके एग्रीकनेक्ट खाते का पासवर्ड रीसेट करने का अनुरोध मिला है।"
+
+msgid "Use this secure link to choose a new password:"
+msgstr "नया पासवर्ड चुनने के लिए इस सुरक्षित लिंक का उपयोग करें:"
+
+msgid ""
+"If you did not request a password reset, you can ignore this email. Your "
+"password will not change."
+msgstr "यदि आपने पासवर्ड रीसेट नहीं माँगा, तो इस ईमेल को अनदेखा करें। पासवर्ड नहीं बदलेगा।"
+
+msgid "Reset password | AgriConnect"
+msgstr "पासवर्ड रीसेट करें | एग्रीकनेक्ट"
+
+msgid "Account help"
+msgstr "खाता सहायता"
+
+msgid ""
+"Enter the email address for your AgriConnect account. If it matches an "
+"account, we will send a secure reset link."
+msgstr "अपने एग्रीकनेक्ट खाते का ईमेल पता दर्ज करें। खाता मिलने पर सुरक्षित रीसेट लिंक भेजेंगे।"
+
+msgid "Registered email address"
+msgstr "पंजीकृत ईमेल पता"
+
+msgid "Send reset link"
+msgstr "रीसेट लिंक भेजें"
+
+msgid "Back to log in"
+msgstr "लॉग इन पर वापस जाएँ"
+
+msgid "Reset your AgriConnect password"
+msgstr "एग्रीकनेक्ट पासवर्ड रीसेट करें"
+
+msgid "Delete product | AgriConnect"
+msgstr "उत्पाद हटाएँ | एग्रीकनेक्ट"
+
+msgid "Confirm your choice"
+msgstr "अपनी पसंद की पुष्टि करें"
+
+#, python-format
+msgid "Delete %(name)s?"
+msgstr "%(name)s हटाएँ?"
+
+msgid ""
+"This will remove the product listing from the marketplace. This action "
+"cannot be undone."
+msgstr "इससे उत्पाद बाज़ार सूची से हट जाएगा। इसे वापस नहीं किया जा सकता।"
+
+msgid "Yes, delete product"
+msgstr "हाँ, उत्पाद हटाएँ"
+
+msgid "Back to marketplace"
+msgstr "बाज़ार पर वापस जाएँ"
+
+msgid "Not provided"
+msgstr "नहीं दिया गया"
+
+#, python-format
+msgid "%(name)s | AgriConnect"
+msgstr "%(name)s | एग्रीकनेक्ट"
+
+msgid "Product details"
+msgstr "उत्पाद विवरण"
+
+#, python-format
+msgid "Photo of %(name)s"
+msgstr "%(name)s की फ़ोटो"
+
+msgid "No product photo"
+msgstr "उत्पाद की फ़ोटो नहीं है"
+
+#, python-format
+msgid "Rs. %(price)s"
+msgstr "₹%(price)s"
+
+msgid "Contact Farmer"
+msgstr "किसान से संपर्क करें"
+
+msgid "Contact details are unavailable for this listing."
+msgstr "इस सूची के लिए संपर्क विवरण उपलब्ध नहीं हैं।"
+
+msgid "Log in to contact the farmer"
+msgstr "किसान से संपर्क करने के लिए लॉग इन करें"
+
+msgid "Farmer phone numbers are available to authenticated buyers only."
+msgstr "किसानों के फ़ोन नंबर केवल प्रमाणित खरीदारों को दिखते हैं।"
+
+msgid "The farmer has not provided a phone number."
+msgstr "किसान ने फ़ोन नंबर नहीं दिया है।"
+
+msgid "The farmer has not enabled phone sharing."
+msgstr "किसान ने फ़ोन साझा करने की अनुमति नहीं दी है।"
+
+msgid "Call farmer"
+msgstr "किसान को कॉल करें"
+
+msgid "Marketplace listing"
+msgstr "बाज़ार सूची"
+
+msgid ""
+"Enter the product details below. Fields marked as required must be completed."
+msgstr "नीचे उत्पाद का विवरण भरें। आवश्यक चिह्नित फ़ील्ड भरना ज़रूरी है।"
+
+msgid "We could not save this product yet. Please check these details:"
+msgstr "उत्पाद सहेजा नहीं जा सका। कृपया विवरण जाँचें:"
+
+msgid "Product photo"
+msgstr "उत्पाद की फ़ोटो"
+
+msgid "(optional)"
+msgstr "(वैकल्पिक)"
+
+msgid ""
+"A photo helps buyers recognize your product. JPG, PNG or WebP photos under 5 "
+"MB work best. This is optional, so you can save without a photo."
+msgstr "फ़ोटो से खरीदार उत्पाद पहचान सकते हैं। 5 MB से छोटी JPG, PNG या WebP फ़ोटो बेहतर है। फ़ोटो वैकल्पिक है।"
+"फ़ोटो से खरीदार उत्पाद पहचान सकते हैं। 5 MB से छोटी JPG, PNG या WebP फ़ोटो बेहतर है। "
+"फ़ोटो वैकल्पिक है।"
+
+msgid "Product photo preview"
+msgstr "उत्पाद फ़ोटो पूर्वावलोकन"
+
+#, python-format
+msgid "Current photo of %(name)s"
+msgstr "%(name)s की मौजूदा फ़ोटो"
+
+msgid "No photo added yet"
+msgstr "अभी कोई फ़ोटो नहीं जोड़ी गई"
+
+msgid "Preview of the selected product photo"
+msgstr "चुनी गई उत्पाद फ़ोटो का पूर्वावलोकन"
+
+msgid ""
+"Your current photo is shown. Choose a new photo to replace it, or mark "
+"Remove the current saved photo below."
+msgstr "मौजूदा फ़ोटो दिखाई गई है। बदलने के लिए नई चुनें या नीचे मौजूदा फ़ोटो हटाने का विकल्प चुनें।"
+"मौजूदा फ़ोटो दिखाई गई है। बदलने के लिए नई चुनें या नीचे मौजूदा फ़ोटो हटाने का विकल्प चुनें।"
+
+msgid "You can add a photo now or continue without one."
+msgstr "अभी फ़ोटो जोड़ें या बिना फ़ोटो जारी रखें।"
+
+msgid "Take a New Photo"
+msgstr "नई फ़ोटो लें"
+
+msgid "Take a Photo"
+msgstr "फ़ोटो लें"
+
+msgid "Choose a Replacement Photo"
+msgstr "बदलने के लिए फ़ोटो चुनें"
+
+msgid "Choose from Gallery"
+msgstr "गैलरी से चुनें"
+
+msgid "Remove selected photo"
+msgstr "चुनी हुई फ़ोटो हटाएँ"
+
+msgid "Remove the current saved photo"
+msgstr "मौजूदा सहेजी फ़ोटो हटाएँ"
+
+msgid "Three steps for adding a product photo"
+msgstr "उत्पाद फ़ोटो जोड़ने के तीन चरण"
+
+msgid "Adding a photo is easy"
+msgstr "फ़ोटो जोड़ना आसान है"
+
+msgid "Tap the upload button."
+msgstr "अपलोड बटन दबाएँ।"
+
+msgid "Select a photo or take a new one."
+msgstr "फ़ोटो चुनें या नई लें।"
+
+msgid "Save your product."
+msgstr "अपना उत्पाद सहेजें।"
+
+msgid "PDF document"
+msgstr "PDF दस्तावेज़"
+
+msgid ""
+"Choose a PDF under 10 MB, such as a quality certificate or product details. "
+"It is optional; you can save without a document."
+msgstr "गुणवत्ता प्रमाणपत्र या उत्पाद विवरण जैसी 10 MB से छोटी PDF चुनें। यह वैकल्पिक है।"
+
+msgid "Currently uploaded document"
+msgstr "मौजूदा अपलोड किया दस्तावेज़"
+
+msgid "Open or download this PDF"
+msgstr "यह PDF खोलें या डाउनलोड करें"
+
+msgid "No document uploaded yet."
+msgstr "अभी कोई दस्तावेज़ अपलोड नहीं है।"
+
+msgid ""
+"Your current PDF will stay unless you choose a replacement or mark it for "
+"removal below."
+msgstr "बदलने या नीचे हटाने का विकल्प चुनने तक मौजूदा PDF बनी रहेगी।"
+
+msgid "No PDF is needed to save this product."
+msgstr "उत्पाद सहेजने के लिए PDF ज़रूरी नहीं है।"
+
+msgid "Remove the currently uploaded document"
+msgstr "मौजूदा अपलोड किया दस्तावेज़ हटाएँ"
+
+msgid "Save product"
+msgstr "उत्पाद सहेजें"
+
+msgid "Account settings"
+msgstr "खाता सेटिंग"
+
+msgid "Role"
+msgstr "भूमिका"
+
+msgid "Save profile"
+msgstr "प्रोफ़ाइल सहेजें"
+
+msgid "Create an AgriConnect Farmer or Buyer account."
+msgstr "एग्रीकनेक्ट किसान या खरीदार खाता बनाएँ।"
+
+msgid "Sign up | AgriConnect"
+msgstr "साइन अप | एग्रीकनेक्ट"
+
+msgid "Join the growing community"
+msgstr "बढ़ते समुदाय से जुड़ें"
+
+msgid "Create your account"
+msgstr "अपना खाता बनाएँ"
+
+msgid ""
+"Choose Farmer to list and manage your own products, or Buyer to browse the "
+"marketplace."
+msgstr "अपने उत्पाद सूचीबद्ध करने और सँभालने के लिए किसान चुनें, बाज़ार देखने के लिए खरीदार चुनें।"
+"अपने उत्पाद सूचीबद्ध करने और सँभालने के लिए किसान चुनें, बाज़ार देखने के लिए खरीदार चुनें।"
+
+msgid "Create account"
+msgstr "खाता बनाएँ"
+
+msgid "I already have an account"
+msgstr "मेरा खाता पहले से है"
+
+
