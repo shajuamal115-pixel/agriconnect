@@ -17,10 +17,20 @@ function initializeMarketplaceSearch() {
     const categorySelect = form.querySelector('#category');
     const locationInput = form.querySelector('#location');
     const feedback = document.querySelector('#search-feedback');
+    const memoryFeedback = document.querySelector('#search-memory-feedback');
     const cards = Array.from(document.querySelectorAll('.market-product-card'));
     const availabilityRows = Array.from(document.querySelectorAll('.availability-product-row'));
     const sessionTokenForm = document.querySelector('#marketplace-session-token');
     const csrfToken = sessionTokenForm && sessionTokenForm.querySelector('[name="csrfmiddlewaretoken"]');
+    let latestMemoryRequest = 0;
+
+    function showMemoryFeedback(message, state) {
+        if (!memoryFeedback) return;
+        memoryFeedback.textContent = message;
+        memoryFeedback.classList.toggle('is-error', state === 'error');
+        memoryFeedback.classList.toggle('is-success', state === 'success');
+        memoryFeedback.classList.toggle('is-pending', state === 'pending');
+    }
 
     function filterProducts() {
         const query = searchInput.value.trim().toLowerCase();
@@ -53,13 +63,18 @@ function initializeMarketplaceSearch() {
     }
 
     async function rememberSearch() {
-        if (!csrfToken || !form.dataset.memoryUrl) return;
+        if (!csrfToken || !form.dataset.memoryUrl) {
+            showMemoryFeedback(gettext('Search preferences could not be saved.'), 'error');
+            return;
+        }
+        const requestNumber = ++latestMemoryRequest;
         const body = new URLSearchParams({
             q: searchInput.value.trim(),
             category: categorySelect.value,
         });
+        showMemoryFeedback(gettext('Saving search preference…'), 'pending');
         try {
-            await fetch(form.dataset.memoryUrl, {
+            const response = await fetch(form.dataset.memoryUrl, {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
@@ -68,8 +83,16 @@ function initializeMarketplaceSearch() {
                 },
                 body: body.toString(),
             });
+            if (!response.ok) throw new Error('Search preference request failed.');
+            const result = await response.json();
+            if (!result || result.saved !== true) throw new Error('Search preference was not saved.');
+            if (requestNumber === latestMemoryRequest) {
+                showMemoryFeedback(gettext('Search preference saved.'), 'success');
+            }
         } catch (error) {
-            // Search filtering still works if the optional preference request fails.
+            if (requestNumber === latestMemoryRequest) {
+                showMemoryFeedback(gettext('Search still works, but the preference could not be saved.'), 'error');
+            }
         }
     }
 

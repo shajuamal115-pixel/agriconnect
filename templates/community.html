@@ -38,14 +38,26 @@
                     </div>
                     <div class="discussion-list">
                         {% for post in posts %}
-                            <article class="discussion-card">
+                            <article class="discussion-card" id="post-{{ post.pk }}">
                                 <div class="discussion-meta">
                                     <span class="topic-label">{{ post.topic_label }}</span>
-                                    <span>{{ post.author_name }}</span>
+                                    <span class="community-author">{% if post.author_profile and post.author_profile.profile_image_url %}<img class="profile-avatar community-avatar" src="{{ post.author_profile.profile_image_url }}" alt="">{% else %}<img class="profile-avatar community-avatar" src="{% static 'images/avatar-placeholder.svg' %}" alt="">{% endif %}<span>{{ post.author_name }}</span></span>
                                 </div>
-                                <h3>{{ post.title }}</h3>
-                                <p>{{ post.message|linebreaksbr }}</p>
+                                <h3>{{ post.title_html }}</h3>
+                                <p>{{ post.message_html }}</p>
                                 <p class="discussion-byline">{% translate "Posted" %} <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"M j, Y, g:i a" }}</time></p>
+                                <div class="community-interactions">
+                                    {% if user.is_authenticated %}
+                                        <form method="post" action="{% url 'community_post_like' post.pk %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="{% if post.user_has_liked %}unlike{% else %}like{% endif %}">
+                                            <button class="button button-small button-outline" type="submit" aria-pressed="{{ post.user_has_liked|yesno:'true,false' }}">{% if post.user_has_liked %}{% translate "Unlike" %}{% else %}{% translate "Like" %}{% endif %}</button>
+                                        </form>
+                                    {% else %}
+                                        <a class="text-link" href="{% url 'login' %}">{% translate "Log in to like" %}</a>
+                                    {% endif %}
+                                    <span class="community-like-count">{{ post.like_count }} {% translate "likes" %}</span>
+                                </div>
                                 {% if post.can_edit or post.can_delete %}
                                     <div class="discussion-actions">
                                         {% if post.can_edit %}
@@ -56,6 +68,42 @@
                                         {% endif %}
                                     </div>
                                 {% endif %}
+                                <section class="community-replies" aria-label="{% translate 'Replies' %}">
+                                    <h4>{% translate "Replies" %} <span>({{ post.replies.all|length }})</span></h4>
+                                    {% for reply in post.replies.all %}
+                                        <article class="community-reply" id="reply-{{ reply.pk }}">
+                                            <div class="discussion-meta"><span class="community-author">{% if reply.author_profile and reply.author_profile.profile_image_url %}<img class="profile-avatar community-avatar" src="{{ reply.author_profile.profile_image_url }}" alt="">{% else %}<img class="profile-avatar community-avatar" src="{% static 'images/avatar-placeholder.svg' %}" alt="">{% endif %}<a href="{% url 'community_member_profile' reply.author.username %}">{{ reply.author.username }}</a></span><time datetime="{{ reply.created_at|date:'c' }}">{{ reply.created_at|date:"M j, Y, g:i a" }}</time></div>
+                                            <p>{{ reply.message_html }}</p>
+                                            {% if reply.can_edit %}
+                                                <details class="reply-edit-details">
+                                                    <summary>{% translate "Edit reply" %}</summary>
+                                                    <form method="post" action="{% url 'community_reply_edit' reply.pk %}" class="reply-form">
+                                                        {% csrf_token %}
+                                                        <label for="reply-edit-{{ reply.pk }}">{% translate "Your reply" %}</label>
+                                                        <textarea id="reply-edit-{{ reply.pk }}" name="message" maxlength="2000" required>{{ reply.message }}</textarea>
+                                                        <button class="button button-small" type="submit">{% translate "Save reply" %}</button>
+                                                    </form>
+                                                </details>
+                                                <form method="post" action="{% url 'community_reply_delete' reply.pk %}" class="reply-delete-form">
+                                                    {% csrf_token %}
+                                                    <button class="text-link" type="submit">{% translate "Delete reply" %}</button>
+                                                </form>
+                                            {% endif %}
+                                        </article>
+                                    {% empty %}
+                                        <p class="reply-empty">{% translate "No replies yet." %}</p>
+                                    {% endfor %}
+                                    {% if user.is_authenticated %}
+                                        <form method="post" action="{% url 'community_reply_create' post.pk %}" class="reply-form">
+                                            {% csrf_token %}
+                                            <label for="reply-message-{{ post.pk }}">{% translate "Add a reply" %}</label>
+                                            <textarea id="reply-message-{{ post.pk }}" name="message" maxlength="2000" required></textarea>
+                                            <button class="button button-small" type="submit">{% translate "Reply" %}</button>
+                                        </form>
+                                    {% else %}
+                                        <a class="text-link" href="{% url 'login' %}">{% translate "Log in to reply" %}</a>
+                                    {% endif %}
+                                </section>
                             </article>
                         {% empty %}
                             <p class="discussion-empty">{% translate "There are no discussions yet. Start the first conversation with your farming community." %}</p>

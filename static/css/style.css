@@ -329,6 +329,23 @@ button:focus-visible, a:focus-visible { outline: 3px solid #76a882; outline-offs
 .discussion-empty { margin: 0; padding: 24px; border: 1px dashed #cbd8cc; border-radius: 10px; background: var(--pale-green); color: var(--muted); }
 .discussion-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
 .discussion-delete-link { color: #8e332d; }
+.community-mention { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.community-interactions { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.community-interactions form, .reply-delete-form { margin: 0; }
+.community-like-count { color: var(--muted); font-size: 0.82rem; }
+.community-replies { display: grid; gap: 12px; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--border); }
+.community-replies h4 { margin: 0; color: var(--forest-dark); }
+.community-reply { display: grid; gap: 8px; padding: 13px 15px; border-left: 3px solid var(--light-green); border-radius: 0 7px 7px 0; background: var(--pale-green); }
+.community-reply > p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.community-reply .discussion-meta a { color: var(--forest); font-weight: 700; }
+.reply-form { display: grid; gap: 8px; }
+.reply-form label { color: var(--forest-dark); font-size: 0.85rem; font-weight: 700; }
+.reply-form textarea { width: 100%; min-height: 74px; padding: 10px 12px; border: 1px solid #d6dfd5; border-radius: 6px; color: var(--text); font: inherit; resize: vertical; }
+.reply-edit-details summary { width: fit-content; color: var(--forest); cursor: pointer; font-size: 0.84rem; font-weight: 700; }
+.reply-empty { margin: 0; color: var(--muted); font-size: 0.84rem; }
+.community-member-section { min-height: 60vh; background: var(--pale-green); }
+.community-member-card { max-width: 720px; padding: 28px; border: 1px solid var(--border); border-radius: 10px; background: var(--white); }
+.community-member-card h1 { color: var(--forest-dark); font-family: Georgia, "Times New Roman", serif; }
 .community-access-note { align-self: start; margin: 0; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--white); color: var(--muted); }
 .community-access-note a { color: var(--forest); font-weight: 700; }
 .posting-as { margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--pale-green); color: var(--muted); font-size: 0.86rem; }
@@ -389,6 +406,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #76a882; outline-offs
 
 /* Lab 2 search feedback and per-product quantity calculator */
 .search-feedback { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); font-size: 0.86rem; }
+.search-memory-feedback { min-height: 1.25em; margin: 0 0 10px; color: var(--muted); font-size: 0.82rem; }
+.search-memory-feedback.is-success { color: var(--green); }
+.search-memory-feedback.is-error { color: #a33d36; }
+.search-memory-feedback.is-pending { color: var(--muted); }
 .market-product-card[hidden] { display: none !important; }
 .price-calculator { display: grid; gap: 6px; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--border); }
 .price-calculator label { color: var(--forest); font-size: 0.77rem; font-weight: 700; }
@@ -438,5 +459,33 @@ button:focus-visible, a:focus-visible { outline: 3px solid #76a882; outline-offs
 .availability-product-row[hidden] { display: none !important; }
 .table-empty-state { padding: 20px; color: var(--muted); text-align: center; }
 .detail-product-image { display: block; width: min(100%, 42rem); max-height: 28rem; object-fit: cover; border-radius: 1rem; margin: 1.5rem 0; }
+.product-detail-container > section { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.product-detail-container > section h2 { color: var(--forest-dark); }
+.product-tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.product-tag-list li { padding: 5px 11px; border-radius: 20px; background: var(--light-green); color: var(--forest); font-size: 0.82rem; font-weight: 700; }
+.review-summary { color: var(--muted); }
+.product-review-list { display: grid; gap: 12px; margin: 1rem 0; }
+.product-review-card { display: grid; gap: 8px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 9px; background: var(--white); }
+.review-heading { display: flex; justify-content: space-between; gap: 12px; color: var(--forest-dark); }
+.product-review-card > p { margin: 0; color: var(--muted); white-space: pre-wrap; }
+.product-review-card time, .review-owner-label { color: var(--muted); font-size: 0.78rem; }
+.product-review-form { display: grid; gap: 12px; max-width: 620px; margin-top: 1rem; padding: 20px; border: 1px solid var(--border); border-radius: 9px; background: var(--white); }
+.product-review-form h3 { margin: 0; color: var(--forest-dark); }
+.product-review-form .form-field { display: grid; gap: 6px; }
+.product-review-form textarea { min-height: 88px; resize: vertical; }
+.review-delete-form { margin: 0; }
 .language-form { display: inline-flex; align-items: center; gap: .35rem; }
 .language-form select { max-width: 9rem; }
+
+.profile-image-manager { display: grid; justify-items: start; gap: 14px; margin: 24px 0; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--pale-green); }
+.profile-image-manager h2 { margin: 0; color: var(--forest-dark); font-size: 1.15rem; }
+.profile-avatar { display: block; flex: 0 0 auto; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 50%; background: var(--white); object-fit: cover; }
+.profile-avatar-large { width: 112px; height: 112px; }
+.profile-image-form { display: grid; gap: 12px; width: min(100%, 440px); }
+.profile-image-form .form-field { display: grid; gap: 6px; }
+.profile-image-form small { color: var(--muted); }
+.profile-remove-button { border-color: #e8c1bd; color: #8e332d; }
+.nav-profile-link, .community-author { display: inline-flex; align-items: center; gap: 8px; }
+.nav-profile-avatar { width: 32px; height: 32px; }
+.community-avatar { width: 30px; height: 30px; }
+.community-author a { color: var(--forest); font-weight: 700; }

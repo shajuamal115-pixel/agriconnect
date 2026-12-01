@@ -57,3 +57,12 @@ backup/
 # Uploaded/private user content
 /media/
 /uploads/
+
+# IDE and operating system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

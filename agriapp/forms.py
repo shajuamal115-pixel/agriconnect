@@ -6,8 +6,8 @@ from django.db import transaction
 from django.core.validators import RegexValidator
 from django.utils.translation import gettext_lazy as _
 
-from .models import CommunityPost, Product, Profile
-from .validators import validate_product_image_size, validate_product_pdf
+from .models import CommunityPost, CommunityReply, Product, ProductReview, ProductTag, Profile
+from .validators import validate_product_image_size, validate_product_pdf, validate_profile_image
 
 
 def _translated_upload_validator(validator, messages):
@@ -43,6 +43,13 @@ class ProductForm(forms.ModelForm):
     )
     remove_image = forms.BooleanField(required=False)
     remove_document = forms.BooleanField(required=False)
+    tags = forms.CharField(
+        required=False,
+        max_length=400,
+        label=_('Product tags'),
+        help_text=_('Enter up to 10 tags, separated by commas.'),
+        widget=forms.TextInput(attrs={'class': 'form-input', 'autocomplete': 'off'}),
+    )
 
     class Meta:
         model = Product
@@ -80,6 +87,38 @@ class ProductForm(forms.ModelForm):
         self._saved_document_name = self.instance.document.name if self.instance.pk and self.instance.document else ''
         self.fields['remove_image'].label = _('Remove saved photo')
         self.fields['remove_document'].label = _('Remove uploaded document')
+        if self.instance.pk:
+            self.fields['tags'].initial = ', '.join(self.instance.tags.values_list('name', flat=True))
+
+    def clean_tags(self):
+        raw_tags = self.cleaned_data.get('tags', '')
+        tags = []
+        seen = set()
+        for value in raw_tags.split(','):
+            name = value.strip()
+            if not name:
+                continue
+            if len(name) > 40:
+                raise forms.ValidationError(_('Each tag must be 40 characters or fewer.'))
+            normalized = name.casefold()
+            if normalized not in seen:
+                tags.append(name)
+                seen.add(normalized)
+        if len(tags) > 10:
+            raise forms.ValidationError(_('Add no more than 10 tags.'))
+        return tags
+
+    def save_tags(self):
+        """Create or reuse tags and replace only this product's tag links."""
+        if not self.instance.pk:
+            raise ValueError('Save the product before assigning tags.')
+        tags = []
+        for name in self.cleaned_data.get('tags', []):
+            tag = ProductTag.objects.filter(name__iexact=name).first()
+            if tag is None:
+                tag = ProductTag.objects.create(name=name)
+            tags.append(tag)
+        self.instance.tags.set(tags)
 
     def save(self, commit=True):
         """Handle the optional remove controls without trusting any owner input."""
@@ -90,8 +129,10 @@ class ProductForm(forms.ModelForm):
         if not self.files.get(self.add_prefix('document')):
             product.document = None if self.cleaned_data.get('remove_document') else self._saved_document_name or None
         if commit:
-            product.save()
-            self.save_m2m()
+            with transaction.atomic():
+                product.save()
+                self.save_m2m()
+                self.save_tags()
         return product
 
 
@@ -130,6 +171,39 @@ class CommunityPostForm(forms.ModelForm):
         if not message.strip():
             raise forms.ValidationError(_('Please enter your question or tip.'))
         return message.strip()
+
+
+class CommunityReplyForm(forms.ModelForm):
+    class Meta:
+        model = CommunityReply
+        fields = ('message',)
+        widgets = {'message': forms.Textarea(attrs={'class': 'form-input', 'rows': 2})}
+        labels = {'message': _('Your reply')}
+
+    def clean_message(self):
+        message = self.cleaned_data['message']
+        if not message.strip():
+            raise forms.ValidationError(_('Please enter a reply.'))
+        return message.strip()
+
+
+class ProductReviewForm(forms.ModelForm):
+    rating = forms.TypedChoiceField(
+        coerce=int,
+        choices=[(rating, f'{rating}/5') for rating in range(1, 6)],
+        label=_('Rating'),
+        widget=forms.Select(attrs={'class': 'form-input'}),
+    )
+    comment = forms.CharField(
+        required=False,
+        max_length=2000,
+        label=_('Review comment'),
+        widget=forms.Textarea(attrs={'class': 'form-input', 'rows': 3}),
+    )
+
+    class Meta:
+        model = ProductReview
+        fields = ('rating', 'comment')
 
 
 class SignupForm(UserCreationForm):
@@ -184,3 +258,21 @@ class ProfileForm(forms.ModelForm):
         self.fields['phone_number'].validators = [
             RegexValidator(r'^\+?[0-9][0-9 ()-]{6,18}[0-9]$', _('Enter a valid phone number.'))
         ]
+
+
+class ProfileImageForm(forms.Form):
+    image = forms.ImageField(
+        label=_('Profile picture'),
+        validators=[validate_profile_image],
+        error_messages={'invalid_image': _('That image is invalid or corrupted. Choose a valid JPG, PNG, or WebP image.')},
+        widget=forms.FileInput(attrs={
+            'class': 'form-input',
+            'accept': '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp',
+        }),
+    )
+
+    def clean_image(self):
+        image = self.cleaned_data['image']
+        validate_profile_image(image)
+        image.seek(0)
+        return image

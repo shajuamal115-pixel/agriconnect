@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Default profile picture</title>
+  <rect width="120" height="120" rx="60" fill="#e8f0e6"/>
+  <circle cx="60" cy="43" r="22" fill="#6b8f71"/>
+  <path d="M20 112c3-25 18-39 40-39s37 14 40 39" fill="#6b8f71"/>
+</svg>

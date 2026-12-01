@@ -1,5 +1,16 @@
-{% load i18n %}
 {% load static i18n %}
 <!DOCTYPE html><html lang="{{ LANGUAGE_CODE }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% trans "My Profile" %} | AgriConnect</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
 {% include 'partials/site_header.html' %}<main class="section product-form-section"><section class="container product-form-container"><p class="eyebrow">{% trans "Account settings" %}</p><h1>{% trans "My Profile" %}</h1>
-<p><strong>{% trans "Role" %}:</strong> {{ profile_role_label }}</p><form class="product-form" method="post">{% csrf_token %}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button class="button search-button" type="submit">{% trans "Save profile" %}</button></form></section></main></body></html>
+<p><strong>{% trans "Role" %}:</strong> {{ profile_role_label }}</p>
+<section class="profile-image-manager" aria-labelledby="profile-image-heading">
+    <h2 id="profile-image-heading">{% trans "Profile picture" %}</h2>
+    {% if profile.profile_image_url %}<img class="profile-avatar profile-avatar-large" src="{{ profile.profile_image_url }}" alt="{% trans 'Your profile picture' %}">{% else %}<img class="profile-avatar profile-avatar-large" src="{% static 'images/avatar-placeholder.svg' %}" alt="{% trans 'Default profile picture' %}">{% endif %}
+    <form class="profile-image-form" method="post" action="{% url 'profile_image_upload' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-field"><label for="{{ image_form.image.id_for_label }}">{% if profile.profile_image_url %}{% trans "Change picture" %}{% else %}{% trans "Upload picture" %}{% endif %}</label>{{ image_form.image }}<small>{% trans "JPG, JPEG, PNG, or WebP. Maximum size: 2 MB." %}</small>{% for error in image_form.image.errors %}<small class="field-error" role="alert">{{ error }}</small>{% endfor %}</div>
+        {% if image_form.non_field_errors %}{% for error in image_form.non_field_errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}{% endif %}
+        <button class="button search-button" type="submit">{% if profile.profile_image_url %}{% trans "Change picture" %}{% else %}{% trans "Upload picture" %}{% endif %}</button>
+    </form>
+    {% if profile.profile_image_url %}<form method="post" action="{% url 'profile_image_remove' %}">{% csrf_token %}<button class="button button-outline profile-remove-button" type="submit">{% trans "Remove picture" %}</button></form>{% endif %}
+</section>
+<form class="product-form" method="post">{% csrf_token %}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button class="button search-button" type="submit">{% trans "Save profile" %}</button></form></section></main></body></html>

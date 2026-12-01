@@ -1,0 +1,24 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% blocktranslate with username=member_username %}{{ username }} | AgriConnect community{% endblocktranslate %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include 'partials/site_header.html' %}
+    <main class="section community-member-section">
+        <div class="container community-member-card">
+            <p class="eyebrow">{% translate "Community member" %}</p>
+            {% if member_profile_image_url %}<img class="profile-avatar profile-avatar-large" src="{{ member_profile_image_url }}" alt="{% trans 'Profile picture' %}">{% else %}<img class="profile-avatar profile-avatar-large" src="{% static 'images/avatar-placeholder.svg' %}" alt="{% trans 'Default profile picture' %}">{% endif %}
+            <h1>{{ member_username }}</h1>
+            <p>{{ member_role }}</p>
+            <a class="button button-outline" href="{% url 'community' %}">{% translate "Back to community" %}</a>
+        </div>
+    </main>
+    <footer class="site-footer"><div class="container footer-bottom"><p>{% translate "AgriConnect community profile" %}</p></div></footer>
+</body>
+</html>

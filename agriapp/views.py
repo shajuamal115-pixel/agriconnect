@@ -1,15 +1,20 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count
+from django.db import transaction
+from django.db.models import Avg, Count, Prefetch
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.html import format_html, format_html_join
+from django.utils.safestring import mark_safe
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_http_methods, require_POST
 from pathlib import Path
+import re
 
 
 MARKETPLACE_SEARCH_TERM_SESSION_KEY = 'agriconnect_marketplace_search_term'
@@ -18,8 +23,11 @@ MARKETPLACE_VIEW_COOKIE_NAME = 'agriconnect_marketplace_view'
 MARKETPLACE_VIEW_COOKIE_MAX_AGE = 60 * 60 * 24 * 30  # 30 days
 MARKETPLACE_VIEW_OPTIONS = {'normal', 'compact'}
 
-from .forms import AgriConnectLoginForm, CommunityPostForm, ProductForm, ProfileForm, SignupForm
-from .models import CommunityPost, Product, Profile
+from .forms import (
+    AgriConnectLoginForm, CommunityPostForm, CommunityReplyForm, ProductForm,
+    ProductReviewForm, ProfileForm, ProfileImageForm, SignupForm,
+)
+from .models import CommunityPost, CommunityPostLike, CommunityReply, Product, ProductReview, Profile
 
 
 def _has_role(user, role):
@@ -88,15 +96,38 @@ def marketplace(request):
 
 def product_detail(request, pk):
     product = get_object_or_404(Product.objects.select_related('owner'), pk=pk)
+    return render(request, 'product_detail.html', _product_detail_context(request, product))
+
+
+def _product_detail_context(request, product, review_form=None):
     profile = Profile.objects.filter(user_id=product.owner_id).first() if product.owner_id else None
     is_buyer = _has_role(request.user, Profile.Role.BUYER)
     show_phone = bool(request.user.is_authenticated and is_buyer and profile and profile.share_phone and profile.phone_number)
-    return render(request, 'product_detail.html', {
+    reviews = list(ProductReview.objects.filter(product=product).select_related('reviewer'))
+    user_review = next(
+        (review for review in reviews if request.user.is_authenticated and review.reviewer_id == request.user.pk),
+        None,
+    )
+    can_review = is_buyer and product.owner_id != request.user.pk
+    if review_form is None and (can_review or user_review):
+        review_form = ProductReviewForm(instance=user_review)
+    return {
         'product': product, 'farmer_profile': profile, 'show_farmer_phone': show_phone,
         'contact_login_url': f"{reverse('login')}?next={reverse('product_detail', args=[product.pk])}",
         'is_buyer': is_buyer,
         'farmer_language_label': dict((code, _(label)) for code, label in Profile.Language.choices).get(profile.communication_language) if profile else '',
-    })
+        'product_tags': product.tags.all(),
+        'reviews': reviews,
+        'review_count': len(reviews),
+        'average_rating': ProductReview.objects.filter(product=product).aggregate(value=Avg('rating'))['value'],
+        'user_review': user_review,
+        'can_review': can_review,
+        'review_form': review_form,
+        'review_form_action': (
+            reverse('product_review_edit', args=[user_review.pk]) if user_review
+            else reverse('product_review_create', args=[product.pk])
+        ),
+    }
 
 
 @login_required(login_url='login')
@@ -113,12 +144,51 @@ def profile_edit(request):
             return redirect('profile')
     else:
         form = ProfileForm(instance=profile)
+    return _render_profile_page(request, profile, form)
+
+
+def _render_profile_page(request, profile, form, image_form=None, status=200):
     role_labels = {
         Profile.Role.FARMER: _('Farmer'),
         Profile.Role.BUYER: _('Buyer'),
         Profile.Role.STAFF: _('Staff'),
     }
-    return render(request, 'profile.html', {'form': form, 'profile': profile, 'profile_role_label': role_labels[profile.role]})
+    return render(request, 'profile.html', {
+        'form': form, 'image_form': image_form or ProfileImageForm(), 'profile': profile,
+        'profile_role_label': role_labels[profile.role],
+    }, status=status)
+
+
+@login_required(login_url='login')
+@require_POST
+def profile_image_upload(request):
+    profile, _created = Profile.objects.get_or_create(
+        user=request.user,
+        defaults={'role': Profile.Role.STAFF} if request.user.is_staff else {},
+    )
+    image_form = ProfileImageForm(request.POST, request.FILES)
+    if image_form.is_valid():
+        profile.image = image_form.cleaned_data['image']
+        profile.save(update_fields=['image'])
+        messages.success(request, _('Your profile picture was updated.'))
+        return redirect('profile')
+
+    profile_form = ProfileForm(instance=profile)
+    messages.error(request, _('Please correct the profile picture upload.'))
+    return _render_profile_page(request, profile, profile_form, image_form=image_form, status=400)
+
+
+@login_required(login_url='login')
+@require_POST
+def profile_image_remove(request):
+    profile = get_object_or_404(Profile, user=request.user)
+    if profile.image:
+        profile.image = None
+        profile.save(update_fields=['image'])
+        messages.success(request, _('Your profile picture was removed.'))
+    else:
+        messages.info(request, _('You do not have a profile picture to remove.'))
+    return redirect('profile')
 
 
 @require_POST
@@ -223,7 +293,10 @@ def product_create(request):
         if form.is_valid():
             product = form.save(commit=False)
             product.owner = request.user
-            product.save()
+            with transaction.atomic():
+                product.save()
+                form.save_m2m()
+                form.save_tags()
             return redirect(f"{reverse('product_list')}?success=created")
     else:
         form = ProductForm()
@@ -265,6 +338,55 @@ def product_delete(request, pk):
 
 
 @login_required(login_url='login')
+@require_POST
+def product_review_create(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    if not _has_role(request.user, Profile.Role.BUYER) or product.owner_id == request.user.pk:
+        raise PermissionDenied
+    if ProductReview.objects.filter(product=product, reviewer=request.user).exists():
+        messages.error(request, _('You have already reviewed this product. Edit your existing review instead.'))
+        return redirect(f"{reverse('product_detail', args=[product.pk])}#product-reviews")
+
+    form = ProductReviewForm(request.POST)
+    if form.is_valid():
+        review = form.save(commit=False)
+        review.product = product
+        review.reviewer = request.user
+        review.save()
+        messages.success(request, _('Your review was saved.'))
+        return redirect(f"{reverse('product_detail', args=[product.pk])}#product-reviews")
+    return render(request, 'product_detail.html', _product_detail_context(request, product, form), status=400)
+
+
+@login_required(login_url='login')
+@require_POST
+def product_review_edit(request, pk):
+    review = get_object_or_404(ProductReview.objects.select_related('product'), pk=pk)
+    if review.reviewer_id != request.user.pk:
+        raise PermissionDenied
+    form = ProductReviewForm(request.POST, instance=review)
+    if form.is_valid():
+        form.save()
+        messages.success(request, _('Your review was updated.'))
+        return redirect(f"{reverse('product_detail', args=[review.product_id])}#product-reviews")
+    return render(
+        request, 'product_detail.html', _product_detail_context(request, review.product, form), status=400,
+    )
+
+
+@login_required(login_url='login')
+@require_POST
+def product_review_delete(request, pk):
+    review = get_object_or_404(ProductReview.objects.select_related('product'), pk=pk)
+    if review.reviewer_id != request.user.pk:
+        raise PermissionDenied
+    product_id = review.product_id
+    review.delete()
+    messages.success(request, _('Your review was deleted.'))
+    return redirect(f"{reverse('product_detail', args=[product_id])}#product-reviews")
+
+
+@login_required(login_url='login')
 def product_document(request, pk):
     """Send a product PDF as an attachment through the authenticated product page."""
     product = get_object_or_404(Product, pk=pk)
@@ -303,13 +425,74 @@ def _can_manage_community_post(user, post, permission):
     return owns_post or _is_community_admin(user, permission)
 
 
+_COMMUNITY_MENTION = re.compile(r'(?<![\w@])@([\w.+-]{1,150})', re.UNICODE)
+
+
+def _mentioned_usernames(*texts):
+    return {match.group(1) for text in texts for match in _COMMUNITY_MENTION.finditer(text or '')}
+
+
+def _escaped_community_text(value):
+    return format_html_join(mark_safe('<br>'), '{}', ((line,) for line in value.split('\n')))
+
+
+def _linkify_community_mentions(value, usernames):
+    """Escape text and link only exact usernames belonging to active accounts."""
+    parts = []
+    cursor = 0
+    for match in _COMMUNITY_MENTION.finditer(value or ''):
+        if match.start() > cursor:
+            parts.append(_escaped_community_text(value[cursor:match.start()]))
+        username = match.group(1)
+        if username in usernames:
+            url = reverse('community_member_profile', kwargs={'username': username})
+            parts.append(format_html('<a class="community-mention" href="{}">@{}</a>', url, username))
+        else:
+            parts.append(_escaped_community_text(match.group(0)))
+        cursor = match.end()
+    if cursor < len(value or ''):
+        parts.append(_escaped_community_text((value or '')[cursor:]))
+    return format_html_join('', '{}', ((part,) for part in parts))
+
+
 def _community_page_context(request, form=None):
     """Build the persistent feed and per-post moderation controls."""
     user = request.user
     is_member = _is_community_member(user)
     can_change_all = _is_community_admin(user, 'change')
     can_delete_all = _is_community_admin(user, 'delete')
-    posts = list(CommunityPost.objects.select_related('author').all())
+    reply_query = CommunityReply.objects.select_related('author')
+    posts = list(
+        CommunityPost.objects.select_related('author')
+        .prefetch_related(Prefetch('replies', queryset=reply_query))
+        .annotate(like_count=Count('likes'))
+        .order_by('-created_at')
+    )
+    user_ids = {post.author_id for post in posts}
+    for post in posts:
+        user_ids.update(reply.author_id for reply in post.replies.all())
+    profile_by_user_id = {
+        item.user_id: item for item in Profile.objects.filter(user_id__in=user_ids)
+    }
+    for post in posts:
+        post.author_profile = profile_by_user_id.get(post.author_id)
+        for reply in post.replies.all():
+            reply.author_profile = profile_by_user_id.get(reply.author_id)
+    post_ids = [post.pk for post in posts]
+    liked_post_ids = set()
+    if user.is_authenticated:
+        liked_post_ids = set(CommunityPostLike.objects.filter(
+            user=user, post_id__in=post_ids,
+        ).values_list('post_id', flat=True))
+    content = []
+    for post in posts:
+        content.extend((post.title, post.message))
+        for reply in post.replies.all():
+            content.append(reply.message)
+    candidate_names = _mentioned_usernames(*content)
+    active_usernames = set(get_user_model().objects.filter(
+        is_active=True, username__in=candidate_names,
+    ).values_list('username', flat=True))
     topic_totals = dict(CommunityPost.objects.values_list('topic').annotate(total=Count('pk')))
     topic_labels = {
         'soil-health': _('Soil health'), 'pest-management': _('Pest management'),
@@ -321,9 +504,16 @@ def _community_page_context(request, form=None):
     ]
     for post in posts:
         post.topic_label = topic_labels[post.topic]
+        post.title_html = _linkify_community_mentions(post.title, active_usernames)
+        post.message_html = _linkify_community_mentions(post.message, active_usernames)
+        post.user_has_liked = post.pk in liked_post_ids
         is_owner = user.is_authenticated and post.author_id == user.pk and is_member
         post.can_edit = is_owner or can_change_all
         post.can_delete = is_owner or can_delete_all
+        for reply in post.replies.all():
+            reply.message_html = _linkify_community_mentions(reply.message, active_usernames)
+            reply.can_edit = user.is_authenticated and reply.author_id == user.pk
+            reply.can_delete = reply.can_edit
 
     return {
         'posts': posts,
@@ -331,6 +521,74 @@ def _community_page_context(request, form=None):
         'form': form,
         'can_post': is_member or _is_community_admin(user, 'add'),
     }
+
+
+@login_required(login_url='login')
+@require_POST
+def community_reply_create(request, pk):
+    post = get_object_or_404(CommunityPost, pk=pk)
+    form = CommunityReplyForm(request.POST)
+    if form.is_valid():
+        reply = form.save(commit=False)
+        reply.post = post
+        reply.author = request.user
+        reply.save()
+        messages.success(request, _('Your reply was posted.'))
+    else:
+        messages.error(request, _('Please enter a valid reply.'))
+    return redirect(f"{reverse('community')}#post-{post.pk}")
+
+
+@login_required(login_url='login')
+@require_POST
+def community_reply_edit(request, pk):
+    reply = get_object_or_404(CommunityReply.objects.select_related('post'), pk=pk)
+    if reply.author_id != request.user.pk:
+        raise PermissionDenied
+    form = CommunityReplyForm(request.POST, instance=reply)
+    if form.is_valid():
+        form.save()
+        messages.success(request, _('Your reply was updated.'))
+    else:
+        messages.error(request, _('Please enter a valid reply.'))
+    return redirect(f"{reverse('community')}#post-{reply.post_id}")
+
+
+@login_required(login_url='login')
+@require_POST
+def community_reply_delete(request, pk):
+    reply = get_object_or_404(CommunityReply.objects.select_related('post'), pk=pk)
+    if reply.author_id != request.user.pk:
+        raise PermissionDenied
+    post_id = reply.post_id
+    reply.delete()
+    messages.success(request, _('Your reply was deleted.'))
+    return redirect(f"{reverse('community')}#post-{post_id}")
+
+
+@login_required(login_url='login')
+@require_POST
+def community_post_like(request, pk):
+    post = get_object_or_404(CommunityPost, pk=pk)
+    action = request.POST.get('action')
+    if action not in {'like', 'unlike'}:
+        return JsonResponse({'error': _('Choose like or unlike.')}, status=400)
+    if action == 'like':
+        with transaction.atomic():
+            CommunityPostLike.objects.get_or_create(post=post, user=request.user)
+    else:
+        CommunityPostLike.objects.filter(post=post, user=request.user).delete()
+    return redirect(f"{reverse('community')}#post-{post.pk}")
+
+
+def community_member_profile(request, username):
+    member = get_object_or_404(get_user_model().objects.filter(is_active=True), username=username)
+    profile = Profile.objects.filter(user_id=member.pk).only('role').first()
+    return render(request, 'community_member_profile.html', {
+        'member_username': member.get_username(),
+        'member_role': profile.get_role_display() if profile else _('Community member'),
+        'member_profile_image_url': profile.profile_image_url if profile else '',
+    })
 
 
 def community(request):

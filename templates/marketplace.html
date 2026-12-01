@@ -63,6 +63,7 @@
                     <button class="button search-button" type="submit">{% translate "Search products" %}</button>
                 </form>
                 <p class="search-feedback" id="search-feedback" role="status" aria-live="polite">{% blocktranslate with count=products|length %}Showing {{ count }} products.{% endblocktranslate %}</p>
+                <p class="search-memory-feedback" id="search-memory-feedback" role="status" aria-live="polite"></p>
                 <div class="marketplace-preference-row">
                     {% if remembered_search_term or remembered_category %}
                         <p class="market-result-note">

@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,10 +24,29 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('AGRICONNECT_SECRET_KEY')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = []
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = os.environ.get('AGRICONNECT_DEBUG', 'true').strip().lower() in {'1', 'true', 'yes', 'on'}
+if not SECRET_KEY:
+    if DEBUG:
+        # Local-only fallback; production still requires AGRICONNECT_SECRET_KEY.
+        SECRET_KEY = 'django-insecure-local-development-only'
+    else:
+        raise ImproperlyConfigured('Set AGRICONNECT_SECRET_KEY when AGRICONNECT_DEBUG is disabled.')
+ALLOWED_HOSTS = [
+    host.strip() for host in os.environ.get('AGRICONNECT_ALLOWED_HOSTS', '').split(',') if host.strip()
+]
+if not DEBUG and not ALLOWED_HOSTS:
+    raise ImproperlyConfigured('Set AGRICONNECT_ALLOWED_HOSTS when AGRICONNECT_DEBUG is disabled.')
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip() for origin in os.environ.get('AGRICONNECT_CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
+]
+SECURE_SSL_REDIRECT = os.environ.get('AGRICONNECT_SECURE_SSL_REDIRECT', 'false').strip().lower() in {
+    '1', 'true', 'yes', 'on',
+}
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # Application definition
@@ -122,6 +142,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Uploaded product photos and PDFs are stored separately from website assets.
 MEDIA_URL = '/media/'

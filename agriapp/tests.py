@@ -1,4 +1,5 @@
 import re
+import os
 from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
@@ -12,7 +13,7 @@ from django.contrib.auth.models import Permission, User
 from django.contrib.auth.tokens import default_token_generator
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.db import DatabaseError, connection
+from django.db import DatabaseError, IntegrityError, connection, transaction
 from django.db.migrations.executor import MigrationExecutor
 from django.test import Client, SimpleTestCase, TestCase, TransactionTestCase, override_settings
 from unittest import mock
@@ -22,7 +23,8 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from PIL import Image
 
-from .models import CommunityPost, Product, ProductReview, ProductTag, Profile
+from .models import CommunityPost, CommunityPostLike, CommunityReply, Product, ProductReview, ProductTag, Profile
+from .forms import ProductForm, ProductReviewForm
 
 
 class ProductContactAndProfileTests(TestCase):
@@ -67,6 +69,155 @@ class ProductContactAndProfileTests(TestCase):
     def test_contact_login_redirect_returns_to_detail(self):
         response = self.client.get(reverse('product_detail', args=[self.product.pk]))
         self.assertContains(response, f"/login/?next=/products/{self.product.pk}/")
+
+
+class ProductContactProfileAndImageTests(TestCase):
+    def setUp(self):
+        self.media_directory = TemporaryDirectory()
+        media_settings = override_settings(MEDIA_ROOT=self.media_directory.name)
+        media_settings.enable()
+        self.addCleanup(media_settings.disable)
+        self.addCleanup(self.media_directory.cleanup)
+        self.user = User.objects.create_user(username='picture_owner', password='PicturePass!2486')
+        self.profile = Profile.objects.create(user=self.user, role=Profile.Role.FARMER)
+        self.other_user = User.objects.create_user(username='picture_other', password='OtherPass!2486')
+        self.other_profile = Profile.objects.create(user=self.other_user, role=Profile.Role.BUYER)
+        # Retain fixtures used by the pre-existing profile self-service tests below.
+        self.farmer = self.user
+        self.buyer = self.other_user
+
+    @staticmethod
+    def image_upload(name='farmer-photo.png', image_format='PNG', size=(40, 40)):
+        output = BytesIO()
+        Image.new('RGB', size, color=(73, 125, 81)).save(output, format=image_format)
+        return SimpleUploadedFile(name, output.getvalue(), content_type=f'image/{image_format.lower()}')
+
+    def upload(self, client=None, file=None):
+        client = client or self.client
+        return client.post(reverse('profile_image_upload'), {'image': file or self.image_upload()})
+
+    def test_authenticated_user_can_upload_and_view_picture(self):
+        self.client.force_login(self.user)
+        response = self.upload(file=self.image_upload('portrait.webp', 'WEBP'))
+        self.assertRedirects(response, reverse('profile'))
+        self.profile.refresh_from_db()
+        self.assertTrue(self.profile.image.name.startswith('profiles/'))
+        self.assertTrue(self.profile.image.storage.exists(self.profile.image.name))
+        self.assertRegex(self.profile.image.name, r'^profiles/[0-9a-f]{32}\.webp$')
+        page = self.client.get(reverse('profile'))
+        self.assertContains(page, self.profile.image.url)
+        self.assertContains(page, 'Change picture')
+        self.assertContains(page, reverse('profile_image_remove'))
+
+    def test_replacing_picture_deletes_only_the_old_generated_profile_file(self):
+        self.client.force_login(self.user)
+        self.upload(file=self.image_upload())
+        self.profile.refresh_from_db()
+        old_name = self.profile.image.name
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.upload(file=self.image_upload('replacement.jpg', 'JPEG'))
+        self.assertRedirects(response, reverse('profile'))
+        self.profile.refresh_from_db()
+        self.assertNotEqual(old_name, self.profile.image.name)
+        self.assertFalse(self.profile.image.storage.exists(old_name))
+        self.assertTrue(self.profile.image.storage.exists(self.profile.image.name))
+
+    def test_user_can_remove_picture_and_sees_default_avatar(self):
+        self.client.force_login(self.user)
+        self.upload()
+        self.profile.refresh_from_db()
+        old_name = self.profile.image.name
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.client.post(reverse('profile_image_remove'))
+        self.assertRedirects(response, reverse('profile'))
+        self.profile.refresh_from_db()
+        self.assertFalse(self.profile.image)
+        self.assertFalse(self.profile.image.storage.exists(old_name))
+        self.assertContains(self.client.get(reverse('profile')), 'images/avatar-placeholder.svg')
+
+    def test_profile_image_displays_in_navigation_posts_and_replies(self):
+        self.client.force_login(self.user)
+        self.upload()
+        self.profile.refresh_from_db()
+        post = CommunityPost.objects.create(
+            author=self.user, author_name=self.user.username,
+            topic=CommunityPost.Topic.OTHER, title='Profile image discussion', message='A post.',
+        )
+        no_picture_user = User.objects.create_user(username='picture_default', password='DefaultPass!2486')
+        reply = CommunityReply.objects.create(post=post, author=no_picture_user, message='A reply.')
+        self.client.force_login(self.other_user)
+        self.other_profile.image = self.image_upload()
+        self.other_profile.save()
+        response = self.client.get(reverse('community'))
+        self.assertContains(response, self.profile.image.url)
+        self.assertContains(response, self.other_profile.image.url)
+        self.assertContains(response, 'images/avatar-placeholder.svg')
+        self.assertContains(self.client.get(reverse('profile')), self.other_profile.image.url)
+
+    def test_rejects_unsupported_and_corrupted_files_without_replacing_saved_image(self):
+        self.client.force_login(self.user)
+        self.upload()
+        self.profile.refresh_from_db()
+        saved_name = self.profile.image.name
+        for upload, expected_error in (
+            (self.image_upload('animation.gif', 'GIF'), 'Choose a JPG, JPEG, PNG, or WebP image.'),
+            (SimpleUploadedFile('corrupted.jpg', b'not a jpeg image', content_type='image/jpeg'), 'That image is invalid or corrupted.'),
+        ):
+            with self.subTest(filename=upload.name):
+                response = self.upload(file=upload)
+                self.assertEqual(response.status_code, 400)
+                self.assertContains(response, expected_error, status_code=400)
+                self.profile.refresh_from_db()
+                self.assertEqual(self.profile.image.name, saved_name)
+
+    def test_rejects_valid_image_larger_than_two_megabytes(self):
+        self.client.force_login(self.user)
+        output = BytesIO()
+        noise = Image.frombytes('RGB', (1050, 1050), os.urandom(1050 * 1050 * 3))
+        noise.save(output, format='PNG', compress_level=0)
+        self.assertGreater(len(output.getvalue()), 2 * 1024 * 1024)
+        oversized = SimpleUploadedFile('large.png', output.getvalue(), content_type='image/png')
+        response = self.upload(file=oversized)
+        self.assertEqual(response.status_code, 400)
+        self.assertContains(response, 'no larger than 2 MB', status_code=400)
+        self.profile.refresh_from_db()
+        self.assertFalse(self.profile.image)
+
+    def test_upload_requires_authentication_and_cannot_target_another_user(self):
+        response = self.upload()
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse('login'), response.url)
+        self.client.force_login(self.user)
+        self.client.post(reverse('profile_image_upload'), {
+            'user': self.other_user.pk, 'image': self.image_upload(),
+        })
+        self.profile.refresh_from_db()
+        self.other_profile.refresh_from_db()
+        self.assertTrue(self.profile.image)
+        self.assertFalse(self.other_profile.image)
+        self.client.force_login(self.other_user)
+        self.client.post(reverse('profile_image_remove'), {'user': self.user.pk})
+        self.profile.refresh_from_db()
+        self.assertTrue(self.profile.image)
+
+    def test_image_routes_require_post_and_csrf(self):
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.get(reverse('profile_image_upload')).status_code, 405)
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.user)
+        self.assertEqual(csrf_client.post(reverse('profile_image_upload'), {'image': self.image_upload()}).status_code, 403)
+        self.assertEqual(csrf_client.post(reverse('profile_image_remove')).status_code, 403)
+
+    def test_existing_profile_fields_continue_to_save(self):
+        self.client.force_login(self.user)
+        response = self.client.post(reverse('profile'), {
+            'phone_number': '+91 98765 43210', 'share_phone': 'on', 'communication_language': 'ml',
+        })
+        self.assertRedirects(response, reverse('profile'))
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.phone_number, '+91 98765 43210')
+        self.assertTrue(self.profile.share_phone)
+        self.assertEqual(self.profile.communication_language, 'ml')
 
     def test_profile_edit_is_self_service_and_keeps_role_fixed(self):
         self.client.force_login(self.farmer)
@@ -163,6 +314,157 @@ class ProductTagAndReviewSchemaTests(TestCase):
         )
         with self.assertRaises(ValidationError):
             invalid_rating.full_clean()
+
+
+class ProductTagsAndReviewFlowTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.farmer = User.objects.create_user(username='tag_review_farmer')
+        Profile.objects.create(user=cls.farmer, role=Profile.Role.FARMER)
+        cls.buyer = User.objects.create_user(username='tag_review_buyer')
+        Profile.objects.create(user=cls.buyer, role=Profile.Role.BUYER)
+        cls.other_buyer = User.objects.create_user(username='tag_review_other_buyer')
+        Profile.objects.create(user=cls.other_buyer, role=Profile.Role.BUYER)
+        cls.product = Product.objects.create(
+            owner=cls.farmer, name='Tagged beans', category='Grains', price=Decimal('42.00'),
+            quantity=14, location='Idukki', description='Locally harvested beans.',
+        )
+
+    def product_data(self, **overrides):
+        data = {
+            'name': 'Tagged beans', 'category': 'Grains', 'price': '42.00', 'quantity': '14',
+            'location': 'Idukki', 'pickup_landmark': '', 'description': 'Locally harvested beans.',
+            'tags': '',
+        }
+        data.update(overrides)
+        return data
+
+    def test_farmer_can_create_and_assign_deduplicated_tags(self):
+        self.client.force_login(self.farmer)
+        response = self.client.post(reverse('product_create'), self.product_data(
+            name='New tagged crop', tags='Organic, Local, organic',
+        ))
+        self.assertRedirects(response, reverse('product_list') + '?success=created')
+        product = Product.objects.get(name='New tagged crop')
+        self.assertEqual(set(product.tags.values_list('name', flat=True)), {'Organic', 'Local'})
+
+    def test_editing_tags_reuses_existing_tag_and_replaces_only_that_products_links(self):
+        organic = ProductTag.objects.create(name='Organic')
+        protected_tag = ProductTag.objects.create(name='For another listing')
+        other_product = Product.objects.create(
+            owner=self.farmer, name='Other tagged crop', category='Produce', price=Decimal('20.00'),
+            quantity=2, location='Idukki', description='A second listing.',
+        )
+        other_product.tags.add(protected_tag)
+        self.product.tags.add(organic)
+
+        self.client.force_login(self.farmer)
+        edit_page = self.client.get(reverse('product_update', args=[self.product.pk]))
+        self.assertContains(edit_page, 'name="tags"')
+        self.assertContains(edit_page, 'value="Organic"')
+        response = self.client.post(
+            reverse('product_update', args=[self.product.pk]),
+            self.product_data(tags='organic, Rain-fed'),
+        )
+        self.assertRedirects(response, reverse('product_list') + '?success=updated')
+        self.assertEqual(set(self.product.tags.values_list('name', flat=True)), {'Organic', 'Rain-fed'})
+        self.assertEqual(list(other_product.tags.all()), [protected_tag])
+        self.assertEqual(ProductTag.objects.filter(name__iexact='organic').count(), 1)
+
+    def test_tag_validation_limits_size_and_count(self):
+        data = self.product_data(tags='x' * 41)
+        form = ProductForm(data=data)
+        self.assertFalse(form.is_valid())
+        self.assertIn('tags', form.errors)
+
+        form = ProductForm(data=self.product_data(tags=', '.join(f'Tag{i}' for i in range(11))))
+        self.assertFalse(form.is_valid())
+        self.assertIn('tags', form.errors)
+
+    def test_buyer_cannot_change_product_tags_manually(self):
+        self.client.force_login(self.buyer)
+        response = self.client.post(
+            reverse('product_update', args=[self.product.pk]), self.product_data(tags='Unauthorized'),
+        )
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(ProductTag.objects.filter(name='Unauthorized').exists())
+
+    def test_product_detail_shows_tags(self):
+        self.product.tags.create(name='Shade-grown')
+        response = self.client.get(reverse('product_detail', args=[self.product.pk]))
+        self.assertContains(response, 'Shade-grown')
+        self.assertContains(response, 'Product tags')
+
+    def test_buyer_review_persists_and_appears_in_detail_after_refresh(self):
+        self.client.force_login(self.buyer)
+        url = reverse('product_review_create', args=[self.product.pk])
+        response = self.client.post(url, {'rating': '5', 'comment': 'Fresh and well packed.'})
+        self.assertRedirects(response, reverse('product_detail', args=[self.product.pk]) + '#product-reviews')
+        review = ProductReview.objects.get(product=self.product, reviewer=self.buyer)
+        self.assertEqual((review.rating, review.comment), (5, 'Fresh and well packed.'))
+        refreshed = self.client.get(reverse('product_detail', args=[self.product.pk]))
+        self.assertContains(refreshed, 'Fresh and well packed.')
+        self.assertContains(refreshed, 'Average rating: 5.0/5 from 1 review')
+        self.assertContains(refreshed, 'Your review')
+
+    def test_review_form_rejects_ratings_outside_one_to_five(self):
+        for rating in ('0', '6', 'not-a-rating'):
+            with self.subTest(rating=rating):
+                form = ProductReviewForm(data={'rating': rating, 'comment': ''})
+                self.assertFalse(form.is_valid())
+                self.assertIn('rating', form.errors)
+
+    def test_buyer_can_edit_and_delete_only_their_own_review(self):
+        review = ProductReview.objects.create(
+            product=self.product, reviewer=self.buyer, rating=3, comment='Original review.',
+        )
+        self.client.force_login(self.other_buyer)
+        self.assertEqual(self.client.post(
+            reverse('product_review_edit', args=[review.pk]), {'rating': '1', 'comment': 'Changed.'},
+        ).status_code, 403)
+        self.assertEqual(self.client.post(reverse('product_review_delete', args=[review.pk])).status_code, 403)
+        review.refresh_from_db()
+        self.assertEqual((review.rating, review.comment), (3, 'Original review.'))
+
+        self.client.force_login(self.buyer)
+        edit_response = self.client.post(
+            reverse('product_review_edit', args=[review.pk]), {'rating': '4', 'comment': 'Updated review.'},
+        )
+        self.assertRedirects(edit_response, reverse('product_detail', args=[self.product.pk]) + '#product-reviews')
+        review.refresh_from_db()
+        self.assertEqual((review.rating, review.comment), (4, 'Updated review.'))
+        delete_response = self.client.post(reverse('product_review_delete', args=[review.pk]))
+        self.assertRedirects(delete_response, reverse('product_detail', args=[self.product.pk]) + '#product-reviews')
+        self.assertFalse(ProductReview.objects.filter(pk=review.pk).exists())
+
+    def test_only_other_buyers_can_create_one_review_per_product(self):
+        self.client.force_login(self.farmer)
+        self.assertEqual(self.client.post(
+            reverse('product_review_create', args=[self.product.pk]), {'rating': '5', 'comment': ''},
+        ).status_code, 403)
+        self.client.force_login(self.buyer)
+        self.client.post(reverse('product_review_create', args=[self.product.pk]), {'rating': '4', 'comment': ''})
+        duplicate = self.client.post(
+            reverse('product_review_create', args=[self.product.pk]), {'rating': '2', 'comment': 'Duplicate'},
+        )
+        self.assertRedirects(duplicate, reverse('product_detail', args=[self.product.pk]) + '#product-reviews')
+        self.assertEqual(ProductReview.objects.filter(product=self.product, reviewer=self.buyer).count(), 1)
+
+    def test_anonymous_review_write_redirects_and_write_routes_require_post(self):
+        create_url = reverse('product_review_create', args=[self.product.pk])
+        self.assertEqual(self.client.post(create_url, {'rating': '5'}).status_code, 302)
+        self.client.force_login(self.buyer)
+        self.assertEqual(self.client.get(create_url).status_code, 405)
+        self.assertEqual(ProductReview.objects.count(), 0)
+
+    def test_invalid_review_submission_renders_field_error_without_saving(self):
+        self.client.force_login(self.buyer)
+        response = self.client.post(
+            reverse('product_review_create', args=[self.product.pk]), {'rating': '9', 'comment': 'Invalid.'},
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('rating', response.context['review_form'].errors)
+        self.assertFalse(ProductReview.objects.exists())
 
 
 class AgriConnectAuthenticationAndProductTests(TestCase):
@@ -1020,6 +1322,154 @@ class CommunityPostTests(TestCase):
 
 
 
+class CommunityInteractionTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.farmer = User.objects.create_user(
+            username='interaction_farmer', email='farmer-private@example.com', password='FarmerPass!4826',
+        )
+        Profile.objects.create(user=cls.farmer, role=Profile.Role.FARMER, phone_number='+91 98765 43210')
+        cls.buyer = User.objects.create_user(
+            username='interaction_buyer', email='buyer-private@example.com', password='BuyerPass!4826',
+        )
+        Profile.objects.create(user=cls.buyer, role=Profile.Role.BUYER)
+        cls.other = User.objects.create_user(username='interaction_other', password='OtherPass!4826')
+        Profile.objects.create(user=cls.other, role=Profile.Role.BUYER)
+        cls.post = CommunityPost.objects.create(
+            author=cls.farmer, author_name=cls.farmer.username,
+            topic=CommunityPost.Topic.SOIL_HEALTH,
+            title='Interaction test discussion', message='A useful field note.',
+        )
+
+    def test_reply_creation_persists_and_appears_after_refresh(self):
+        self.client.force_login(self.buyer)
+        response = self.client.post(
+            reverse('community_reply_create', args=[self.post.pk]), {'message': 'Thanks for sharing this.'},
+        )
+        self.assertRedirects(response, f"{reverse('community')}#post-{self.post.pk}")
+        reply = CommunityReply.objects.get(post=self.post)
+        self.assertEqual(reply.author, self.buyer)
+        refreshed = self.client.get(reverse('community'))
+        self.assertContains(refreshed, 'Thanks for sharing this.')
+        self.assertEqual(refreshed.context['posts'][0].replies.count(), 1)
+
+    def test_reply_creation_requires_login_and_valid_message(self):
+        url = reverse('community_reply_create', args=[self.post.pk])
+        self.assertEqual(self.client.post(url, {'message': 'Reply'}).status_code, 302)
+        self.client.force_login(self.buyer)
+        self.client.post(url, {'message': '   '})
+        self.client.post(url, {'message': 'x' * 2001})
+        self.assertEqual(CommunityReply.objects.count(), 0)
+
+    def test_reply_owner_can_edit_but_another_user_cannot(self):
+        reply = CommunityReply.objects.create(post=self.post, author=self.buyer, message='Original reply.')
+        self.client.force_login(self.buyer)
+        self.client.post(reverse('community_reply_edit', args=[reply.pk]), {'message': 'Edited reply.'})
+        reply.refresh_from_db()
+        self.assertEqual(reply.message, 'Edited reply.')
+        self.client.force_login(self.other)
+        response = self.client.post(reverse('community_reply_edit', args=[reply.pk]), {'message': 'Hijacked.'})
+        self.assertEqual(response.status_code, 403)
+        reply.refresh_from_db()
+        self.assertEqual(reply.message, 'Edited reply.')
+
+    def test_reply_owner_can_delete_but_another_user_cannot(self):
+        reply = CommunityReply.objects.create(post=self.post, author=self.buyer, message='Reply to remove.')
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.post(reverse('community_reply_delete', args=[reply.pk])).status_code, 403)
+        self.client.force_login(self.buyer)
+        self.client.post(reverse('community_reply_delete', args=[reply.pk]))
+        self.assertFalse(CommunityReply.objects.filter(pk=reply.pk).exists())
+
+    def test_interaction_routes_require_post_and_csrf(self):
+        reply = CommunityReply.objects.create(post=self.post, author=self.buyer, message='Saved reply.')
+        self.client.force_login(self.buyer)
+        for name, args in (
+            ('community_reply_create', [self.post.pk]), ('community_reply_edit', [reply.pk]),
+            ('community_reply_delete', [reply.pk]), ('community_post_like', [self.post.pk]),
+        ):
+            self.assertEqual(self.client.get(reverse(name, args=args)).status_code, 405)
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.buyer)
+        self.assertEqual(csrf_client.post(
+            reverse('community_reply_create', args=[self.post.pk]), {'message': 'No token.'},
+        ).status_code, 403)
+        self.assertEqual(csrf_client.post(
+            reverse('community_post_like', args=[self.post.pk]), {'action': 'like'},
+        ).status_code, 403)
+
+    def test_like_unlike_and_status_are_persistent_and_idempotent(self):
+        self.client.force_login(self.buyer)
+        url = reverse('community_post_like', args=[self.post.pk])
+        self.client.post(url, {'action': 'like'})
+        self.client.post(url, {'action': 'like'})
+        self.assertEqual(CommunityPostLike.objects.filter(post=self.post, user=self.buyer).count(), 1)
+        feed = self.client.get(reverse('community'))
+        self.assertContains(feed, 'aria-pressed="true"')
+        self.assertContains(feed, 'Unlike')
+        self.assertEqual(feed.context['posts'][0].like_count, 1)
+        self.client.post(url, {'action': 'unlike'})
+        self.client.post(url, {'action': 'unlike'})
+        self.assertFalse(CommunityPostLike.objects.filter(post=self.post, user=self.buyer).exists())
+        feed = self.client.get(reverse('community'))
+        self.assertContains(feed, 'aria-pressed="false"')
+        self.assertEqual(feed.context['posts'][0].like_count, 0)
+
+    def test_database_constraint_rejects_duplicate_likes(self):
+        CommunityPostLike.objects.create(post=self.post, user=self.buyer)
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                CommunityPostLike.objects.create(post=self.post, user=self.buyer)
+
+    def test_invalid_like_action_is_rejected(self):
+        self.client.force_login(self.buyer)
+        response = self.client.post(reverse('community_post_like', args=[self.post.pk]), {'action': 'toggle'})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(CommunityPostLike.objects.count(), 0)
+
+    def test_deleting_post_cascades_to_replies_and_likes(self):
+        reply = CommunityReply.objects.create(post=self.post, author=self.buyer, message='Reply.')
+        like = CommunityPostLike.objects.create(post=self.post, user=self.other)
+        self.client.force_login(self.farmer)
+        self.client.post(reverse('community_post_delete', args=[self.post.pk]))
+        self.assertFalse(CommunityPost.objects.filter(pk=self.post.pk).exists())
+        self.assertFalse(CommunityReply.objects.filter(pk=reply.pk).exists())
+        self.assertFalse(CommunityPostLike.objects.filter(pk=like.pk).exists())
+
+    def test_valid_mentions_link_and_unknown_mentions_remain_plain_text(self):
+        self.post.title = f'Note for @{self.buyer.username}'
+        self.post.message = f'Hello @{self.buyer.username} and @not_a_registered_user.'
+        self.post.save()
+        CommunityReply.objects.create(
+            post=self.post, author=self.farmer, message=f'Replying to @{self.buyer.username}.',
+        )
+        response = self.client.get(reverse('community'))
+        profile_url = reverse('community_member_profile', args=[self.buyer.username])
+        self.assertContains(response, f'href="{profile_url}">@{self.buyer.username}</a>')
+        self.assertContains(response, '@not_a_registered_user.')
+        self.assertNotContains(response, 'href="/community/members/not_a_registered_user/')
+
+    def test_mentions_are_escaped_and_public_profile_hides_contact_fields(self):
+        self.post.message = f'<script>alert(1)</script> @{self.buyer.username}'
+        self.post.save()
+        response = self.client.get(reverse('community'))
+        self.assertContains(response, '&lt;script&gt;alert(1)&lt;/script&gt;')
+        profile = self.client.get(reverse('community_member_profile', args=[self.farmer.username]))
+        self.assertEqual(profile.status_code, 200)
+        self.assertContains(profile, self.farmer.username)
+        self.assertNotContains(profile, self.farmer.email)
+        self.assertNotContains(profile, self.farmer.profile.phone_number)
+
+    def test_inactive_user_mention_is_not_linked(self):
+        self.buyer.is_active = False
+        self.buyer.save(update_fields=['is_active'])
+        self.post.message = f'@{self.buyer.username} @unknown_member'
+        self.post.save()
+        response = self.client.get(reverse('community'))
+        self.assertContains(response, f'@{self.buyer.username} @unknown_member')
+        self.assertNotContains(response, 'href="/community/members/interaction_buyer/')
+
+
 class MarketplaceSessionCookieTests(TestCase):
     """Verify anonymous marketplace search memory and display preference cookies."""
 
@@ -1038,6 +1488,7 @@ class MarketplaceSessionCookieTests(TestCase):
     def test_search_term_is_saved_in_visitor_session(self):
         response = self.remember_search(q='  ripe tomatoes  ')
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {'saved': True})
         self.assertEqual(self.client.session['agriconnect_marketplace_search_term'], 'ripe tomatoes')
         self.assertNotIn('agriconnect_marketplace_category', self.client.session)
 

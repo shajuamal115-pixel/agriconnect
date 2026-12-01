@@ -34,15 +34,15 @@ Set optional mail configuration in the process environment. Do not put real valu
 - `AGRICONNECT_GMAIL_APP_PASSWORD`
 - `AGRICONNECT_DEFAULT_FROM_EMAIL`
 
-When mail credentials are absent, Django uses the console email backend. Set `AGRICONNECT_SECRET_KEY` in the process environment before running any Django command. The PowerShell command above creates a local development value without saving it in the project. For deployment, configure the key and production-safe `DEBUG` and `ALLOWED_HOSTS` values through the host environment. Never commit secrets or app passwords.
+When mail credentials are absent, Django uses the console email backend. Set `AGRICONNECT_SECRET_KEY` in the process environment before running any Django command. The PowerShell command above creates a local development value without saving it in the project. Local development keeps `DEBUG` enabled by default. For an HTTPS deployment, configure `AGRICONNECT_DEBUG=false`, a comma-separated `AGRICONNECT_ALLOWED_HOSTS`, optional `AGRICONNECT_CSRF_TRUSTED_ORIGINS` (full origins including `https://`), and `AGRICONNECT_SECURE_SSL_REDIRECT=true` through the host environment. Secure session and CSRF cookies are enabled when debug is disabled. Run `python manage.py collectstatic`; provide persistent storage for uploaded media on hosts with ephemeral filesystems. Never commit secrets or app passwords.
 
 ## Features
 
 - Account registration, login, logout and password reset.
 - Farmer, buyer and staff profiles with communication language and optional phone-sharing preferences.
-- Marketplace product listing, detail, creation, editing and deletion, with search, category filters and remembered display preferences.
+- Marketplace product listing, detail, creation, editing and deletion, with comma-separated product tags, buyer reviews, search, category filters and remembered display preferences.
 - Product image and PDF document uploads, with protected document access.
-- Community posts with topic, author and timestamp information.
+- Community posts with persistent replies and likes, ownership controls, and safe `@username` links to public profiles.
 - Localized interface support for English, Malayalam, Kannada, Tamil, Hindi and Telugu.
 - Database support for product tags and product reviews.
 
