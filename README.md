@@ -26,15 +26,27 @@ The SQLite database and uploaded media are local state and are excluded from Git
 
 ## Configuration
 
-The current settings use `BASE_DIR / 'db.sqlite3'`. No database password is needed for normal SQLite operation. The legacy `AGRICONNECT_DB_PASSWORD` variable is only for separately authorized MySQL backup tooling and is not used by the current Django database configuration.
+Local development keeps using the existing `BASE_DIR / 'db.sqlite3'` and `BASE_DIR / 'media'`. Setting `DATABASE_URL` selects PostgreSQL; without it, SQLite is selected only while `AGRICONNECT_DEBUG` is true. Production settings fail closed if PostgreSQL is not configured. Uploaded files use filesystem storage and need no cloud credentials. The existing local SQLite database is not copied, replaced, or migrated by these settings.
 
-Set optional mail configuration in the process environment. Do not put real values in this repository:
+Optional mail settings are `AGRICONNECT_EMAIL_HOST_USER`, `AGRICONNECT_GMAIL_APP_PASSWORD`, and `AGRICONNECT_DEFAULT_FROM_EMAIL`. They are not required to run the app; without SMTP credentials Django uses its console email backend.
 
-- `AGRICONNECT_EMAIL_HOST_USER`
-- `AGRICONNECT_GMAIL_APP_PASSWORD`
-- `AGRICONNECT_DEFAULT_FROM_EMAIL`
+## Render deployment
 
-When mail credentials are absent, Django uses the console email backend. Set `AGRICONNECT_SECRET_KEY` in the process environment before running any Django command. The PowerShell command above creates a local development value without saving it in the project. Local development keeps `DEBUG` enabled by default. For an HTTPS deployment, configure `AGRICONNECT_DEBUG=false`, a comma-separated `AGRICONNECT_ALLOWED_HOSTS`, optional `AGRICONNECT_CSRF_TRUSTED_ORIGINS` (full origins including `https://`), and `AGRICONNECT_SECURE_SSL_REDIRECT=true` through the host environment. Secure session and CSRF cookies are enabled when debug is disabled. Run `python manage.py collectstatic`; provide persistent storage for uploaded media on hosts with ephemeral filesystems. Never commit secrets or app passwords.
+Create a Render PostgreSQL database and web service separately in the Render Dashboard; this repository does not provision either resource automatically. Connect the web service to the database using Render's internal database URL as `DATABASE_URL`. The first deploy creates the database schema by applying the existing Django migrations; it does not import records from the local SQLite database.
+
+Set these web-service environment variables in Render:
+
+- `AGRICONNECT_SECRET_KEY`: generate a fresh secret in Render; never reuse or commit it.
+- `AGRICONNECT_DEBUG`: `false`.
+- `DATABASE_URL`: the internal URL for the Render PostgreSQL database.
+- `AGRICONNECT_ALLOWED_HOSTS`: comma-separated custom domain hostnames if using custom domains. Render's `RENDER_EXTERNAL_HOSTNAME` is added automatically.
+- `AGRICONNECT_CSRF_TRUSTED_ORIGINS`: optional comma-separated full HTTPS origins for custom domains. The Render service's HTTPS origin is added automatically.
+
+For Render, use build command `bash build.sh`, pre-deploy command `python manage.py migrate --noinput`, and start command `gunicorn AgriConnect.wsgi:application --bind 0.0.0.0:$PORT`. The build script installs `requirements.txt` and collects static files. Keep migrations in the pre-deploy command where your Render plan supports it; pre-deploy commands are available on paid web services. On a plan without pre-deploy support, use build command `bash build.sh && python manage.py migrate --noinput` so the schema is ready before the service starts. Do not put migrations in the start command.
+
+WhiteNoise serves collected static files from `staticfiles/`; the source `static/` directory is retained. Product images, profile pictures, and documents use filesystem storage under `media/`; Django serves those files for this temporary demo. The direct media URL keeps product documents staff-only, while the existing authenticated product-document view retains its access checks. No AWS or other object-storage credentials are required.
+
+Render Free has an ephemeral filesystem. Uploaded media may disappear after a restart, redeploy, or spin-down, so this setup is suitable only for a temporary viva demonstration. Existing local uploads are not copied to Render. Keep the PostgreSQL database for records, and re-upload any demonstration media after files are lost.
 
 ## Features
 

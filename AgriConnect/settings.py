@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -33,18 +35,26 @@ if not SECRET_KEY:
         SECRET_KEY = 'django-insecure-local-development-only'
     else:
         raise ImproperlyConfigured('Set AGRICONNECT_SECRET_KEY when AGRICONNECT_DEBUG is disabled.')
+_render_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
 ALLOWED_HOSTS = [
     host.strip() for host in os.environ.get('AGRICONNECT_ALLOWED_HOSTS', '').split(',') if host.strip()
 ]
+if _render_hostname and _render_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(_render_hostname)
 if not DEBUG and not ALLOWED_HOSTS:
-    raise ImproperlyConfigured('Set AGRICONNECT_ALLOWED_HOSTS when AGRICONNECT_DEBUG is disabled.')
+    raise ImproperlyConfigured('Set AGRICONNECT_ALLOWED_HOSTS or deploy on Render with RENDER_EXTERNAL_HOSTNAME.')
 CSRF_TRUSTED_ORIGINS = [
     origin.strip() for origin in os.environ.get('AGRICONNECT_CSRF_TRUSTED_ORIGINS', '').split(',')
     if origin.strip()
 ]
-SECURE_SSL_REDIRECT = os.environ.get('AGRICONNECT_SECURE_SSL_REDIRECT', 'false').strip().lower() in {
-    '1', 'true', 'yes', 'on',
-}
+if _render_hostname:
+    _render_origin = f'https://{_render_hostname}'
+    if _render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(_render_origin)
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SECURE_SSL_REDIRECT = os.environ.get(
+    'AGRICONNECT_SECURE_SSL_REDIRECT', 'false' if DEBUG else 'true',
+).strip().lower() in {'1', 'true', 'yes', 'on'}
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
@@ -71,6 +81,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+if not DEBUG:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 ROOT_URLCONF = 'AgriConnect.urls'
 
@@ -96,12 +108,23 @@ WSGI_APPLICATION = 'AgriConnect.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+_database_url = os.environ.get('DATABASE_URL', '').strip()
+if _database_url:
+    DATABASES = {
+        'default': dj_database_url.parse(
+            _database_url, conn_max_age=600, ssl_require=not DEBUG,
+        ),
     }
-}
+elif DEBUG:
+    # Keep the existing local database path and contents unchanged.
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
+else:
+    raise ImproperlyConfigured('Set DATABASE_URL for production; SQLite is local-development only.')
 
 
 # Password validation
@@ -140,11 +163,24 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Uploaded product photos and PDFs are stored separately from website assets.
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+    },
+}
+if not DEBUG:
+    STORAGES['staticfiles'] = {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    }
+
+# Uploaded files use filesystem storage. Render Free's filesystem is temporary.
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 

@@ -12,14 +12,13 @@ urlpatterns = [
     path('', include('agriapp.urls')),
 ]
 
-def serve_development_media(request, path):
-    """Keep PDFs off the public media URL; documents use the authenticated view."""
+def serve_media_file(request, path):
+    """Serve temporary demo uploads while keeping PDFs staff-only on this URL."""
     normalized_path = path.replace('\\', '/').lstrip('/')
     if normalized_path.startswith('products/documents/') and not request.user.is_staff:
         raise Http404
     return serve(request, path, document_root=settings.MEDIA_ROOT)
 
 
-# Django serves uploaded media this way only during local development.
-if settings.DEBUG:
-    urlpatterns += [path('media/<path:path>', serve_development_media)]
+# File-backed uploads are served by Django for local use and temporary Render demos.
+urlpatterns += [path('media/<path:path>', serve_media_file)]
